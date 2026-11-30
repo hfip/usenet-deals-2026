@@ -36,39 +36,45 @@
       margin: 0 auto;
     }
 
-    .top-bar {
+    .update-banner {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 20px;
-      background: #1e293b;
-      color: #fff;
-      padding: 14px 20px;
-      border-radius: 12px;
-    }
-
-    .top-bar p {
+      gap: 10px;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-right: 4px solid #f59e0b;
+      color: #78350f;
       font-size: 14px;
-      color: #cbd5e1;
-    }
-
-    .btn-print {
-      background: #2563eb;
-      color: #fff;
-      border: none;
-      padding: 10px 20px;
-      border-radius: 8px;
-      font-family: inherit;
       font-weight: 700;
-      font-size: 15px;
-      cursor: pointer;
-      transition: background 0.2s;
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 16px;
     }
 
-    .btn-print:hover {
-      background: #1d4ed8;
+    .disclaimer {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-right: 4px solid #64748b;
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-top: 28px;
+      font-size: 13.5px;
+      color: var(--muted);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .disclaimer strong {
+      color: #0f172a;
+    }
+
+    .disclaimer ul {
+      padding-right: 20px;
+      margin-top: 8px;
+    }
+
+    .disclaimer li {
+      margin-bottom: 6px;
     }
 
     header {
@@ -237,14 +243,16 @@
         background: #fff;
         padding: 0;
       }
-      .top-bar {
-        display: none;
-      }
       header {
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
         padding: 18px;
         margin-bottom: 16px;
+      }
+      .update-banner,
+      .disclaimer {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
       .grid {
         grid-template-columns: 1fr 1fr;
@@ -264,15 +272,15 @@
 </head>
 <body>
   <div class="container">
-    <div class="top-bar">
-      <p>اضغط على الزر لحفظ الملف بصيغة <strong>PDF</strong> — جميع الروابط ستبقى قابلة للضغط تلقائيًا.</p>
-      <button class="btn-print" onclick="window.print()">📄 حفظ كـ PDF / طباعة</button>
-    </div>
-
     <header>
       <h1>🔥 الدليل الشامل لعروض اليوزنت اليوم (البلاك فرايدي / Cyber Monday)</h1>
-      <div class="meta">🗓 الاثنين 30 نوفمبر 2026 &nbsp;·&nbsp; 📌 24 مزوّدًا + 4 فهارس وأدوات</div>
+      <div class="meta">🗓 آخر تحديث: الاثنين 30 نوفمبر 2026 &nbsp;·&nbsp; 📌 24 مزوّدًا + 4 فهارس وأدوات</div>
     </header>
+
+    <div class="update-banner">
+      <span>🔄</span>
+      <span>يتم تحديث هذا الدليل أسبوعيًا — كل يوم <strong>جمعة</strong> — بالعروض الجديدة والأسعار المتغيّرة.</span>
+    </div>
 
     <h2 class="section-title">🏆 أقوى العروض (الأفضل قيمة وشهرة)</h2>
     <div class="grid">
@@ -636,6 +644,17 @@
         <li><strong>13 ديسمبر:</strong> SignalNZB Pro (المجاني).</li>
       </ul>
       <p style="margin-top:8px; color:#b91c1c;">❌ <strong>مغلق/منتهي:</strong> NinjaCentral أُغلق تسجيله 29 نوفمبر · NZBGeek انتهى عرضه 30 نوفمبر 00:00 UTC.</p>
+    </div>
+
+    <div class="disclaimer">
+      <strong>⚠️ تنبيه مهم</strong>
+      <ul>
+        <li>هذا الموقع <strong>دليلي/تعليمي فقط</strong>، ولا يستضيف أو يرفع أو يوزّع أي ملفات أو محتوى محمي بحقوق النشر.</li>
+        <li>كل ما تجده هنا هو معلومات عامة عن العروض والأسعار، مع روابط تحويل إلى المواقع الرسمية للمزوّدين.</li>
+        <li>جميع الأسماء والعلامات التجارية مملوكة لأصحابها، ولا توجد أي علاقة رسمية أو رعاية بين هذا الدليل وتلك الشركات.</li>
+        <li>الأسعار والعروض ومدد الانتهاء قابلة للتغيير من المزوّد في أي وقت، ويُنصح بالتحقق من الموقع الرسمي قبل الشراء.</li>
+        <li>لا نتحمّل مسؤولية محتوى أو سياسات المواقع الخارجية التي تنقلك إليها الروابط، واستخدامك لها على مسؤوليتك.</li>
+      </ul>
     </div>
 
     <p class="footer-note">ملاحظة: Astraweb وEasyUsenet وUsenetExpress لم تُدرج لأن عروضها منتهية أو غير قابلة للتحقق رسميًا حاليًا.</p>
