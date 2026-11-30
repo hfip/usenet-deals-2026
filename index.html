@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الدليل الشامل لعروض اليوزنت 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-light: #eff6ff;
+      --accent: #ea580c;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 24px 16px 48px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      background: #1e293b;
+      color: #fff;
+      padding: 14px 20px;
+      border-radius: 12px;
+    }
+
+    .top-bar p {
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+
+    .btn-print {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-print:hover {
+      background: #1d4ed8;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      padding: 28px 24px;
+      border-radius: 16px;
+      margin-bottom: 28px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    header .meta {
+      font-size: 15px;
+      color: #dbeafe;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 28px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 3px solid var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 2px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .price {
+      font-size: 15px;
+      font-weight: 700;
+      color: #059669;
+      margin-bottom: 6px;
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      color: #94a3b8;
+      font-weight: 400;
+      font-size: 13px;
+      margin-right: 6px;
+    }
+
+    .details {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .code {
+      display: inline-block;
+      background: #f1f5f9;
+      border: 1px dashed #94a3b8;
+      padding: 1px 7px;
+      border-radius: 5px;
+      font-family: monospace;
+      font-size: 13px;
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .deal-link {
+      display: inline-block;
+      text-align: center;
+      background: var(--primary-light);
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid #bfdbfe;
+      transition: all 0.15s;
+    }
+
+    .deal-link:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .info-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-top: 16px;
+      font-size: 14px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .info-box ul {
+      padding-right: 20px;
+      margin-top: 8px;
+    }
+
+    .info-box li {
+      margin-bottom: 6px;
+    }
+
+    .footer-note {
+      margin-top: 24px;
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .top-bar {
+        display: none;
+      }
+      header {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 18px;
+        margin-bottom: 16px;
+      }
+      .grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .card {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+        padding: 12px 14px;
+      }
+      .deal-link {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <p>اضغط على الزر لحفظ الملف بصيغة <strong>PDF</strong> — جميع الروابط ستبقى قابلة للضغط تلقائيًا.</p>
+      <button class="btn-print" onclick="window.print()">📄 حفظ كـ PDF / طباعة</button>
+    </div>
+
+    <header>
+      <h1>🔥 الدليل الشامل لعروض اليوزنت اليوم (البلاك فرايدي / Cyber Monday)</h1>
+      <div class="meta">🗓 الاثنين 30 نوفمبر 2026 &nbsp;·&nbsp; 📌 24 مزوّدًا + 4 فهارس وأدوات</div>
+    </header>
+
+    <h2 class="section-title">🏆 أقوى العروض (الأفضل قيمة وشهرة)</h2>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <div class="card-title">💎 Easynews</div>
+            <span class="badge">خصم 94%</span>
+          </div>
+          <div class="price">$24.75 / 15 شهرًا ($1.65/شهر) <span class="old-price">$449.10</span></div>
+          <div class="details">يوزنت لا محدود + NNTP غير محدود + VPN مجاني + بحث ويب.<br>التجديد: $89.99/سنة.</div>
+        </div>
+        <a class="deal-link" href="https://signup.easynews.com/checkout/exclusive-deal-for-you/" target="_blank">🔗 الانتقال إلى عرض Easynews</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <div class="card-title">👑 Newshosting</div>
+            <span class="badge">خصم 92%</span>
+          </div>
+          <div class="price">$25.05 / 15 شهرًا ($1.67/شهر) <span class="old-price">$299.10</span></div>
+          <div class="details">أفضل قيمة شاملة: يشمل Easynews + TweakNews + VPN + قارئ أخبار مجاني.<br>التجديد: $71.88/سنة.</div>
+        </div>
+        <a class="deal-link" href="https://controlpanel.newshosting.com/signup/index.php?promo=pb6xr" target="_blank">🔗 الانتقال إلى عرض Newshosting</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <div class="card-title">🥇 Eweka</div>
+            <span class="badge">خصم 83%</span>
+          </div>
+          <div class="price">€37.50 / 15 شهرًا (€2.50/شهر) <span class="old-price">€217.35</span></div>
+          <div class="details">غير محدود · 50 اتصال SSL · 6678 يوم احتفاظ · Easynews مجاني + VPN غير محدود.<br>التجديد: €71.88/سنة (قابل للتكديس للحسابات الحالية).</div>
+        </div>
+        <a class="deal-link" href="https://www.eweka.nl/en/landing/your-exclusive-deal" target="_blank">🔗 الانتقال إلى عرض Eweka</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <div class="card-title">🟩 Tweaknews</div>
+            <span class="badge">خصم 85%</span>
+          </div>
+          <div class="price">€29.85 / 15 شهرًا (€1.99/شهر) <span class="old-price">€199</span></div>
+          <div class="details">أوروبي: 3 أشهر مجانية + 2TB Easynews + VPN + 60 اتصال.<br>التجديد: €79.99/سنة.</div>
+        </div>
+        <a class="deal-link" href="https://www.tweaknews.eu/en/landing/super-savings" target="_blank">🔗 الانتقال إلى عرض Tweaknews</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <div class="card-title">🥋 Newsgroup Ninja</div>
+            <span class="badge">خصم 81%</span>
+          </div>
+          <div class="price">$37.50 / 15 شهرًا ($2.50/شهر) <span class="old-price">$199</span></div>
+          <div class="details">3 أشهر مجانًا + 750GB سيرفر TweakNews + VPN.<br>التجديد: $89.99/سنة.</div>
+        </div>
+        <a class="deal-link" href="https://www.newsgroup.ninja/en/landing/special-deal" target="_blank">🔗 الانتقال إلى عرض Newsgroup Ninja</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <div class="card-title">💰 Frugal Usenet</div>
+            <span class="badge">تجديد ثابت</span>
+          </div>
+          <div class="price">$32 / سنة ($2.67/شهر) <span class="old-price">$60</span></div>
+          <div class="details">يتجدد بنفس السعر ($32) · 7 سيرفرات + سيرفر أوروبي إضافي (بدون بلوك Blocknews) · ينتهي ~2 ديسمبر.</div>
+        </div>
+        <a class="deal-link" href="https://billing.frugalusenet.com/signup/bf2026" target="_blank">🔗 الانتقال إلى عرض Frugal Usenet</a>
+      </div>
+    </div>
+
+    <h2 class="section-title">💰 عروض اقتصادية (تحت $30 / €30)</h2>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <div class="card-title">🟦 theCubeNet</div>
+            <span class="badge">خصم 75%</span>
+          </div>
+          <div class="price">$24 / سنة ($2/شهر) <span class="old-price">$95.88</span></div>
+          <div class="details">سنتان بـ $40 ($1.67/شهر) · 100 اتصال · 5900+ يوم احتفاظ · بلوك 1TB بـ $10 و25GB بـ $0.99.</div>
+        </div>
+        <a class="deal-link" href="https://thecubenet.com/bf26.htm" target="_blank">🔗 الانتقال إلى عرض theCubeNet</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <div class="card-title">⚡ ThunderNews</div>
+            <span class="badge">خصم 67%</span>
+          </div>
+          <div class="price">$24 / سنة ($2/شهر) <span class="old-price">$72</span></div>
+          <div class="details">خيارات إضافية: 6 أشهر $12 · شهر $3 · بلوك 2TB بـ $10 · 500GB بـ $3.</div>
+        </div>
+        <a class="deal-link" href="https://members.thundernews.com/blackfriday" target="_blank">🔗 الانتقال إلى عرض ThunderNews</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <div class="card-title">🟣 ViperNews</div>
+            <span class="badge">اشتراك + بلوكات</span>
+          </div>
+          <div class="price">$24 / سنة Unlimited ($2/شهر)</div>
+          <div class="details">كود: <span class="code">VIPERUNL-BF26</span> · بلوكات بدون انتهاء: 500GB بـ $6 · 1TB بـ $10 · 2TB بـ $18.</div>
+        </div>
+        <a class="deal-link" href="https://www.vipernews.com/sign-up/120/1y/" target="_blank">🔗 الانتقال إلى عرض ViperNews</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <div class="card-title">🔴 NewsDemon</div>
+            <span class="badge">خصم 67%</span>
+          </div>
+          <div class="price">$48 / سنتان ($2/شهر) <span class="old-price">$144</span></div>
+          <div class="details">يتجدد بـ $45 كل سنتين · بلوك 10TB بـ $50 مرة واحدة · اليوم فقط + عجلة جوائز.</div>
+        </div>
+        <a class="deal-link" href="https://www.newsdemon.com/black-friday-2026/" target="_blank">🔗 الانتقال إلى عرض NewsDemon</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <div class="card-title">🚀 Usenet Prime</div>
+            <span class="badge">خصم 60%</span>
+          </div>
+          <div class="price">$30 / سنة + بلوك 2TB XSNews <span class="old-price">$75</span></div>
+          <div class="details">سنتان بـ $50 (بدل $120) · بلوكات 2TB+2TB بـ $25.</div>
+        </div>
+        <a class="deal-link" href="https://usenetprime.com/bf26/" target="_blank">🔗 الانتقال إلى عرض Usenet Prime</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <div class="card-title">🟪 PureUsenet</div>
+            <span class="badge">خصم 84%</span>
+          </div>
+          <div class="price">€29.85 / 15 شهرًا (€1.99/شهر)</div>
+          <div class="details">40 اتصال · 4100 يوم احتفاظ · VPN مجاني.</div>
+        </div>
+        <a class="deal-link" href="https://www.pureusenet.nl/en/landing/beste-special" target="_blank">🔗 الانتقال إلى عرض PureUsenet</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <div class="card-title">☀️ Sunny Usenet</div>
+            <span class="badge">خصم 84%</span>
+          </div>
+          <div class="price">€29.85 / 15 شهرًا (€1.99/شهر) <span class="old-price">€191.70</span></div>
+          <div class="details">سرعة غير محدودة · 40 اتصال · VPN + مانع إعلانات.</div>
+        </div>
+        <a class="deal-link" href="https://www.sunnyusenet.com/en/landing/unlimited-savings" target="_blank">🔗 الانتقال إلى عرض Sunny Usenet</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <div class="card-title">🏷️ UsenetAgency</div>
+            <span class="badge">خصم 60%</span>
+          </div>
+          <div class="price">€11.98 Junior · €17.98 Medior · €27.98 Senior / سنة</div>
+          <div class="details">خصم 60% على جميع الخطط · ينتهي 3 ديسمبر.</div>
+        </div>
+        <a class="deal-link" href="https://usenet.agency/en/black-friday-2026/" target="_blank">🔗 الانتقال إلى عرض UsenetAgency</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <div class="card-title">🐻 StingyUsenet</div>
+            <span class="badge">خصم 50%</span>
+          </div>
+          <div class="price">€27.48 / سنة (€2.29/شهر) <span class="old-price">€54.95</span></div>
+          <div class="details">6 أشهر €14.48 · شهر €2.48 · 50 اتصال.</div>
+        </div>
+        <a class="deal-link" href="https://stingyusenet.com/en/black-friday-2026/" target="_blank">🔗 الانتقال إلى عرض StingyUsenet</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <div class="card-title">🚀 TurboUsenet</div>
+            <span class="badge">خصم 50%</span>
+          </div>
+          <div class="price">€27.48 / سنة <span class="old-price">€54.95</span></div>
+          <div class="details">6 أشهر €14.48 · شهر €2.48 · ينتهي 8 ديسمبر.</div>
+        </div>
+        <a class="deal-link" href="https://turbousenet.com/en/black-friday-2026/" target="_blank">🔗 الانتقال إلى عرض TurboUsenet</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <div class="card-title">🌙 UseNight</div>
+            <span class="badge">باقة ليلية</span>
+          </div>
+          <div class="price">€14.96 / سنة <span class="old-price">€19.95</span></div>
+          <div class="details">كود: <span class="code">black-friday-nights-2026</span> · السرعة كاملة 00:00–11:00 CET فقط، وبعدها 1 Mbit · ينتهي 1 ديسمبر.</div>
+        </div>
+        <a class="deal-link" href="https://usenight.com/en/order/?promocode=black-friday-nights-2026" target="_blank">🔗 الانتقال إلى عرض UseNight</a>
+      </div>
+    </div>
+
+    <h2 class="section-title">🌐 مزوّدون آخرون وباقات متنوعة</h2>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <div class="card-title">🌎 NewsgroupDirect</div>
+            <span class="badge">4 شبكات</span>
+          </div>
+          <div class="price">$35 / 15 شهرًا ($2.33/شهر)</div>
+          <div class="details">باقة Grand Slam (NGD + Supernews + ViperNews + Farm) بـ $45 / 15 شهرًا · 100 اتصال + VPN.</div>
+        </div>
+        <a class="deal-link" href="https://newsgroupdirect.com/member/billing/?deal=&plan=g23M" target="_blank">🔗 الانتقال إلى عرض NewsgroupDirect</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <div class="card-title">🇳🇱 CheapNews</div>
+            <span class="badge">خصم 67%</span>
+          </div>
+          <div class="price">€39 / سنة <span class="old-price">€117</span></div>
+          <div class="details">كود: <span class="code">bf261</span> (يتجدد بنفس السعر) · خطة 120Mbit بـ €49/سنة بكود: <span class="code">ultimate25</span>.</div>
+        </div>
+        <a class="deal-link" href="https://www.cheapnews.eu/" target="_blank">🔗 الانتقال إلى عرض CheapNews</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <div class="card-title">🇳🇱 XS News</div>
+            <span class="badge">سعر ثابت للأبد</span>
+          </div>
+          <div class="price">€47.40 / سنة (€3.95/شهر)</div>
+          <div class="details">سنتان بـ €70.80 (€2.95/شهر) · 100 اتصال · بلوك 5TB بـ €29.95 بدون انتهاء.</div>
+        </div>
+        <a class="deal-link" href="https://www.xsnews.com/blackfriday.html" target="_blank">🔗 الانتقال إلى عرض XS News</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <div class="card-title">📡 Supernews</div>
+            <span class="badge">خصم 51%</span>
+          </div>
+          <div class="price">$48 / سنة أولى ($4/شهر) <span class="old-price">$99</span></div>
+          <div class="details">سنة كاملة Unlimited · يتجدد بـ $99/سنة.</div>
+        </div>
+        <a class="deal-link" href="https://www.supernews.com/" target="_blank">🔗 الانتقال إلى عرض Supernews</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <div class="card-title">🦅 Giganews</div>
+            <span class="badge">خصم 74%</span>
+          </div>
+          <div class="price">$56 / سنة ($4.65/شهر) <span class="old-price">$217.39</span></div>
+          <div class="details">يشمل VyprVPN + 100 اتصال · 6 أشهر بـ $9.17/شهر.</div>
+        </div>
+        <a class="deal-link" href="https://www.order.giganews.com/signup/" target="_blank">🔗 الانتقال إلى عرض Giganews</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <div class="card-title">🇺🇸 UsenetServer</div>
+            <span class="badge">خصم 60%</span>
+          </div>
+          <div class="price">$95.40 / سنة ($7.95/شهر) <span class="old-price">$239.28</span></div>
+          <div class="details">6681 يوم احتفاظ · 50 اتصال · VPN متاح.</div>
+        </div>
+        <a class="deal-link" href="https://www.usenetserver.com/pricing/" target="_blank">🔗 الانتقال إلى عرض UsenetServer</a>
+      </div>
+    </div>
+
+    <h2 class="section-title">📦 أفضل عرض بلوك مستقل</h2>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <div class="card-title">📦 Blocknews</div>
+            <span class="badge">خصم 84%</span>
+          </div>
+          <div class="price">3TB بـ $15.99 ($0.005/جيجا) <span class="old-price">$99.99</span></div>
+          <div class="details">بلا تاريخ انتهاء · ممتاز كاحتياطي بجانب أي مزوّد آخر.</div>
+        </div>
+        <a class="deal-link" href="https://billing.blocknews.net/signup/blockfriday26" target="_blank">🔗 الانتقال إلى عرض Blocknews</a>
+      </div>
+    </div>
+
+    <h2 class="section-title">🎫 الفهارس والأدوات (Indexers &amp; Tools)</h2>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <div class="card-title">🎁 SignalNZB Pro</div>
+            <span class="badge">مجاني 100%</span>
+          </div>
+          <div class="price">$0 لمدة سنة <span class="old-price">$25</span></div>
+          <div class="details">لا يتطلب بطاقة · تطبيق Windows لتحميل NZB ومشاركة التلفاز · ينتهي 13 ديسمبر.</div>
+        </div>
+        <a class="deal-link" href="https://signalnzb.com/" target="_blank">🔗 الانتقال إلى SignalNZB Pro</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <div class="card-title">🟢 Miatrix</div>
+            <span class="badge">التسجيل مفتوح</span>
+          </div>
+          <div class="price">خصم 25% سنوي · 10% Lifetime</div>
+          <div class="details">فهرس يوزنت خاص · أكثر من 13 مليون إصدار.</div>
+        </div>
+        <a class="deal-link" href="https://www.miatrix.com/register" target="_blank">🔗 التسجيل في Miatrix</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <div class="card-title">🔵 SearchNZB</div>
+            <span class="badge">التسجيل مفتوح</span>
+          </div>
+          <div class="price">$10/سنة أو $40/مدى الحياة</div>
+          <div class="details">API متوافق مع Newznab.</div>
+        </div>
+        <a class="deal-link" href="https://searchnzb.com/register" target="_blank">🔗 التسجيل في SearchNZB</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <div class="card-title">🟡 NZBFinder</div>
+            <span class="badge">خصم 15%</span>
+          </div>
+          <div class="price">Basic ~$12.75/سنة · Pro ~$25.50</div>
+          <div class="details">استخدم كود الخصم: <span class="code">BF2026</span>.</div>
+        </div>
+        <a class="deal-link" href="https://nzbfinder.ws/register" target="_blank">🔗 الانتقال إلى NZBFinder</a>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <strong>⏳ جدول انتهاء العروض:</strong>
+      <ul>
+        <li><strong>اليوم (Cyber Monday):</strong> Newshosting، Easynews، Eweka، Ninja، Tweak، Pure، Sunny، Cube، Thunder، Prime، Giganews، NewsDemon، Viper، XS، NGD.</li>
+        <li><strong>1 ديسمبر (11:00 UTC):</strong> UseNight.</li>
+        <li><strong>2 ديسمبر:</strong> Frugal Usenet.</li>
+        <li><strong>3 ديسمبر:</strong> UsenetAgency.</li>
+        <li><strong>8 ديسمبر:</strong> TurboUsenet.</li>
+        <li><strong>13 ديسمبر:</strong> SignalNZB Pro (المجاني).</li>
+      </ul>
+      <p style="margin-top:8px; color:#b91c1c;">❌ <strong>مغلق/منتهي:</strong> NinjaCentral أُغلق تسجيله 29 نوفمبر · NZBGeek انتهى عرضه 30 نوفمبر 00:00 UTC.</p>
+    </div>
+
+    <p class="footer-note">ملاحظة: Astraweb وEasyUsenet وUsenetExpress لم تُدرج لأن عروضها منتهية أو غير قابلة للتحقق رسميًا حاليًا.</p>
+  </div>
+</body>
+</html>
