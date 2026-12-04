@@ -86,6 +86,8 @@ a{color:var(--brand)}
 .fRow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap}
 .selWrap{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);font-weight:700}
 select{font:inherit;font-size:13.5px;font-weight:700;color:var(--text);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;outline:none}
+.rateNote{font-size:12px;color:var(--muted);margin:8px 4px 0;line-height:1.7}
+.rateNote b{color:var(--text);font-weight:700}
 .count{font-size:13px;color:var(--muted);font-weight:700}
 .count b{color:var(--brand)}
 
@@ -113,6 +115,8 @@ html[data-theme="dark"] .disc.soft{color:var(--muted);background:var(--bg2)}
 .price{font-size:21px;font-weight:800;color:var(--brand);line-height:1.2}
 html[data-theme="dark"] .price{color:var(--brand2)}
 .per{font-size:12.5px;color:var(--muted);font-weight:600}
+.sar{font-size:12.5px;color:var(--muted);font-weight:700;margin-top:-5px}
+.sar span{font-weight:500;font-size:11.5px}
 .perM{font-size:12px;color:var(--muted);background:var(--bg2);padding:2px 9px;border-radius:999px;font-weight:700}
 .oldRow{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted);margin-top:-4px;flex-wrap:wrap}
 .oldRow s{color:#94a3b8}
@@ -225,6 +229,7 @@ footer b{color:var(--brand);font-weight:700}
       <span class="count" id="count" aria-live="polite">يظهر <b>27</b> من 27</span>
     </div>
   </div>
+  <div class="rateNote">💱 الأسعار بالريال تقديرية بسعر صرف <b>1$ = 3.75 ر.س</b> و<b>1€ = 4.06 ر.س</b> (4 ديسمبر 2026) — الدفع الفعلي حسب عملة المزوّد.</div>
 
     <section class="sec" data-sec="new">
       <div class="sectionTitle"><h3>⭐ عروض جديدة هذا الأسبوع</h3><span class="secCount">4</span></div>
@@ -244,6 +249,7 @@ footer b{color:var(--brand);font-weight:700}
           <span class="perM">$2/شهر</span>
         </div>
         <div class="oldRow"><s>$95.88</s><span class="save">توفير 75%</span></div>
+        <div class="sar">≈ 90 ر.س <span>/ سنة</span></div>
         <ul class="feats"><li>100 اتصال · 5900+ يوم احتفاظ</li><li>سنتان بـ $40 ($1.67/شهر)</li><li>بلوك 1TB بـ $10 لا ينتهي</li><li>بلوك 25GB بـ $0.99</li></ul>
         
         <div class="warn">⏳ عدّاد BF26 مباشر — السعر يتغيّر بعده</div>
@@ -268,6 +274,7 @@ footer b{color:var(--brand);font-weight:700}
           <span class="perM">€3.99/شهر</span>
         </div>
         <div class="oldRow"><s>€155.40</s><span class="save">توفير 69%</span></div>
+        <div class="sar">≈ 194 ر.س <span>/ سنة</span></div>
         <ul class="feats"><li>غير محدود · 60 اتصال</li><li>6000 يوم احتفاظ</li><li>VPN + قارئ أخبار</li></ul>
         
         
@@ -292,6 +299,7 @@ footer b{color:var(--brand);font-weight:700}
           <span class="perM">€3.98/شهر</span>
         </div>
         <div class="oldRow"><s>€5.98/شهر</s><span class="save">توفير 33%</span></div>
+        <div class="sar">≈ 194 ر.س <span>/ سنة</span></div>
         <ul class="feats"><li>غير محدود · 100 اتصال</li><li>4000+ يوم احتفاظ</li><li>سعر ثابت لا يتغيّر</li></ul>
         
         
@@ -316,6 +324,7 @@ footer b{color:var(--brand);font-weight:700}
           <span class="perM">€1.20/100GB</span>
         </div>
         <div class="oldRow"><s>€119.95</s><span class="save">توفير 50%</span></div>
+        <div class="sar">≈ 243 ر.س <span>/ 5TB</span></div>
         <ul class="feats"><li>200 اتصال</li><li>لا ينتهي — رصيد دائم</li><li>تشفير TLS</li></ul>
         
         
@@ -346,6 +355,7 @@ footer b{color:var(--brand);font-weight:700}
           <span class="perM">$1.67/شهر</span>
         </div>
         <div class="oldRow"><s>$299.10</s><span class="save">توفير 92%</span></div>
+        <div class="sar">≈ 94 ر.س <span>/ 15 شهرًا</span></div>
         <ul class="feats"><li>غير محدود · 100 اتصال · 6685 يوم</li><li>يشمل Easynews + Tweaknews</li><li>VPN + قارئ أخبار مجاني</li></ul>
         
         
@@ -370,6 +380,7 @@ footer b{color:var(--brand);font-weight:700}
           <span class="perM">$1.65/شهر</span>
         </div>
         <div class="oldRow"><s>$449.10</s><span class="save">توفير 94%</span></div>
+        <div class="sar">≈ 93 ر.س <span>/ 15 شهرًا</span></div>
         <ul class="feats"><li>بحث ويب + NNTP غير محدود</li><li>VPN مجاني مع الاشتراك</li></ul>
         
         
@@ -394,6 +405,7 @@ footer b{color:var(--brand);font-weight:700}
           <span class="perM">€2.50/شهر</span>
         </div>
         <div class="oldRow"><s>€217.35</s><span class="save">توفير 83%</span></div>
+        <div class="sar">≈ 152 ر.س <span>/ 15 شهرًا</span></div>
         <ul class="feats"><li>غير محدود · 50 اتصال · 6682 يوم</li><li>VPN + Easynews مجاني</li></ul>
         
         
@@ -418,6 +430,7 @@ footer b{color:var(--brand);font-weight:700}
           <span class="perM">$2.50/شهر</span>
         </div>
         <div class="oldRow"><s>$199.50</s><span class="save">توفير 81%</span></div>
+        <div class="sar">≈ 141 ر.س <span>/ 15 شهرًا</span></div>
         <ul class="feats"><li>+3 أشهر مجانًا</li><li>750GB سيرفر Tweaknews</li><li>VPN مجاني</li></ul>
         
         
@@ -448,6 +461,7 @@ footer b{color:var(--brand);font-weight:700}
           <span class="perM">€1.99/شهر</span>
         </div>
         <div class="oldRow"><s>€186.90</s><span class="save">توفير 84%</span></div>
+        <div class="sar">≈ 121 ر.س <span>/ 15 شهرًا</span></div>
         <ul class="feats"><li>غير محدود · 40 اتصال</li><li>VPN مجاني</li></ul>
         
         
@@ -472,6 +486,7 @@ footer b{color:var(--brand);font-weight:700}
           <span class="perM">€1.99/شهر</span>
         </div>
         <div class="oldRow"><s>€191.70</s><span class="save">توفير 84%</span></div>
+        <div class="sar">≈ 121 ر.س <span>/ 15 شهرًا</span></div>
         <ul class="feats"><li>غير محدود · 40 اتصال</li><li>4100 يوم احتفاظ</li></ul>
         
         
@@ -496,6 +511,7 @@ footer b{color:var(--brand);font-weight:700}
           <span class="perM">$2/شهر</span>
         </div>
         
+        <div class="sar">≈ 90 ر.س <span>/ سنة</span></div>
         <ul class="feats"><li>غير محدود · 40 اتصال</li><li>تجربة 7 أيام · استرجاع 30 يومًا</li></ul>
         
         
@@ -520,6 +536,7 @@ footer b{color:var(--brand);font-weight:700}
           <span class="perM">$2/شهر</span>
         </div>
         <div class="oldRow"><s>$96</s><span class="save">توفير 50%</span></div>
+        <div class="sar">≈ 180 ر.س <span>/ سنتان</span></div>
         <ul class="feats"><li>غير محدود · 50 اتصال · 5957 يوم</li><li>تشفير post-quantum</li></ul>
         
         <div class="warn">⏳ عرض نهاية الأسبوع فقط</div>
@@ -544,6 +561,7 @@ footer b{color:var(--brand);font-weight:700}
           <span class="perM">$2/شهر</span>
         </div>
         <div class="oldRow"><s>$72</s><span class="save">توفير 67%</span></div>
+        <div class="sar">≈ 90 ر.س <span>/ سنة</span></div>
         <ul class="feats"><li>6 أشهر $12 · شهر $3</li><li>بلوك 2TB بـ $10 · 500GB بـ $3</li></ul>
         
         
@@ -568,6 +586,7 @@ footer b{color:var(--brand);font-weight:700}
           <span class="perM">+ بلوك 2TB</span>
         </div>
         <div class="oldRow"><s>$75</s><span class="save">توفير 60%</span></div>
+        <div class="sar">≈ 112 ر.س <span>/ سنة</span></div>
         <ul class="feats"><li>+ بلوك 2TB من XSNews مجانًا</li><li>سنتان $50 بدل $120</li><li>بلوكات 2TB+2TB بـ $25</li></ul>
         
         
@@ -592,6 +611,7 @@ footer b{color:var(--brand);font-weight:700}
           <span class="perM">€2.29/شهر</span>
         </div>
         <div class="oldRow"><s>€54.95</s><span class="save">توفير 50%</span></div>
+        <div class="sar">≈ 112 ر.س <span>/ سنة</span></div>
         <ul class="feats"><li>6 أشهر €14.48 · شهر €2.48</li><li>50 اتصال</li></ul>
         
         
@@ -616,6 +636,7 @@ footer b{color:var(--brand);font-weight:700}
           <span class="perM">€2.29/شهر</span>
         </div>
         <div class="oldRow"><s>€54.95</s><span class="save">توفير 50%</span></div>
+        <div class="sar">≈ 112 ر.س <span>/ سنة</span></div>
         <ul class="feats"><li>6 أشهر €14.48 · شهر €2.48</li><li>ينتهي 8 ديسمبر</li></ul>
         
         <div class="warn">⏳ ينتهي 8 ديسمبر</div>
@@ -640,6 +661,7 @@ footer b{color:var(--brand);font-weight:700}
           <span class="perM">$2.33/شهر</span>
         </div>
         
+        <div class="sar">≈ 131 ر.س <span>/ 15 شهرًا</span></div>
         <ul class="feats"><li>Grand Slam (4 شبكات) بـ $45 / 15 شهرًا</li><li>100 اتصال + VPN</li></ul>
         
         
@@ -664,6 +686,7 @@ footer b{color:var(--brand);font-weight:700}
           
         </div>
         <div class="oldRow"><s>€117</s><span class="save">توفير 67%</span></div>
+        <div class="sar">≈ 158 ر.س <span>/ سنة</span></div>
         <ul class="feats"><li>خطة 120Mbit بـ €49/سنة بكود ultimate25</li></ul>
         <div class="codeRow">كود الخصم: <span class="code">bf261</span></div>
         
@@ -694,6 +717,7 @@ footer b{color:var(--brand);font-weight:700}
           <span class="perM">€3.95/شهر</span>
         </div>
         
+        <div class="sar">≈ 192 ر.س <span>/ سنة</span></div>
         <ul class="feats"><li>سنتان €70.80 (€2.95/شهر)</li><li>100 اتصال</li></ul>
         
         
@@ -718,6 +742,7 @@ footer b{color:var(--brand);font-weight:700}
           <span class="perM">$4/شهر</span>
         </div>
         <div class="oldRow"><s>$99</s><span class="save">توفير 51%</span></div>
+        <div class="sar">≈ 180 ر.س <span>/ سنة أولى</span></div>
         <ul class="feats"><li>غير محدود سنة كاملة</li><li>يتجدد $99/سنة</li></ul>
         
         
@@ -742,6 +767,7 @@ footer b{color:var(--brand);font-weight:700}
           <span class="perM">$4.65/شهر</span>
         </div>
         <div class="oldRow"><s>$217.39</s><span class="save">توفير 74%</span></div>
+        <div class="sar">≈ 210 ر.س <span>/ سنة</span></div>
         <ul class="feats"><li>VyprVPN + 100 اتصال</li><li>6 أشهر بـ $9.17/شهر</li></ul>
         
         
@@ -766,6 +792,7 @@ footer b{color:var(--brand);font-weight:700}
           <span class="perM">$7.95/شهر</span>
         </div>
         <div class="oldRow"><s>$239.28</s><span class="save">توفير 60%</span></div>
+        <div class="sar">≈ 358 ر.س <span>/ سنة</span></div>
         <ul class="feats"><li>6681 يوم احتفاظ · 50 اتصال</li><li>VPN متاح</li></ul>
         
         
@@ -796,6 +823,7 @@ footer b{color:var(--brand);font-weight:700}
           <span class="perM">$0.005/جيجا</span>
         </div>
         <div class="oldRow"><s>$99.99</s><span class="save">توفير 84%</span></div>
+        <div class="sar">≈ 60 ر.س <span>/ 3TB</span></div>
         <ul class="feats"><li>بلا تاريخ انتهاء</li><li>ممتاز كاحتياطي بجانب أي مزوّد</li></ul>
         
         
@@ -826,6 +854,7 @@ footer b{color:var(--brand);font-weight:700}
           <span class="perM">بدل $25</span>
         </div>
         <div class="oldRow"><s>$25</s><span class="save">توفير مجاني</span></div>
+        <div class="sar">≈ 0 ر.س <span>/ سنة</span></div>
         <ul class="feats"><li>لا يتطلب بطاقة بنكية</li><li>تطبيق Windows لتحميل NZB ومشاركة التلفاز</li></ul>
         
         <div class="warn">⏳ ينتهي 13 ديسمبر</div>
@@ -849,6 +878,7 @@ footer b{color:var(--brand);font-weight:700}
           <span class="per">سنوي</span>
           <span class="perM">10% Lifetime</span>
         </div>
+        
         
         <ul class="feats"><li>فهرس يوزنت خاص</li><li>أكثر من 13 مليون إصدار</li></ul>
         
@@ -874,6 +904,7 @@ footer b{color:var(--brand);font-weight:700}
           <span class="perM">أو $40 مدى الحياة</span>
         </div>
         
+        <div class="sar">≈ 38 ر.س <span>/ سنة</span></div>
         <ul class="feats"><li>API متوافق مع Newznab</li></ul>
         
         
@@ -898,6 +929,7 @@ footer b{color:var(--brand);font-weight:700}
           <span class="perM">Pro ~$25.50</span>
         </div>
         
+        <div class="sar">≈ 48 ر.س <span>/ سنة</span></div>
         <ul class="feats"><li>Basic و Pro</li><li>كود الخصم يطبَّق عند التسجيل</li></ul>
         <div class="codeRow">كود الخصم: <span class="code">BF2026</span></div>
         
@@ -929,6 +961,7 @@ footer b{color:var(--brand);font-weight:700}
       <li>هذا الموقع <b>دليلي/تعليمي فقط</b>، ولا يستضيف أو يرفع أو يوزّع أي ملفات أو محتوى محمي بحقوق النشر.</li>
       <li>كل ما هنا معلومات عامة عن العروض والأسعار، مع روابط تحويل إلى المواقع الرسمية للمزوّدين.</li>
       <li>جميع الأسماء والعلامات التجارية مملوكة لأصحابها، ولا توجد أي علاقة رسمية أو رعاية بين هذا الدليل وتلك الشركات.</li>
+      <li>الأسعار بالريال السعودي تحويل تقديري من سعر الصرف المعلن أعلى الصفحة، وقد يختلف المبلغ النهائي حسب طريقة الدفع والعملة.</li>
       <li>الأسعار والمدد قابلة للتغيير من المزوّد في أي وقت؛ ما يظهر بعلامة <b>✔ تحقق اليوم</b> رُوجع في 4 ديسمبر 2026، والبقية آخر تحقق لها 30 نوفمبر 2026.</li>
       <li>لا نتحمّل مسؤولية محتوى أو سياسات المواقع الخارجية، واستخدامك لها على مسؤوليتك.</li>
     </ul>
