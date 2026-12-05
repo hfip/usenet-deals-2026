@@ -146,8 +146,14 @@ html[data-theme="dark"] .dealBtn{color:#04241f}
 .disclaimer h4{margin:0 0 8px;font-size:14.5px;color:var(--text)}
 .disclaimer ul{padding-inline-start:20px;margin:0;display:grid;gap:5px}
 .disclaimer b{color:var(--text)}
-footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:18px;line-height:1.9}
-footer b{color:var(--brand);font-weight:700}
+.site-author{margin-top:26px;padding:20px 12px 4px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-align:center;line-height:1.9}
+.site-author p{margin:0 0 6px}
+.telegram{display:inline-block;color:var(--brand);font-weight:800;text-decoration:none;border-bottom:1px dashed var(--brand)}
+.telegram:hover{opacity:.75}
+.tg-handle{direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;margin-inline-start:3px}
+.dua{display:inline-block;margin-top:4px;padding:6px 12px;border-radius:10px;background:var(--brandSoft);color:var(--brand);font-size:12.5px;font-weight:700}
+.site-author .meta{font-size:11.5px;margin-top:10px;opacity:.9}
+.site-author .meta b{color:var(--brand);font-weight:700}
 
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -967,9 +973,10 @@ footer b{color:var(--brand);font-weight:700}
     </ul>
   </div>
 
-  <footer>
-    <div>دليل مستقل غير رسمي · تحديث أسبوعي كل جمعة</div>
-    <div>آخر تحديث: <b>الجمعة 4 ديسمبر 2026</b></div>
+  <footer class="site-author">
+    <p>إعداد وتنسيق: <a class="telegram" href="https://t.me/Abdulluh_X" target="_blank" rel="noopener noreferrer">عبدالله <span class="tg-handle">@Abdulluh_X</span></a> — للتواصل والجديد</p>
+    <p class="dua">هذه الصفحة مجانية، ولا تنسونا من صالح دعواتكم 🤍</p>
+    <div class="meta">دليل مستقل غير رسمي · تحديث أسبوعي كل جمعة · آخر تحديث: <b>الجمعة 4 ديسمبر 2026</b></div>
   </footer>
 </div>
 
