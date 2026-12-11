@@ -177,6 +177,9 @@ html[data-theme="dark"] .dealBtn{color:#04241f}
 html[data-theme="dark"] .cd{color:#fbbf24}
 .cd b{font-weight:800}
 .cd.over{color:var(--bad);background:var(--badSoft);border-color:transparent}
+.tbRight{display:flex;align-items:center;gap:8px}
+.hits{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:34px;padding:0 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);font-size:12.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1}
+.hits:empty{display:none}
 </style>
 </head>
 <body>
@@ -187,7 +190,10 @@ html[data-theme="dark"] .cd{color:#fbbf24}
       <div class="logo">🛰️</div>
       <div><h1>دليل عروض اليوزنت</h1><small>USENET DEALS</small></div>
     </div>
-    <button class="iconbtn" id="themeBtn" aria-label="تبديل الوضع الليلي"></button>
+    <div class="tbRight">
+      <span class="hits" id="hits" aria-label="عدد الزيارات"></span>
+      <button class="iconbtn" id="themeBtn" aria-label="تبديل الوضع الليلي"></button>
+    </div>
   </div>
 
   <div class="programHeader">
@@ -1508,6 +1514,26 @@ html[data-theme="dark"] .cd{color:#fbbf24}
   }
   tick();
   setInterval(tick, 30000);
+})();
+</script>
+<script>
+(function(){
+  var el = document.getElementById('hits');
+  if(!el) return;
+  if(!window.fetch){ el.style.display = 'none'; return; }
+  var counted = false;
+  try { counted = sessionStorage.getItem('ud2026_counted') === '1'; } catch(e) {}
+  function done(v){
+    el.textContent = v.toLocaleString('en-US');
+    if(!counted){ try { sessionStorage.setItem('ud2026_counted','1'); } catch(e) {} }
+  }
+  function load(ep, retry){
+    fetch('https://abacus.jasoncameron.dev/' + ep + '/hfip-usenet-deals-2026/visits', {cache: 'no-store'})
+      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(d){ if(d && typeof d.value === 'number'){ done(d.value); } else { throw new Error('bad'); } })
+      .catch(function(){ if(retry){ load('get', false); } else { el.style.display = 'none'; } });
+  }
+  load(counted ? 'get' : 'hit', true);
 })();
 </script>
 </body>
