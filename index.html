@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f766e">
-<title>الدليل الشامل لعروض اليوزنت — 4 ديسمبر 2026</title>
+<title>الدليل الشامل لعروض اليوزنت — 11 ديسمبر 2026</title>
 <meta name="description" content="دليل محدّث أسبوعيًا لعروض اليوزنت: اشتراكات وبلوكات وفهارس، مع الأسعار وروابط العروض الرسمية.">
 <script>try{var t=localStorage.getItem('usd-theme');if(!t)t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <style>
@@ -165,6 +165,10 @@ html[data-theme="dark"] .dealBtn{color:#04241f}
   .card{box-shadow:none;border:1px solid #cbd5e1;padding:10px;break-inside:avoid;page-break-inside:avoid}
   .dealBtn{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+.cd{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:800;color:#b45309;background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.35);border-radius:9px;padding:4px 9px}
+html[data-theme="dark"] .cd{color:#fbbf24}
+.cd b{font-weight:800}
+.cd.over{color:var(--bad);background:var(--badSoft);border-color:transparent}
 </style>
 </head>
 <body>
@@ -185,12 +189,12 @@ html[data-theme="dark"] .dealBtn{color:#04241f}
         <h2 class="phTitle">الدليل الشامل لعروض اليوزنت</h2>
         <div class="phSub">اشتراكات · بلوكات · فهارس — أسعار وروابط رسمية</div>
       </div>
-      <div class="phDate"><b>آخر تحديث</b>الجمعة 4 ديسمبر 2026</div>
+      <div class="phDate"><b>آخر تحديث</b>الجمعة 11 ديسمبر 2026</div>
     </div>
     <div class="phMeta">
-      <span class="phPill brand">27 عرضًا</span>
-      <span class="phPill">4 عروض جديدة</span>
-      <span class="phPill">خصم يصل 94%</span>
+      <span class="phPill brand">43 عرضًا</span>
+      <span class="phPill">13 جديد</span>
+      <span class="phPill">خصم يصل 74%</span>
     </div>
   </div>
 
@@ -199,13 +203,18 @@ html[data-theme="dark"] .dealBtn{color:#04241f}
     <div><b>يتم التحديث كل جمعة: </b><span>نعيد فحص الأسعار والعروض أسبوعيًا، ونحذف كل عرض منتهٍ من الصفحة.</span></div>
   </div>
 
+  <div class="notice">
+    <div class="ni">⏳</div>
+    <div><b>ينتهي قريبًا: </b><span>SignalNZB مجاني حتى 13 ديسمبر — متبقٍ <span class="cd" data-until="2026-12-13T23:59:59+03:00"><b>—</b></span> · theCubeNet عدّاد أسبوعي قد ينتهي أي لحظة.</span></div>
+  </div>
+
   <div class="hero">
-    <h2>🔥 27 عرضًا حيًّا — مسح الجمعة 4 ديسمبر 2026</h2>
-    <p>فحصنا صفحات المزوّدين الرسمية والفهارس ومنصات العروض (OzBargain، Slickdeals، HotUKDeals) — الجديد قليل لكن فيه أرخص بلوك 1TB وأرخص اشتراك أوروبي.</p>
+    <h2>🔥 43 عرضًا — مسح الجمعة 11 ديسمبر 2026</h2>
+    <p>انتهت عروض الجمعة السوداء وعادت أغلب الأسعار لطبيعتها. الباقي: أرخص اشتراك أوروبي، وأفضل باقة سنوية، وبلوكات بلا تجديد.</p>
     <div class="stats">
-      <span class="pill"><b>27</b> عرضًا</span>
-      <span class="pill"><b>13</b> تم التحقق اليوم</span>
-      <span class="pill"><b>94%</b> أعلى خصم</span>
+      <span class="pill"><b>43</b> عرضًا</span>
+      <span class="pill"><b>28</b> تحقق اليوم</span>
+      <span class="pill"><b>74%</b> أعلى خصم</span>
     </div>
   </div>
 
@@ -215,530 +224,114 @@ html[data-theme="dark"] .dealBtn{color:#04241f}
       <input id="q" type="search" placeholder="ابحث باسم المزوّد أو الميزة…" aria-label="بحث في العروض" autocomplete="off">
     </div>
     <div class="chips" id="chips" role="group" aria-label="تصفية العروض">
-      <button class="chip on" data-cat="all" aria-pressed="true">الكل <span class="c">27</span></button>
-      <button class="chip" data-cat="new" aria-pressed="false">⭐ جديد <span class="c">4</span></button>
-      <button class="chip" data-cat="sub" aria-pressed="false">اشتراكات <span class="c">21</span></button>
-      <button class="chip" data-cat="block" aria-pressed="false">بلوكات <span class="c">2</span></button>
-      <button class="chip" data-cat="index" aria-pressed="false">فهارس <span class="c">4</span></button>
-      <button class="chip" data-cat="eu" aria-pressed="false">أوروبا € <span class="c">10</span></button>
-      <button class="chip" data-cat="us" aria-pressed="false">دولار $ <span class="c">13</span></button>
+      <button class="chip on" data-cat="all" aria-pressed="true">الكل <span class="c">43</span></button>
+      <button class="chip" data-cat="new" aria-pressed="false">⭐ جديد <span class="c">13</span></button>
+      <button class="chip" data-cat="sub" aria-pressed="false">اشتراكات <span class="c">27</span></button>
+      <button class="chip" data-cat="block" aria-pressed="false">بلوكات <span class="c">7</span></button>
+      <button class="chip" data-cat="index" aria-pressed="false">فهارس <span class="c">9</span></button>
+      <button class="chip" data-cat="soon" aria-pressed="false">⏳ ينتهي قريبًا <span class="c">2</span></button>
+      <button class="chip" data-cat="ver" aria-pressed="false">✔ متحقق <span class="c">28</span></button>
+      <button class="chip" data-cat="eu" aria-pressed="false">أوروبا € <span class="c">13</span></button>
+      <button class="chip" data-cat="us" aria-pressed="false">دولار $ <span class="c">21</span></button>
     </div>
     <div class="fRow">
       <label class="selWrap">ترتيب
         <select id="sort">
           <option value="default">الافتراضي</option>
           <option value="disc">الأعلى خصمًا</option>
-          <option value="price">الأرخص شهريًا</option>
+          <option value="price">الأرخص شهريًا (اشتراكات)</option>
           <option value="new">الجديد أولًا</option>
         </select>
       </label>
-      <span class="count" id="count" aria-live="polite">يظهر <b>27</b> من 27</span>
+      <span class="count" id="count" aria-live="polite">يظهر <b>43</b> من 43</span>
     </div>
   </div>
-  <div class="rateNote">💱 الأسعار بالريال تقديرية بسعر صرف <b>1$ = 3.75 ر.س</b> و<b>1€ = 4.06 ر.س</b> (4 ديسمبر 2026) — الدفع الفعلي حسب عملة المزوّد.</div>
-
-    <section class="sec" data-sec="new">
-      <div class="sectionTitle"><h3>⭐ عروض جديدة هذا الأسبوع</h3><span class="secCount">4</span></div>
-      <div class="grid">
-      <article class="offer card" data-name="theCubeNet" data-tags="new sub us" data-disc="75" data-monthly="2.00" data-new="1">
-        <div class="oHead">
-          <div class="oIcon" style="background:linear-gradient(135deg,#1d4ed8,#0ea5e9)">CN</div>
-          <div class="oTitle">
-            <h4>theCubeNet <span class="newTag">جديد</span></h4>
-            <div class="oTag">أرخص سنة + أرخص بلوك</div>
-          </div>
-          <span class="disc">-75%</span>
-        </div>
-        <div class="priceRow">
-          <span class="price ltr">$24</span>
-          <span class="per">/ سنة</span>
-          <span class="perM">$2/شهر</span>
-        </div>
-        <div class="oldRow"><s>$95.88</s><span class="save">توفير 75%</span></div>
-        <div class="sar">≈ 90 ر.س <span>/ سنة</span></div>
-        <ul class="feats"><li>100 اتصال · 5900+ يوم احتفاظ</li><li>سنتان بـ $40 ($1.67/شهر)</li><li>بلوك 1TB بـ $10 لا ينتهي</li><li>بلوك 25GB بـ $0.99</li></ul>
-        
-        <div class="warn">⏳ عدّاد BF26 مباشر — السعر يتغيّر بعده</div>
-        <div class="oFoot">
-          <span class="renew"></span>
-          <span class="verif">✔ تحقق اليوم</span>
-          <a class="dealBtn" href="https://thecubenet.com/bf26.htm" target="_blank" rel="noopener nofollow">اشترك ←</a>
-        </div>
-      </article>
-      <article class="offer card" data-name="Tweaknews" data-tags="new sub eu" data-disc="69" data-monthly="3.99" data-new="1">
-        <div class="oHead">
-          <div class="oIcon" style="background:linear-gradient(135deg,#15803d,#4ade80)">TW</div>
-          <div class="oTitle">
-            <h4>Tweaknews <span class="newTag">جديد</span></h4>
-            <div class="oTag">رجع بعرض سنوي</div>
-          </div>
-          <span class="disc">-69%</span>
-        </div>
-        <div class="priceRow">
-          <span class="price ltr">€47.88</span>
-          <span class="per">/ سنة</span>
-          <span class="perM">€3.99/شهر</span>
-        </div>
-        <div class="oldRow"><s>€155.40</s><span class="save">توفير 69%</span></div>
-        <div class="sar">≈ 194 ر.س <span>/ سنة</span></div>
-        <ul class="feats"><li>غير محدود · 60 اتصال</li><li>6000 يوم احتفاظ</li><li>VPN + قارئ أخبار</li></ul>
-        
-        
-        <div class="oFoot">
-          <span class="renew">🔄 يتجدد سنويًا</span>
-          <span class="verif">✔ تحقق اليوم</span>
-          <a class="dealBtn" href="https://www.tweaknews.eu/en/landing/special-deal" target="_blank" rel="noopener nofollow">اشترك ←</a>
-        </div>
-      </article>
-      <article class="offer card" data-name="EasyUsenet" data-tags="new sub eu" data-disc="33" data-monthly="3.98" data-new="1">
-        <div class="oHead">
-          <div class="oIcon" style="background:linear-gradient(135deg,#4338ca,#818cf8)">EU</div>
-          <div class="oTitle">
-            <h4>EasyUsenet <span class="newTag">جديد</span></h4>
-            <div class="oTag">أرخص اشتراك أوروبي</div>
-          </div>
-          <span class="disc">-33%</span>
-        </div>
-        <div class="priceRow">
-          <span class="price ltr">€47.76</span>
-          <span class="per">/ سنة</span>
-          <span class="perM">€3.98/شهر</span>
-        </div>
-        <div class="oldRow"><s>€5.98/شهر</s><span class="save">توفير 33%</span></div>
-        <div class="sar">≈ 194 ر.س <span>/ سنة</span></div>
-        <ul class="feats"><li>غير محدود · 100 اتصال</li><li>4000+ يوم احتفاظ</li><li>سعر ثابت لا يتغيّر</li></ul>
-        
-        
-        <div class="oFoot">
-          <span class="renew"></span>
-          <span class="verif">✔ تحقق اليوم</span>
-          <a class="dealBtn" href="https://www.easyusenet.nl/plans" target="_blank" rel="noopener nofollow">اشترك ←</a>
-        </div>
-      </article>
-      <article class="offer card" data-name="XS News — بلوك 5TB" data-tags="new block eu" data-disc="50" data-monthly="" data-new="1">
-        <div class="oHead">
-          <div class="oIcon" style="background:linear-gradient(135deg,#b45309,#fbbf24)">XS</div>
-          <div class="oTitle">
-            <h4>XS News — بلوك 5TB <span class="newTag">جديد</span></h4>
-            <div class="oTag">أرخص سعر لكل جيجا</div>
-          </div>
-          <span class="disc">-50%</span>
-        </div>
-        <div class="priceRow">
-          <span class="price ltr">€59.95</span>
-          <span class="per">/ 5TB</span>
-          <span class="perM">€1.20/100GB</span>
-        </div>
-        <div class="oldRow"><s>€119.95</s><span class="save">توفير 50%</span></div>
-        <div class="sar">≈ 243 ر.س <span>/ 5TB</span></div>
-        <ul class="feats"><li>200 اتصال</li><li>لا ينتهي — رصيد دائم</li><li>تشفير TLS</li></ul>
-        
-        
-        <div class="oFoot">
-          <span class="renew"></span>
-          <span class="verif">✔ تحقق اليوم</span>
-          <a class="dealBtn" href="https://www.xsnews.com/block.html" target="_blank" rel="noopener nofollow">اشترك ←</a>
-        </div>
-      </article>
-      </div>
-    </section>
+  <div class="rateNote">💱 الأسعار بالريال تقديرية بسعر صرف <b>1$ = 3.75 ر.س</b> و<b>1€ = 4.06 ر.س</b> (11 ديسمبر 2026) — الدفع الفعلي حسب عملة المزوّد.</div>
 
     <section class="sec" data-sec="best">
-      <div class="sectionTitle"><h3>🏆 أقوى العروض (أفضل قيمة)</h3><span class="secCount">4</span></div>
+      <div class="sectionTitle"><h3>🏆 أفضل قيمة هذا الأسبوع</h3><span class="secCount">4</span></div>
       <div class="grid">
-      <article class="offer card" data-name="Newshosting" data-tags="sub us" data-disc="92" data-monthly="1.67" data-new="0">
-        <div class="oHead">
-          <div class="oIcon" style="background:linear-gradient(135deg,#0f766e,#14b8a6)">NH</div>
-          <div class="oTitle">
-            <h4>Newshosting </h4>
-            <div class="oTag">أفضل قيمة شاملة</div>
-          </div>
-          <span class="disc">-92%</span>
-        </div>
-        <div class="priceRow">
-          <span class="price ltr">$25.05</span>
-          <span class="per">/ 15 شهرًا</span>
-          <span class="perM">$1.67/شهر</span>
-        </div>
-        <div class="oldRow"><s>$299.10</s><span class="save">توفير 92%</span></div>
-        <div class="sar">≈ 94 ر.س <span>/ 15 شهرًا</span></div>
-        <ul class="feats"><li>غير محدود · 100 اتصال · 6685 يوم</li><li>يشمل Easynews + Tweaknews</li><li>VPN + قارئ أخبار مجاني</li></ul>
-        
-        
-        <div class="oFoot">
-          <span class="renew">🔄 يتجدد $71.88 سنويًا</span>
-          <span class="verif">✔ تحقق اليوم</span>
-          <a class="dealBtn" href="https://controlpanel.newshosting.com/signup/index.php?promo=pb6xr" target="_blank" rel="noopener nofollow">اشترك ←</a>
-        </div>
-      </article>
-      <article class="offer card" data-name="Easynews" data-tags="sub us" data-disc="94" data-monthly="1.65" data-new="0">
-        <div class="oHead">
-          <div class="oIcon" style="background:linear-gradient(135deg,#0284c7,#38bdf8)">EN</div>
-          <div class="oTitle">
-            <h4>Easynews </h4>
-            <div class="oTag">الأرخص عالميًا</div>
-          </div>
-          <span class="disc">-94%</span>
-        </div>
-        <div class="priceRow">
-          <span class="price ltr">$24.75</span>
-          <span class="per">/ 15 شهرًا</span>
-          <span class="perM">$1.65/شهر</span>
-        </div>
-        <div class="oldRow"><s>$449.10</s><span class="save">توفير 94%</span></div>
-        <div class="sar">≈ 93 ر.س <span>/ 15 شهرًا</span></div>
-        <ul class="feats"><li>بحث ويب + NNTP غير محدود</li><li>VPN مجاني مع الاشتراك</li></ul>
-        
-        
-        <div class="oFoot">
-          <span class="renew">🔄 يتجدد $89.99 سنويًا</span>
-          <span class="verif">✔ تحقق اليوم</span>
-          <a class="dealBtn" href="https://signup.easynews.com/checkout/exclusive-deal-for-you/" target="_blank" rel="noopener nofollow">اشترك ←</a>
-        </div>
-      </article>
-      <article class="offer card" data-name="Eweka" data-tags="sub eu" data-disc="83" data-monthly="2.50" data-new="0">
-        <div class="oHead">
-          <div class="oIcon" style="background:linear-gradient(135deg,#6d28d9,#a78bfa)">EW</div>
-          <div class="oTitle">
-            <h4>Eweka </h4>
-            <div class="oTag">أفضل مزوّد أوروبي</div>
-          </div>
-          <span class="disc">-83%</span>
-        </div>
-        <div class="priceRow">
-          <span class="price ltr">€37.50</span>
-          <span class="per">/ 15 شهرًا</span>
-          <span class="perM">€2.50/شهر</span>
-        </div>
-        <div class="oldRow"><s>€217.35</s><span class="save">توفير 83%</span></div>
-        <div class="sar">≈ 152 ر.س <span>/ 15 شهرًا</span></div>
-        <ul class="feats"><li>غير محدود · 50 اتصال · 6682 يوم</li><li>VPN + Easynews مجاني</li></ul>
-        
-        
-        <div class="oFoot">
-          <span class="renew">🔄 يتجدد €71.88 سنويًا</span>
-          <span class="verif">✔ تحقق اليوم</span>
-          <a class="dealBtn" href="https://www.eweka.nl/en/landing/your-exclusive-deal1" target="_blank" rel="noopener nofollow">اشترك ←</a>
-        </div>
-      </article>
-      <article class="offer card" data-name="Newsgroup Ninja" data-tags="sub us" data-disc="81" data-monthly="2.50" data-new="0">
-        <div class="oHead">
-          <div class="oIcon" style="background:linear-gradient(135deg,#334155,#64748b)">NJ</div>
-          <div class="oTitle">
-            <h4>Newsgroup Ninja </h4>
-            <div class="oTag">3 أشهر مجانًا</div>
-          </div>
-          <span class="disc">-81%</span>
-        </div>
-        <div class="priceRow">
-          <span class="price ltr">$37.50</span>
-          <span class="per">/ 15 شهرًا</span>
-          <span class="perM">$2.50/شهر</span>
-        </div>
-        <div class="oldRow"><s>$199.50</s><span class="save">توفير 81%</span></div>
-        <div class="sar">≈ 141 ر.س <span>/ 15 شهرًا</span></div>
-        <ul class="feats"><li>+3 أشهر مجانًا</li><li>750GB سيرفر Tweaknews</li><li>VPN مجاني</li></ul>
-        
-        
-        <div class="oFoot">
-          <span class="renew">🔄 يتجدد $89.99 سنويًا</span>
-          <span class="verif">✔ تحقق اليوم</span>
-          <a class="dealBtn" href="https://www.newsgroup.ninja/en/landing/special-deal" target="_blank" rel="noopener nofollow">اشترك ←</a>
-        </div>
-      </article>
-      </div>
-    </section>
-
-    <section class="sec" data-sec="cheap">
-      <div class="sectionTitle"><h3>💰 عروض اقتصادية (تحت $30 / €30)</h3><span class="secCount">10</span></div>
-      <div class="grid">
-      <article class="offer card" data-name="Pure Usenet" data-tags="sub eu" data-disc="84" data-monthly="1.99" data-new="0">
-        <div class="oHead">
-          <div class="oIcon" style="background:linear-gradient(135deg,#0e7490,#22d3ee)">PU</div>
-          <div class="oTitle">
-            <h4>Pure Usenet </h4>
-            <div class="oTag">أوروبي رخيص</div>
-          </div>
-          <span class="disc">-84%</span>
-        </div>
-        <div class="priceRow">
-          <span class="price ltr">€29.85</span>
-          <span class="per">/ 15 شهرًا</span>
-          <span class="perM">€1.99/شهر</span>
-        </div>
-        <div class="oldRow"><s>€186.90</s><span class="save">توفير 84%</span></div>
-        <div class="sar">≈ 121 ر.س <span>/ 15 شهرًا</span></div>
-        <ul class="feats"><li>غير محدود · 40 اتصال</li><li>VPN مجاني</li></ul>
-        
-        
-        <div class="oFoot">
-          <span class="renew">🔄 يتجدد €59.88 سنويًا</span>
-          <span class="verif">✔ تحقق اليوم</span>
-          <a class="dealBtn" href="https://www.pureusenet.nl/en/landing/bestespecial1" target="_blank" rel="noopener nofollow">اشترك ←</a>
-        </div>
-      </article>
-      <article class="offer card" data-name="Sunny Usenet" data-tags="sub eu" data-disc="84" data-monthly="1.99" data-new="0">
-        <div class="oHead">
-          <div class="oIcon" style="background:linear-gradient(135deg,#b45309,#fbbf24)">SU</div>
-          <div class="oTitle">
-            <h4>Sunny Usenet </h4>
-            <div class="oTag">نفس سعر Pure</div>
-          </div>
-          <span class="disc">-84%</span>
-        </div>
-        <div class="priceRow">
-          <span class="price ltr">€29.85</span>
-          <span class="per">/ 15 شهرًا</span>
-          <span class="perM">€1.99/شهر</span>
-        </div>
-        <div class="oldRow"><s>€191.70</s><span class="save">توفير 84%</span></div>
-        <div class="sar">≈ 121 ر.س <span>/ 15 شهرًا</span></div>
-        <ul class="feats"><li>غير محدود · 40 اتصال</li><li>4100 يوم احتفاظ</li></ul>
-        
-        
-        <div class="oFoot">
-          <span class="renew">🔄 يتجدد €59.88 سنويًا</span>
-          <span class="verif">✔ تحقق اليوم</span>
-          <a class="dealBtn" href="https://www.sunnyusenet.com/en/landing/unlimitedsavings" target="_blank" rel="noopener nofollow">اشترك ←</a>
-        </div>
-      </article>
-      <article class="offer card" data-name="ViperNews" data-tags="sub us" data-disc="0" data-monthly="2.00" data-new="0">
-        <div class="oHead">
-          <div class="oIcon" style="background:linear-gradient(135deg,#047857,#34d399)">VP</div>
-          <div class="oTitle">
-            <h4>ViperNews </h4>
-            <div class="oTag">سعر ثابت</div>
-          </div>
-          <span class="disc soft">ثابت</span>
-        </div>
-        <div class="priceRow">
-          <span class="price ltr">$24</span>
-          <span class="per">/ سنة</span>
-          <span class="perM">$2/شهر</span>
-        </div>
-        
-        <div class="sar">≈ 90 ر.س <span>/ سنة</span></div>
-        <ul class="feats"><li>غير محدود · 40 اتصال</li><li>تجربة 7 أيام · استرجاع 30 يومًا</li></ul>
-        
-        
-        <div class="oFoot">
-          <span class="renew"></span>
-          <span class="verif">✔ تحقق اليوم</span>
-          <a class="dealBtn" href="https://www.vipernews.com/sign-up/120/1y/" target="_blank" rel="noopener nofollow">اشترك ←</a>
-        </div>
-      </article>
-      <article class="offer card" data-name="NewsDemon" data-tags="sub us" data-disc="50" data-monthly="2.00" data-new="0">
-        <div class="oHead">
-          <div class="oIcon" style="background:linear-gradient(135deg,#be123c,#fb7185)">ND</div>
-          <div class="oTitle">
-            <h4>NewsDemon </h4>
-            <div class="oTag">سنتان بسعر سنة</div>
-          </div>
-          <span class="disc">-50%</span>
-        </div>
-        <div class="priceRow">
-          <span class="price ltr">$48</span>
-          <span class="per">/ سنتان</span>
-          <span class="perM">$2/شهر</span>
-        </div>
-        <div class="oldRow"><s>$96</s><span class="save">توفير 50%</span></div>
-        <div class="sar">≈ 180 ر.س <span>/ سنتان</span></div>
-        <ul class="feats"><li>غير محدود · 50 اتصال · 5957 يوم</li><li>تشفير post-quantum</li></ul>
-        
-        <div class="warn">⏳ عرض نهاية الأسبوع فقط</div>
-        <div class="oFoot">
-          <span class="renew">🔄 يتجدد $45 كل سنتين</span>
-          <span class="verif">✔ تحقق اليوم</span>
-          <a class="dealBtn" href="https://www.newsdemon.com/black-friday-2026/" target="_blank" rel="noopener nofollow">اشترك ←</a>
-        </div>
-      </article>
-      <article class="offer card" data-name="ThunderNews" data-tags="sub us" data-disc="67" data-monthly="2.00" data-new="0">
-        <div class="oHead">
-          <div class="oIcon" style="background:linear-gradient(135deg,#a16207,#facc15)">TH</div>
-          <div class="oTitle">
-            <h4>ThunderNews </h4>
-            <div class="oTag">خيارات مرنة</div>
-          </div>
-          <span class="disc">-67%</span>
-        </div>
-        <div class="priceRow">
-          <span class="price ltr">$24</span>
-          <span class="per">/ سنة</span>
-          <span class="perM">$2/شهر</span>
-        </div>
-        <div class="oldRow"><s>$72</s><span class="save">توفير 67%</span></div>
-        <div class="sar">≈ 90 ر.س <span>/ سنة</span></div>
-        <ul class="feats"><li>6 أشهر $12 · شهر $3</li><li>بلوك 2TB بـ $10 · 500GB بـ $3</li></ul>
-        
-        
-        <div class="oFoot">
-          <span class="renew"></span>
-          
-          <a class="dealBtn" href="https://members.thundernews.com/blackfriday" target="_blank" rel="noopener nofollow">اشترك ←</a>
-        </div>
-      </article>
-      <article class="offer card" data-name="Usenet Prime" data-tags="sub us" data-disc="60" data-monthly="2.50" data-new="0">
-        <div class="oHead">
-          <div class="oIcon" style="background:linear-gradient(135deg,#c2410c,#fb923c)">UP</div>
-          <div class="oTitle">
-            <h4>Usenet Prime </h4>
-            <div class="oTag">اشتراك + بلوك 2TB</div>
-          </div>
-          <span class="disc">-60%</span>
-        </div>
-        <div class="priceRow">
-          <span class="price ltr">$30</span>
-          <span class="per">/ سنة</span>
-          <span class="perM">+ بلوك 2TB XSNews</span>
-        </div>
-        <div class="oldRow"><s>$75</s><span class="save">توفير 60%</span></div>
-        <div class="sar">≈ 112 ر.س <span>/ سنة</span></div>
-        <ul class="feats"><li>غير محدود · 50 اتصال · 5912+ يوم</li><li>سيرفرات أمريكية وأوروبية + SSL</li><li>سنتان $50 بدل $120</li><li>بلوك 2TB+2TB بـ $25 (لا ينتهي)</li></ul>
-        
-        
-        <div class="oFoot">
-          <span class="renew"></span>
-          <span class="verif">✔ تحقق اليوم</span>
-          <a class="dealBtn" href="https://usenetprime.com/bf26/" target="_blank" rel="noopener nofollow">اشترك ←</a>
-        </div>
-      </article>
-      <article class="offer card" data-name="StingyUsenet" data-tags="sub eu" data-disc="50" data-monthly="2.29" data-new="0">
-        <div class="oHead">
-          <div class="oIcon" style="background:linear-gradient(135deg,#78350f,#d97706)">ST</div>
-          <div class="oTitle">
-            <h4>StingyUsenet </h4>
-            <div class="oTag">أوروبي اقتصادي</div>
-          </div>
-          <span class="disc">-50%</span>
-        </div>
-        <div class="priceRow">
-          <span class="price ltr">€27.48</span>
-          <span class="per">/ سنة</span>
-          <span class="perM">€2.29/شهر</span>
-        </div>
-        <div class="oldRow"><s>€54.95</s><span class="save">توفير 50%</span></div>
-        <div class="sar">≈ 112 ر.س <span>/ سنة</span></div>
-        <ul class="feats"><li>6 أشهر €14.48 · شهر €2.48</li><li>50 اتصال</li></ul>
-        
-        
-        <div class="oFoot">
-          <span class="renew"></span>
-          
-          <a class="dealBtn" href="https://stingyusenet.com/en/black-friday-2026/" target="_blank" rel="noopener nofollow">اشترك ←</a>
-        </div>
-      </article>
-      <article class="offer card" data-name="TurboUsenet" data-tags="sub eu" data-disc="50" data-monthly="2.29" data-new="0">
-        <div class="oHead">
-          <div class="oIcon" style="background:linear-gradient(135deg,#b91c1c,#f87171)">TB</div>
-          <div class="oTitle">
-            <h4>TurboUsenet </h4>
-            <div class="oTag">نفس سعر Stingy</div>
-          </div>
-          <span class="disc">-50%</span>
-        </div>
-        <div class="priceRow">
-          <span class="price ltr">€27.48</span>
-          <span class="per">/ سنة</span>
-          <span class="perM">€2.29/شهر</span>
-        </div>
-        <div class="oldRow"><s>€54.95</s><span class="save">توفير 50%</span></div>
-        <div class="sar">≈ 112 ر.س <span>/ سنة</span></div>
-        <ul class="feats"><li>6 أشهر €14.48 · شهر €2.48</li><li>ينتهي 8 ديسمبر</li></ul>
-        
-        <div class="warn">⏳ ينتهي 8 ديسمبر</div>
-        <div class="oFoot">
-          <span class="renew"></span>
-          
-          <a class="dealBtn" href="https://turbousenet.com/en/black-friday-2026/" target="_blank" rel="noopener nofollow">اشترك ←</a>
-        </div>
-      </article>
-      <article class="offer card" data-name="NewsgroupDirect" data-tags="sub us" data-disc="0" data-monthly="2.33" data-new="0">
-        <div class="oHead">
-          <div class="oIcon" style="background:linear-gradient(135deg,#1d4ed8,#0ea5e9)">NG</div>
-          <div class="oTitle">
-            <h4>NewsgroupDirect </h4>
-            <div class="oTag">4 شبكات في باقة</div>
-          </div>
-          <span class="disc soft">باقة</span>
-        </div>
-        <div class="priceRow">
-          <span class="price ltr">$35</span>
-          <span class="per">/ 15 شهرًا</span>
-          <span class="perM">$2.33/شهر</span>
-        </div>
-        
-        <div class="sar">≈ 131 ر.س <span>/ 15 شهرًا</span></div>
-        <ul class="feats"><li>Grand Slam (4 شبكات) بـ $45 / 15 شهرًا</li><li>100 اتصال + VPN</li></ul>
-        
-        
-        <div class="oFoot">
-          <span class="renew"></span>
-          
-          <a class="dealBtn" href="https://newsgroupdirect.com/member/billing/?deal=&amp;plan=g23M" target="_blank" rel="noopener nofollow">اشترك ←</a>
-        </div>
-      </article>
-      <article class="offer card" data-name="CheapNews" data-tags="sub eu" data-disc="67" data-monthly="3.25" data-new="0">
+      <article class="offer card" data-name="Cheapnews" data-tags="sub eu ver" data-disc="67" data-monthly="3.25" data-new="0">
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#4d7c0f,#a3e635)">CH</div>
           <div class="oTitle">
-            <h4>CheapNews </h4>
-            <div class="oTag">يتجدد بنفس السعر</div>
+            <h4>Cheapnews </h4>
+            <div class="oTag">أفضل قيمة أوروبية</div>
           </div>
           <span class="disc">-67%</span>
         </div>
         <div class="priceRow">
           <span class="price ltr">€39</span>
           <span class="per">/ سنة</span>
-          
+          <span class="perM">€3.25/شهر</span>
         </div>
         <div class="oldRow"><s>€117</s><span class="save">توفير 67%</span></div>
         <div class="sar">≈ 158 ر.س <span>/ سنة</span></div>
-        <ul class="feats"><li>خطة 120Mbit بـ €49/سنة بكود ultimate25</li></ul>
+        <ul class="feats"><li>120Mbit · تحميل غير محدود</li><li>4000+ يوم حفظ · تجربة 20GB</li><li>شرائح US/EU · 50 اتصالًا</li></ul>
         <div class="codeRow">كود الخصم: <span class="code">bf261</span></div>
         
         <div class="oFoot">
-          <span class="renew"></span>
-          
+          <span class="renew">🔄 يتجدد بنفس السعر €39</span>
+          <span class="verif">✔ تحقق اليوم</span>
           <a class="dealBtn" href="https://www.cheapnews.eu/" target="_blank" rel="noopener nofollow">اشترك ←</a>
         </div>
       </article>
-      </div>
-    </section>
-
-    <section class="sec" data-sec="other">
-      <div class="sectionTitle"><h3>🌐 مزوّدون آخرون</h3><span class="secCount">4</span></div>
-      <div class="grid">
-      <article class="offer card" data-name="XS News" data-tags="sub eu" data-disc="0" data-monthly="3.95" data-new="0">
+      <article class="offer card" data-name="Easynews" data-tags="sub us ver" data-disc="0" data-monthly="1.99" data-new="0">
         <div class="oHead">
-          <div class="oIcon" style="background:linear-gradient(135deg,#0284c7,#38bdf8)">XS</div>
+          <div class="oIcon" style="background:linear-gradient(135deg,#0284c7,#38bdf8)">EN</div>
           <div class="oTitle">
-            <h4>XS News </h4>
-            <div class="oTag">سعر ثابت للأبد</div>
+            <h4>Easynews </h4>
+            <div class="oTag">أفضل بحث ويب</div>
           </div>
-          <span class="disc soft">ثابت</span>
+          <span class="disc soft">عرض 15 شهرًا</span>
         </div>
         <div class="priceRow">
-          <span class="price ltr">€47.40</span>
-          <span class="per">/ سنة</span>
-          <span class="perM">€3.95/شهر</span>
+          <span class="price ltr">$29.85</span>
+          <span class="per">/ 15 شهرًا</span>
+          <span class="perM">$1.99/شهر</span>
         </div>
         
-        <div class="sar">≈ 192 ر.س <span>/ سنة</span></div>
-        <ul class="feats"><li>سنتان €70.80 (€2.95/شهر)</li><li>100 اتصال</li></ul>
+        <div class="sar">≈ 112 ر.س <span>/ 15 شهرًا</span></div>
+        <ul class="feats"><li>NNTP غير محدود + بحث Easynews</li><li>VPN + 60 اتصالًا · 6692 يوم</li></ul>
         
         
         <div class="oFoot">
-          <span class="renew"></span>
-          
-          <a class="dealBtn" href="https://www.xsnews.com/blackfriday.html" target="_blank" rel="noopener nofollow">اشترك ←</a>
+          <span class="renew">🔄 يتجدد $89.99/سنة</span>
+          <span class="verif">✔ تحقق اليوم</span>
+          <a class="dealBtn" href="https://signup.easynews.com/checkout/exclusive-deal-for-you/" target="_blank" rel="noopener nofollow">اشترك ←</a>
         </div>
       </article>
-      <article class="offer card" data-name="Supernews" data-tags="sub us" data-disc="51" data-monthly="4.00" data-new="0">
+      <article class="offer card" data-name="Newsgroup Ninja" data-tags="sub us ver" data-disc="27" data-monthly="5.83" data-new="0">
         <div class="oHead">
-          <div class="oIcon" style="background:linear-gradient(135deg,#4338ca,#818cf8)">SN</div>
+          <div class="oIcon" style="background:linear-gradient(135deg,#334155,#64748b)">NJ</div>
+          <div class="oTitle">
+            <h4>Newsgroup Ninja </h4>
+            <div class="oTag">خصم 27%</div>
+          </div>
+          <span class="disc">-27%</span>
+        </div>
+        <div class="priceRow">
+          <span class="price ltr">$69.99</span>
+          <span class="per">/ سنة</span>
+          <span class="perM">$5.83/شهر</span>
+        </div>
+        <div class="oldRow"><s>$95.88</s><span class="save">توفير 27%</span></div>
+        <div class="sar">≈ 262 ر.س <span>/ سنة</span></div>
+        <ul class="feats"><li>غير محدود · VPN مجاني</li><li>50 اتصالًا · 6692 يوم حفظ</li></ul>
+        
+        
+        <div class="oFoot">
+          <span class="renew">🔄 يتجدد $69.99/سنة</span>
+          <span class="verif">✔ تحقق اليوم</span>
+          <a class="dealBtn" href="https://www.newsgroup.ninja/en/signup" target="_blank" rel="noopener nofollow">اشترك ←</a>
+        </div>
+      </article>
+      <article class="offer card" data-name="Supernews" data-tags="sub us ver" data-disc="51" data-monthly="4.00" data-new="0">
+        <div class="oHead">
+          <div class="oIcon" style="background:linear-gradient(135deg,#0284c7,#38bdf8)">SN</div>
           <div class="oTitle">
             <h4>Supernews </h4>
-            <div class="oTag">سنة أولى مخفّضة</div>
+            <div class="oTag">أول سنة مخفّضة</div>
           </div>
           <span class="disc">-51%</span>
         </div>
@@ -749,13 +342,144 @@ html[data-theme="dark"] .dealBtn{color:#04241f}
         </div>
         <div class="oldRow"><s>$99</s><span class="save">توفير 51%</span></div>
         <div class="sar">≈ 180 ر.س <span>/ سنة أولى</span></div>
-        <ul class="feats"><li>غير محدود سنة كاملة</li><li>يتجدد $99/سنة</li></ul>
+        <ul class="feats"><li>غير محدود · 30 اتصالًا</li><li>حفظ 3+ سنوات ثنائي / 20+ سنة نصي</li><li>تجربة 14 يومًا</li></ul>
         
         
         <div class="oFoot">
-          <span class="renew">🔄 يتجدد $99 سنويًا</span>
-          
+          <span class="renew">🔄 يتجدد $99/سنة</span>
+          <span class="verif">✔ تحقق اليوم</span>
           <a class="dealBtn" href="https://www.supernews.com/" target="_blank" rel="noopener nofollow">اشترك ←</a>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <section class="sec" data-sec="prov">
+      <div class="sectionTitle"><h3>🌐 المزوّدون (اشتراكات)</h3><span class="secCount">23</span></div>
+      <div class="grid">
+      <article class="offer card" data-name="Newshosting" data-tags="sub us ver" data-disc="35" data-monthly="12.95" data-new="0">
+        <div class="oHead">
+          <div class="oIcon" style="background:linear-gradient(135deg,#0f766e,#14b8a6)">NH</div>
+          <div class="oTitle">
+            <h4>Newshosting </h4>
+            <div class="oTag">الأقوى في الاحتفاظ</div>
+          </div>
+          <span class="disc">-35%</span>
+        </div>
+        <div class="priceRow">
+          <span class="price ltr">$12.95</span>
+          <span class="per">/ شهر</span>
+          <span class="perM">$155.40/سنة</span>
+        </div>
+        <div class="oldRow"><s>$19.94</s><span class="save">توفير 35%</span></div>
+        <div class="sar">≈ 49 ر.س <span>/ شهر</span></div>
+        <ul class="feats"><li>100 اتصال · 6691+ يوم</li><li>VPN + بحث Easynews</li><li>Lite $10 · XL $15.83</li></ul>
+        
+        
+        <div class="oFoot">
+          <span class="renew"></span>
+          <span class="verif">✔ تحقق اليوم</span>
+          <a class="dealBtn" href="https://controlpanel.newshosting.com/signup/?rate=1" target="_blank" rel="noopener nofollow">اشترك ←</a>
+        </div>
+      </article>
+      <article class="offer card" data-name="Eweka" data-tags="sub eu ver" data-disc="52" data-monthly="6.99" data-new="0">
+        <div class="oHead">
+          <div class="oIcon" style="background:linear-gradient(135deg,#6d28d9,#a78bfa)">EW</div>
+          <div class="oTitle">
+            <h4>Eweka </h4>
+            <div class="oTag">أوروبي · NTD</div>
+          </div>
+          <span class="disc">-52%</span>
+        </div>
+        <div class="priceRow">
+          <span class="price ltr">€6.99</span>
+          <span class="per">/ شهر</span>
+          <span class="perM">€104.85 / 15 شهرًا</span>
+        </div>
+        <div class="oldRow"><s>€14.49</s><span class="save">توفير 52%</span></div>
+        <div class="sar">≈ 28 ر.س <span>/ شهر</span></div>
+        <ul class="feats"><li>50 اتصالًا · 6689 يوم</li><li>VPN مجاني · EU/NTD</li></ul>
+        
+        
+        <div class="oFoot">
+          <span class="renew"></span>
+          <span class="verif">✔ تحقق اليوم</span>
+          <a class="dealBtn" href="https://www.eweka.nl/en/checkout?p=15mo" target="_blank" rel="noopener nofollow">اشترك ←</a>
+        </div>
+      </article>
+      <article class="offer card" data-name="UsenetServer" data-tags="sub us ver" data-disc="60" data-monthly="7.95" data-new="0">
+        <div class="oHead">
+          <div class="oIcon" style="background:linear-gradient(135deg,#6d28d9,#a78bfa)">US</div>
+          <div class="oTitle">
+            <h4>UsenetServer </h4>
+            <div class="oTag">باقة 12 شهرًا</div>
+          </div>
+          <span class="disc">-60%</span>
+        </div>
+        <div class="priceRow">
+          <span class="price ltr">$95.40</span>
+          <span class="per">/ سنة</span>
+          <span class="perM">$7.95/شهر</span>
+        </div>
+        <div class="oldRow"><s>$19.94/شهر</s><span class="save">توفير 60%</span></div>
+        <div class="sar">≈ 358 ر.س <span>/ سنة</span></div>
+        <ul class="feats"><li>6692 يوم · 50 اتصالًا</li><li>VPN مجاني + بلوك 2TB Tweaknews</li><li>3 أشهر بـ $26.85</li></ul>
+        
+        
+        <div class="oFoot">
+          <span class="renew"></span>
+          <span class="verif">✔ تحقق اليوم</span>
+          <a class="dealBtn" href="https://www.usenetserver.com/pricing/" target="_blank" rel="noopener nofollow">اشترك ←</a>
+        </div>
+      </article>
+      <article class="offer card" data-name="Usenet Prime" data-tags="sub us ver" data-disc="33" data-monthly="4.17" data-new="0">
+        <div class="oHead">
+          <div class="oIcon" style="background:linear-gradient(135deg,#c2410c,#fb923c)">UP</div>
+          <div class="oTitle">
+            <h4>Usenet Prime </h4>
+            <div class="oTag">حزمة + 750GB</div>
+          </div>
+          <span class="disc">-33%</span>
+        </div>
+        <div class="priceRow">
+          <span class="price ltr">$50</span>
+          <span class="per">/ سنة</span>
+          <span class="perM">$4.17/شهر</span>
+        </div>
+        <div class="oldRow"><s>$75</s><span class="save">توفير 33%</span></div>
+        <div class="sar">≈ 188 ر.س <span>/ سنة</span></div>
+        <ul class="feats"><li>غير محدود + 750GB XS News</li><li>50 اتصالًا · 5913+ يوم</li><li>بلوك 1TB بـ $35</li></ul>
+        
+        
+        <div class="oFoot">
+          <span class="renew">🔄 يتجدد $50/سنة</span>
+          <span class="verif">✔ تحقق اليوم</span>
+          <a class="dealBtn" href="https://www.usenetprime.com/pricing" target="_blank" rel="noopener nofollow">اشترك ←</a>
+        </div>
+      </article>
+      <article class="offer card" data-name="theCubeNet" data-tags="sub us soon ver" data-disc="48" data-monthly="4.17" data-new="0">
+        <div class="oHead">
+          <div class="oIcon" style="background:linear-gradient(135deg,#1d4ed8,#0ea5e9)">CN</div>
+          <div class="oTitle">
+            <h4>theCubeNet </h4>
+            <div class="oTag">عدّاد أسبوعي</div>
+          </div>
+          <span class="disc">-48%</span>
+        </div>
+        <div class="priceRow">
+          <span class="price ltr">$50</span>
+          <span class="per">/ سنة</span>
+          <span class="perM">$4.17/شهر</span>
+        </div>
+        <div class="oldRow"><s>$95.88</s><span class="save">توفير 48%</span></div>
+        <div class="sar">≈ 188 ر.س <span>/ سنة</span></div>
+        <ul class="feats"><li>100 اتصال · 5900+ يوم</li><li>سيرفرات US/EU · 50GB تجربة</li><li>بلوك 1TB بـ $45</li></ul>
+        
+        <div class="warn">⏳ عدّاد أسبوعي — قد ينتهي أي لحظة</div>
+        <div class="oFoot">
+          <span class="renew"></span>
+          <span class="verif">✔ تحقق اليوم</span>
+          <a class="dealBtn" href="https://thecubenet.com/" target="_blank" rel="noopener nofollow">اشترك ←</a>
         </div>
       </article>
       <article class="offer card" data-name="Giganews" data-tags="sub us" data-disc="74" data-monthly="4.65" data-new="0">
@@ -763,7 +487,7 @@ html[data-theme="dark"] .dealBtn{color:#04241f}
           <div class="oIcon" style="background:linear-gradient(135deg,#334155,#64748b)">GN</div>
           <div class="oTitle">
             <h4>Giganews </h4>
-            <div class="oTag">مع VPN</div>
+            <div class="oTag">مع VyprVPN</div>
           </div>
           <span class="disc">-74%</span>
         </div>
@@ -774,108 +498,733 @@ html[data-theme="dark"] .dealBtn{color:#04241f}
         </div>
         <div class="oldRow"><s>$217.39</s><span class="save">توفير 74%</span></div>
         <div class="sar">≈ 210 ر.س <span>/ سنة</span></div>
-        <ul class="feats"><li>VyprVPN + 100 اتصال</li><li>6 أشهر بـ $9.17/شهر</li></ul>
+        <ul class="feats"><li>100 اتصال + VyprVPN</li><li>14 يومًا مجانًا</li><li>بانر BF ما زال معروضًا</li></ul>
         
         
         <div class="oFoot">
-          <span class="renew"></span>
+          <span class="renew">🔄 بعدها $8.33/شهر</span>
           
-          <a class="dealBtn" href="https://www.order.giganews.com/signup/" target="_blank" rel="noopener nofollow">اشترك ←</a>
+          <a class="dealBtn" href="https://www.giganews.com/signup/" target="_blank" rel="noopener nofollow">اشترك ←</a>
         </div>
       </article>
-      <article class="offer card" data-name="UsenetServer" data-tags="sub us" data-disc="60" data-monthly="7.95" data-new="0">
+      <article class="offer card" data-name="ThunderNews" data-tags="sub us ver" data-disc="54" data-monthly="6.00" data-new="0">
         <div class="oHead">
-          <div class="oIcon" style="background:linear-gradient(135deg,#6d28d9,#a78bfa)">US</div>
+          <div class="oIcon" style="background:linear-gradient(135deg,#a16207,#facc15)">TH</div>
           <div class="oTitle">
-            <h4>UsenetServer </h4>
-            <div class="oTag">أطول احتفاظ</div>
+            <h4>ThunderNews </h4>
+            <div class="oTag">خيارات مرنة</div>
           </div>
-          <span class="disc">-60%</span>
+          <span class="disc">-54%</span>
         </div>
         <div class="priceRow">
-          <span class="price ltr">$95.40</span>
-          <span class="per">/ سنة</span>
-          <span class="perM">$7.95/شهر</span>
+          <span class="price ltr">$6</span>
+          <span class="per">/ شهر</span>
+          <span class="perM">$72/سنة</span>
         </div>
-        <div class="oldRow"><s>$239.28</s><span class="save">توفير 60%</span></div>
-        <div class="sar">≈ 358 ر.س <span>/ سنة</span></div>
-        <ul class="feats"><li>6681 يوم احتفاظ · 50 اتصال</li><li>VPN متاح</li></ul>
+        <div class="oldRow"><s>$12.95</s><span class="save">توفير 54%</span></div>
+        <div class="sar">≈ 22 ر.س <span>/ شهر</span></div>
+        <ul class="feats"><li>50 اتصالًا · 5800+ يوم</li><li>200GB بـ $35/سنة ($2.91/شهر)</li><li>بلوك 50GB بـ $6.25</li></ul>
+        
+        
+        <div class="oFoot">
+          <span class="renew"></span>
+          <span class="verif">✔ تحقق اليوم</span>
+          <a class="dealBtn" href="https://www.thundernews.com/" target="_blank" rel="noopener nofollow">اشترك ←</a>
+        </div>
+      </article>
+      <article class="offer card" data-name="ViperNews" data-tags="sub us ver" data-disc="0" data-monthly="3.59" data-new="0">
+        <div class="oHead">
+          <div class="oIcon" style="background:linear-gradient(135deg,#047857,#34d399)">VP</div>
+          <div class="oTitle">
+            <h4>ViperNews </h4>
+            <div class="oTag">أرخص اشتراك ثابت</div>
+          </div>
+          <span class="disc soft">سعر ثابت</span>
+        </div>
+        <div class="priceRow">
+          <span class="price ltr">$3.59</span>
+          <span class="per">/ شهر</span>
+          <span class="perM">$43.08/سنة</span>
+        </div>
+        
+        <div class="sar">≈ 13 ر.س <span>/ شهر</span></div>
+        <ul class="feats"><li>40 اتصالًا · 3000 يوم</li><li>بلوك 1TB $23.99 · 500GB $13.99</li><li>بدون كوبون — السعر دائم</li></ul>
+        
+        
+        <div class="oFoot">
+          <span class="renew"></span>
+          <span class="verif">✔ تحقق اليوم</span>
+          <a class="dealBtn" href="https://www.vipernews.com/" target="_blank" rel="noopener nofollow">اشترك ←</a>
+        </div>
+      </article>
+      <article class="offer card" data-name="UsenetExpress" data-tags="sub us new ver" data-disc="25" data-monthly="7.50" data-new="1">
+        <div class="oHead">
+          <div class="oIcon" style="background:linear-gradient(135deg,#4338ca,#818cf8)">EX</div>
+          <div class="oTitle">
+            <h4>UsenetExpress <span class="newTag">جديد</span></h4>
+            <div class="oTag">باكبون مستقل</div>
+          </div>
+          <span class="disc">-25%</span>
+        </div>
+        <div class="priceRow">
+          <span class="price ltr">$7.50</span>
+          <span class="per">/ شهر</span>
+          <span class="perM">$90/سنة</span>
+        </div>
+        <div class="oldRow"><s>$10</s><span class="save">توفير 25%</span></div>
+        <div class="sar">≈ 28 ر.س <span>/ شهر</span></div>
+        <ul class="feats"><li>50–150 اتصالًا · 6000+ يوم</li><li>VPN مشمول · ضمان 30 يومًا</li><li>بلوك 500GB بـ $20</li></ul>
+        
+        
+        <div class="oFoot">
+          <span class="renew"></span>
+          <span class="verif">✔ تحقق اليوم</span>
+          <a class="dealBtn" href="https://www.usenetexpress.com/" target="_blank" rel="noopener nofollow">اشترك ←</a>
+        </div>
+      </article>
+      <article class="offer card" data-name="Sunny Usenet" data-tags="sub eu ver" data-disc="51" data-monthly="6.23" data-new="0">
+        <div class="oHead">
+          <div class="oIcon" style="background:linear-gradient(135deg,#b45309,#fbbf24)">SU</div>
+          <div class="oTitle">
+            <h4>Sunny Usenet </h4>
+            <div class="oTag">خصم 51%</div>
+          </div>
+          <span class="disc">-51%</span>
+        </div>
+        <div class="priceRow">
+          <span class="price ltr">€6.23</span>
+          <span class="per">/ شهر</span>
+          <span class="perM">€74.76/سنة</span>
+        </div>
+        
+        <div class="sar">≈ 25 ر.س <span>/ شهر</span></div>
+        <ul class="feats"><li>40 اتصالًا · 4100 يوم</li><li>VPN + مانع إعلانات مجاني</li></ul>
+        
+        
+        <div class="oFoot">
+          <span class="renew"></span>
+          <span class="verif">✔ تحقق اليوم</span>
+          <a class="dealBtn" href="https://www.sunnyusenet.com/en" target="_blank" rel="noopener nofollow">اشترك ←</a>
+        </div>
+      </article>
+      <article class="offer card" data-name="Pure Usenet" data-tags="sub eu ver" data-disc="20" data-monthly="5.97" data-new="0">
+        <div class="oHead">
+          <div class="oIcon" style="background:linear-gradient(135deg,#0e7490,#22d3ee)">PU</div>
+          <div class="oTitle">
+            <h4>Pure Usenet </h4>
+            <div class="oTag">خطط مرنة</div>
+          </div>
+          <span class="disc">-20%</span>
+        </div>
+        <div class="priceRow">
+          <span class="price ltr">€5.97</span>
+          <span class="per">/ شهر</span>
+          <span class="perM">XXL · خصم 20% سنويًا</span>
+        </div>
+        
+        <div class="sar">≈ 24 ر.س <span>/ شهر</span></div>
+        <ul class="feats"><li>20 اتصالًا · 4100 يوم</li><li>VPN اختياري +€4.99/شهر</li></ul>
+        
+        
+        <div class="oFoot">
+          <span class="renew"></span>
+          <span class="verif">✔ تحقق اليوم</span>
+          <a class="dealBtn" href="https://www.pureusenet.nl/en" target="_blank" rel="noopener nofollow">اشترك ←</a>
+        </div>
+      </article>
+      <article class="offer card" data-name="Tweaknews" data-tags="sub eu ver" data-disc="0" data-monthly="7.95" data-new="0">
+        <div class="oHead">
+          <div class="oIcon" style="background:linear-gradient(135deg,#15803d,#4ade80)">TW</div>
+          <div class="oTitle">
+            <h4>Tweaknews </h4>
+            <div class="oTag">سرعة اختيارية</div>
+          </div>
+          <span class="disc soft">عرض قياسي</span>
+        </div>
+        <div class="priceRow">
+          <span class="price ltr">€7.95</span>
+          <span class="per">/ شهر</span>
+          <span class="perM">Ultimate+VPN €155.40/سنة</span>
+        </div>
+        
+        <div class="sar">≈ 32 ر.س <span>/ شهر</span></div>
+        <ul class="feats"><li>Fast: 50Mbit · 30 اتصالًا</li><li>Ultimate: سرعة كاملة + VPN</li><li>6000 يوم حفظ</li></ul>
+        
+        
+        <div class="oFoot">
+          <span class="renew"></span>
+          <span class="verif">✔ تحقق اليوم</span>
+          <a class="dealBtn" href="https://www.tweaknews.eu/en" target="_blank" rel="noopener nofollow">اشترك ←</a>
+        </div>
+      </article>
+      <article class="offer card" data-name="NewsDemon" data-tags="sub us ver" data-disc="0" data-monthly="6.00" data-new="0">
+        <div class="oHead">
+          <div class="oIcon" style="background:linear-gradient(135deg,#be123c,#fb7185)">ND</div>
+          <div class="oTitle">
+            <h4>NewsDemon </h4>
+            <div class="oTag">تشفير post-quantum</div>
+          </div>
+          <span class="disc soft">سعر ثابت</span>
+        </div>
+        <div class="priceRow">
+          <span class="price ltr">$6</span>
+          <span class="per">/ شهر</span>
+          <span class="perM">$72/سنة</span>
+        </div>
+        
+        <div class="sar">≈ 22 ر.س <span>/ شهر</span></div>
+        <ul class="feats"><li>50 اتصالًا · 5962+ يوم</li><li>3 مناطق · استرجاع 30 يومًا</li></ul>
+        
+        
+        <div class="oFoot">
+          <span class="renew"></span>
+          <span class="verif">✔ تحقق اليوم</span>
+          <a class="dealBtn" href="https://www.newsdemon.com/plans" target="_blank" rel="noopener nofollow">اشترك ←</a>
+        </div>
+      </article>
+      <article class="offer card" data-name="NewsgroupDirect" data-tags="sub us ver" data-disc="0" data-monthly="2.67" data-new="0">
+        <div class="oHead">
+          <div class="oIcon" style="background:linear-gradient(135deg,#1d4ed8,#0ea5e9)">NG</div>
+          <div class="oTitle">
+            <h4>NewsgroupDirect </h4>
+            <div class="oTag">عرض Cyber Week</div>
+          </div>
+          <span class="disc soft">Cyber Week</span>
+        </div>
+        <div class="priceRow">
+          <span class="price ltr">$16</span>
+          <span class="per">/ 6 أشهر</span>
+          <span class="perM">$2.67/شهر</span>
+        </div>
+        
+        <div class="sar">≈ 60 ر.س <span>/ 6 أشهر</span></div>
+        <ul class="feats"><li>50 اتصالًا · 3390+ يوم</li><li>VPN مجاني · باكبون UsenetExpress</li></ul>
+        
+        
+        <div class="oFoot">
+          <span class="renew"></span>
+          <span class="verif">✔ تحقق اليوم</span>
+          <a class="dealBtn" href="https://www.newsgroupdirect.com/" target="_blank" rel="noopener nofollow">اشترك ←</a>
+        </div>
+      </article>
+      <article class="offer card" data-name="Frugal Usenet" data-tags="sub us ver" data-disc="0" data-monthly="5.00" data-new="0">
+        <div class="oHead">
+          <div class="oIcon" style="background:linear-gradient(135deg,#78350f,#d97706)">FR</div>
+          <div class="oTitle">
+            <h4>Frugal Usenet </h4>
+            <div class="oTag">يشمل بلوك مجاني</div>
+          </div>
+          <span class="disc soft">مع بلوك</span>
+        </div>
+        <div class="priceRow">
+          <span class="price ltr">$60</span>
+          <span class="per">/ سنة</span>
+          <span class="perM">$5/شهر</span>
+        </div>
+        
+        <div class="sar">≈ 225 ر.س <span>/ سنة</span></div>
+        <ul class="feats"><li>8 سيرفرات عالمية</li><li>+ بلوك Blocknews مجاني</li><li>250 اتصالًا · 5500+ يوم</li></ul>
+        
+        
+        <div class="oFoot">
+          <span class="renew"></span>
+          <span class="verif">✔ تحقق اليوم</span>
+          <a class="dealBtn" href="https://www.frugalusenet.com/" target="_blank" rel="noopener nofollow">اشترك ←</a>
+        </div>
+      </article>
+      <article class="offer card" data-name="EasyUsenet" data-tags="sub eu ver" data-disc="33" data-monthly="3.98" data-new="0">
+        <div class="oHead">
+          <div class="oIcon" style="background:linear-gradient(135deg,#4338ca,#818cf8)">EU</div>
+          <div class="oTitle">
+            <h4>EasyUsenet </h4>
+            <div class="oTag">تثبيت السعر</div>
+          </div>
+          <span class="disc">-33%</span>
+        </div>
+        <div class="priceRow">
+          <span class="price ltr">€47.76</span>
+          <span class="per">/ سنة</span>
+          <span class="perM">€3.98/شهر</span>
+        </div>
+        <div class="oldRow"><s>€5.98/شهر</s><span class="save">توفير 33%</span></div>
+        <div class="sar">≈ 194 ر.س <span>/ سنة</span></div>
+        <ul class="feats"><li>100 اتصالًا · 4000+ يوم</li><li>السعر ثابت مدى الحياة</li></ul>
+        
+        
+        <div class="oFoot">
+          <span class="renew"></span>
+          <span class="verif">✔ تحقق اليوم</span>
+          <a class="dealBtn" href="https://www.easyusenet.nl/en/plans" target="_blank" rel="noopener nofollow">اشترك ←</a>
+        </div>
+      </article>
+      <article class="offer card" data-name="XS News" data-tags="sub eu ver" data-disc="50" data-monthly="4.95" data-new="0">
+        <div class="oHead">
+          <div class="oIcon" style="background:linear-gradient(135deg,#0284c7,#38bdf8)">XS</div>
+          <div class="oTitle">
+            <h4>XS News </h4>
+            <div class="oTag">خصم 50%</div>
+          </div>
+          <span class="disc">-50%</span>
+        </div>
+        <div class="priceRow">
+          <span class="price ltr">€4.95</span>
+          <span class="per">/ شهر</span>
+          <span class="perM">Basic 50: €2.95/شهر</span>
+        </div>
+        
+        <div class="sar">≈ 20 ر.س <span>/ شهر</span></div>
+        <ul class="feats"><li>100 اتصالًا · 4000+ يوم</li><li>US/EU · إيقاف مؤقت للاشتراك</li></ul>
+        
+        
+        <div class="oFoot">
+          <span class="renew"></span>
+          <span class="verif">✔ تحقق اليوم</span>
+          <a class="dealBtn" href="https://www.xsnews.com/" target="_blank" rel="noopener nofollow">اشترك ←</a>
+        </div>
+      </article>
+      <article class="offer card" data-name="Astraweb" data-tags="sub us new" data-disc="47" data-monthly="8.00" data-new="1">
+        <div class="oHead">
+          <div class="oIcon" style="background:linear-gradient(135deg,#334155,#64748b)">AS</div>
+          <div class="oTitle">
+            <h4>Astraweb <span class="newTag">جديد</span></h4>
+            <div class="oTag">باكبون مستقل</div>
+          </div>
+          <span class="disc">-47%</span>
+        </div>
+        <div class="priceRow">
+          <span class="price ltr">$8</span>
+          <span class="per">/ شهر</span>
+          <span class="perM">$96/سنة</span>
+        </div>
+        <div class="oldRow"><s>$15</s><span class="save">توفير 47%</span></div>
+        <div class="sar">≈ 30 ر.س <span>/ شهر</span></div>
+        <ul class="feats"><li>50 اتصالًا · 5500 يوم</li><li>سيرفرات US/EU</li><li>بلوك 1TB بـ $50</li></ul>
         
         
         <div class="oFoot">
           <span class="renew"></span>
           
-          <a class="dealBtn" href="https://www.usenetserver.com/pricing/" target="_blank" rel="noopener nofollow">اشترك ←</a>
+          <a class="dealBtn" href="https://www.astraweb.com/" target="_blank" rel="noopener nofollow">اشترك ←</a>
+        </div>
+      </article>
+      <article class="offer card" data-name="Usenet.Farm" data-tags="sub eu new ver" data-disc="0" data-monthly="7.95" data-new="1">
+        <div class="oHead">
+          <div class="oIcon" style="background:linear-gradient(135deg,#15803d,#4ade80)">UF</div>
+          <div class="oTitle">
+            <h4>Usenet.Farm <span class="newTag">جديد</span></h4>
+            <div class="oTag">مشاركة الحساب</div>
+          </div>
+          <span class="disc soft">تجربة 10GB</span>
+        </div>
+        <div class="priceRow">
+          <span class="price ltr">€7.95</span>
+          <span class="per">/ شهر</span>
+          <span class="perM">Stingy €4.95/شهر</span>
+        </div>
+        
+        <div class="sar">≈ 32 ر.س <span>/ شهر</span></div>
+        <ul class="feats"><li>40 اتصالًا · 10TB FUP</li><li>مشاركة الحساب مسموحة</li><li>بلوك 500GB بـ €15</li></ul>
+        
+        
+        <div class="oFoot">
+          <span class="renew"></span>
+          <span class="verif">✔ تحقق اليوم</span>
+          <a class="dealBtn" href="https://usenet.farm/" target="_blank" rel="noopener nofollow">اشترك ←</a>
+        </div>
+      </article>
+      <article class="offer card" data-name="UsenetBucket" data-tags="sub eu new ver" data-disc="0" data-monthly="2.95" data-new="1">
+        <div class="oHead">
+          <div class="oIcon" style="background:linear-gradient(135deg,#0e7490,#22d3ee)">UB</div>
+          <div class="oTitle">
+            <h4>UsenetBucket <span class="newTag">جديد</span></h4>
+            <div class="oTag">أرخص أوروبي</div>
+          </div>
+          <span class="disc soft">تجربة €1</span>
+        </div>
+        <div class="priceRow">
+          <span class="price ltr">€2.95</span>
+          <span class="per">/ شهر</span>
+          <span class="perM">Comfort €4.95 · Ultimate €12.95</span>
+        </div>
+        
+        <div class="sar">≈ 12 ر.س <span>/ شهر</span></div>
+        <ul class="feats"><li>10 اتصالات · 1600 يوم</li><li>ترافيك غير محدود</li></ul>
+        
+        
+        <div class="oFoot">
+          <span class="renew"></span>
+          <span class="verif">✔ تحقق اليوم</span>
+          <a class="dealBtn" href="https://www.usenetbucket.com/" target="_blank" rel="noopener nofollow">اشترك ←</a>
+        </div>
+      </article>
+      <article class="offer card" data-name="Usenet.agency" data-tags="sub eu new" data-disc="0" data-monthly="2.46" data-new="1">
+        <div class="oHead">
+          <div class="oIcon" style="background:linear-gradient(135deg,#0f766e,#14b8a6)">UA</div>
+          <div class="oTitle">
+            <h4>Usenet.agency <span class="newTag">جديد</span></h4>
+            <div class="oTag">خطط متعددة</div>
+          </div>
+          <span class="disc soft">من</span>
+        </div>
+        <div class="priceRow">
+          <span class="price ltr">€2.46</span>
+          <span class="per">/ شهر</span>
+          <span class="perM">Junior / Medior / Senior</span>
+        </div>
+        
+        <div class="sar">≈ 10 ر.س <span>/ شهر</span></div>
+        <ul class="feats"><li>50 اتصالًا · باكبون Abavia</li></ul>
+        
+        
+        <div class="oFoot">
+          <span class="renew"></span>
+          
+          <a class="dealBtn" href="https://www.usenet.agency/" target="_blank" rel="noopener nofollow">اشترك ←</a>
+        </div>
+      </article>
+      <article class="offer card" data-name="UseNight" data-tags="sub eu" data-disc="0" data-monthly="1.64" data-new="0">
+        <div class="oHead">
+          <div class="oIcon" style="background:linear-gradient(135deg,#334155,#64748b)">UN</div>
+          <div class="oTitle">
+            <h4>UseNight </h4>
+            <div class="oTag">باقة ليلية</div>
+          </div>
+          <span class="disc soft">ليلي</span>
+        </div>
+        <div class="priceRow">
+          <span class="price ltr">€1.64</span>
+          <span class="per">/ شهر</span>
+          <span class="perM">00:00–11:00 CET</span>
+        </div>
+        
+        <div class="sar">≈ 6.7 ر.س <span>/ شهر</span></div>
+        <ul class="feats"><li>سرعة كاملة داخل النافذة الليلية</li><li>بعدها 1Mbit</li></ul>
+        
+        
+        <div class="oFoot">
+          <span class="renew"></span>
+          
+          <a class="dealBtn" href="https://www.usenight.com/" target="_blank" rel="noopener nofollow">اشترك ←</a>
+        </div>
+      </article>
+      <article class="offer card" data-name="StingyUsenet" data-tags="sub eu" data-disc="0" data-monthly="4.95" data-new="0">
+        <div class="oHead">
+          <div class="oIcon" style="background:linear-gradient(135deg,#78350f,#d97706)">ST</div>
+          <div class="oTitle">
+            <h4>StingyUsenet </h4>
+            <div class="oTag">بدون التزام</div>
+          </div>
+          <span class="disc soft">شهري</span>
+        </div>
+        <div class="priceRow">
+          <span class="price ltr">€4.95</span>
+          <span class="per">/ 30 يومًا</span>
+          
+        </div>
+        
+        <div class="sar">≈ 20 ر.س <span>/ 30 يومًا</span></div>
+        <ul class="feats"><li>50 اتصالًا · باكبون Abavia</li></ul>
+        
+        
+        <div class="oFoot">
+          <span class="renew"></span>
+          
+          <a class="dealBtn" href="https://www.stingyusenet.com/" target="_blank" rel="noopener nofollow">اشترك ←</a>
         </div>
       </article>
       </div>
     </section>
 
     <section class="sec" data-sec="block">
-      <div class="sectionTitle"><h3>📦 أفضل عرض بلوك مستقل</h3><span class="secCount">1</span></div>
+      <div class="sectionTitle"><h3>📦 بلوكات بلا تجديد</h3><span class="secCount">7</span></div>
       <div class="grid">
-      <article class="offer card" data-name="Blocknews" data-tags="block us" data-disc="84" data-monthly="" data-new="0">
+      <article class="offer card" data-name="theCubeNet — بلوكات" data-tags="block us ver" data-disc="0" data-monthly="" data-new="0">
         <div class="oHead">
-          <div class="oIcon" style="background:linear-gradient(135deg,#c2410c,#fb923c)">BN</div>
+          <div class="oIcon" style="background:linear-gradient(135deg,#1d4ed8,#0ea5e9)">CN</div>
           <div class="oTitle">
-            <h4>Blocknews </h4>
-            <div class="oTag">أفضل بلوك مستقل</div>
+            <h4>theCubeNet — بلوكات </h4>
+            <div class="oTag">دفعة واحدة</div>
           </div>
-          <span class="disc">-84%</span>
+          <span class="disc soft">بلا تجديد</span>
         </div>
         <div class="priceRow">
-          <span class="price ltr">$15.99</span>
-          <span class="per">/ 3TB</span>
-          <span class="perM">$0.005/جيجا</span>
+          <span class="price ltr">$25</span>
+          <span class="per">/ 500GB</span>
+          <span class="perM">1TB $45 · 2TB $75</span>
         </div>
-        <div class="oldRow"><s>$99.99</s><span class="save">توفير 84%</span></div>
-        <div class="sar">≈ 60 ر.س <span>/ 3TB</span></div>
-        <ul class="feats"><li>بلا تاريخ انتهاء</li><li>ممتاز كاحتياطي بجانب أي مزوّد</li></ul>
+        
+        <div class="sar">≈ 94 ر.س <span>/ 500GB</span></div>
+        <ul class="feats"><li>لا ينتهي · 100 اتصال</li><li>دفعة واحدة بلا تجديد</li></ul>
+        
+        
+        <div class="oFoot">
+          <span class="renew"></span>
+          <span class="verif">✔ تحقق اليوم</span>
+          <a class="dealBtn" href="https://thecubenet.com/" target="_blank" rel="noopener nofollow">اشترِ ←</a>
+        </div>
+      </article>
+      <article class="offer card" data-name="ViperNews — بلوكات" data-tags="block us ver" data-disc="0" data-monthly="" data-new="0">
+        <div class="oHead">
+          <div class="oIcon" style="background:linear-gradient(135deg,#047857,#34d399)">VP</div>
+          <div class="oTitle">
+            <h4>ViperNews — بلوكات </h4>
+            <div class="oTag">أرخص سعر للجيجا</div>
+          </div>
+          <span class="disc soft">بلا تجديد</span>
+        </div>
+        <div class="priceRow">
+          <span class="price ltr">$13.99</span>
+          <span class="per">/ 500GB</span>
+          <span class="perM">1TB $23.99 · 2TB $42.99</span>
+        </div>
+        
+        <div class="sar">≈ 52 ر.س <span>/ 500GB</span></div>
+        <ul class="feats"><li>لا ينتهي · 40 اتصالًا</li><li>مشاركة الحساب مسموحة</li></ul>
+        
+        
+        <div class="oFoot">
+          <span class="renew"></span>
+          <span class="verif">✔ تحقق اليوم</span>
+          <a class="dealBtn" href="https://www.vipernews.com/" target="_blank" rel="noopener nofollow">اشترِ ←</a>
+        </div>
+      </article>
+      <article class="offer card" data-name="Usenet Prime — بلوك" data-tags="block us ver" data-disc="0" data-monthly="" data-new="0">
+        <div class="oHead">
+          <div class="oIcon" style="background:linear-gradient(135deg,#c2410c,#fb923c)">UP</div>
+          <div class="oTitle">
+            <h4>Usenet Prime — بلوك </h4>
+            <div class="oTag">سعر ثابت</div>
+          </div>
+          <span class="disc soft">ثابت</span>
+        </div>
+        <div class="priceRow">
+          <span class="price ltr">$35</span>
+          <span class="per">/ 1TB</span>
+          
+        </div>
+        
+        <div class="sar">≈ 131 ر.س <span>/ 1TB</span></div>
+        <ul class="feats"><li>لا ينتهي · 50 اتصالًا</li><li>باكبون UsenetExpress</li></ul>
+        
+        
+        <div class="oFoot">
+          <span class="renew"></span>
+          <span class="verif">✔ تحقق اليوم</span>
+          <a class="dealBtn" href="https://www.usenetprime.com/pricing" target="_blank" rel="noopener nofollow">اشترِ ←</a>
+        </div>
+      </article>
+      <article class="offer card" data-name="UsenetExpress — بلوك" data-tags="block us new ver" data-disc="0" data-monthly="" data-new="1">
+        <div class="oHead">
+          <div class="oIcon" style="background:linear-gradient(135deg,#4338ca,#818cf8)">EX</div>
+          <div class="oTitle">
+            <h4>UsenetExpress — بلوك <span class="newTag">جديد</span></h4>
+            <div class="oTag">أرخص بلوك صغير</div>
+          </div>
+          <span class="disc soft">ثابت</span>
+        </div>
+        <div class="priceRow">
+          <span class="price ltr">$20</span>
+          <span class="per">/ 500GB</span>
+          
+        </div>
+        
+        <div class="sar">≈ 75 ر.س <span>/ 500GB</span></div>
+        <ul class="feats"><li>لا ينتهي · 50 اتصالًا</li><li>خيار ممتاز كاحتياطي</li></ul>
+        
+        
+        <div class="oFoot">
+          <span class="renew"></span>
+          <span class="verif">✔ تحقق اليوم</span>
+          <a class="dealBtn" href="https://www.usenetexpress.com/" target="_blank" rel="noopener nofollow">اشترِ ←</a>
+        </div>
+      </article>
+      <article class="offer card" data-name="ThunderNews — بلوك" data-tags="block us ver" data-disc="0" data-monthly="" data-new="0">
+        <div class="oHead">
+          <div class="oIcon" style="background:linear-gradient(135deg,#a16207,#facc15)">TH</div>
+          <div class="oTitle">
+            <h4>ThunderNews — بلوك </h4>
+            <div class="oTag">أصغر بلوك</div>
+          </div>
+          <span class="disc soft">ثابت</span>
+        </div>
+        <div class="priceRow">
+          <span class="price ltr">$6.25</span>
+          <span class="per">/ 50GB</span>
+          <span class="perM">25GB $3.50</span>
+        </div>
+        
+        <div class="sar">≈ 23 ر.س <span>/ 50GB</span></div>
+        <ul class="feats"><li>لا ينتهي · 50 اتصالًا</li><li>مناسب للاستخدام الخفيف</li></ul>
+        
+        
+        <div class="oFoot">
+          <span class="renew"></span>
+          <span class="verif">✔ تحقق اليوم</span>
+          <a class="dealBtn" href="https://www.thundernews.com/" target="_blank" rel="noopener nofollow">اشترِ ←</a>
+        </div>
+      </article>
+      <article class="offer card" data-name="Usenet.Farm — بلوك" data-tags="block eu new ver" data-disc="0" data-monthly="" data-new="1">
+        <div class="oHead">
+          <div class="oIcon" style="background:linear-gradient(135deg,#15803d,#4ade80)">UF</div>
+          <div class="oTitle">
+            <h4>Usenet.Farm — بلوك <span class="newTag">جديد</span></h4>
+            <div class="oTag">سعر ثابت</div>
+          </div>
+          <span class="disc soft">ثابت</span>
+        </div>
+        <div class="priceRow">
+          <span class="price ltr">€15</span>
+          <span class="per">/ 500GB</span>
+          
+        </div>
+        
+        <div class="sar">≈ 61 ر.س <span>/ 500GB</span></div>
+        <ul class="feats"><li>لا ينتهي · 50 اتصالًا</li><li>مشاركة الحساب مسموحة</li></ul>
+        
+        
+        <div class="oFoot">
+          <span class="renew"></span>
+          <span class="verif">✔ تحقق اليوم</span>
+          <a class="dealBtn" href="https://usenet.farm/" target="_blank" rel="noopener nofollow">اشترِ ←</a>
+        </div>
+      </article>
+      <article class="offer card" data-name="Astraweb — بلوك" data-tags="block us new" data-disc="0" data-monthly="" data-new="1">
+        <div class="oHead">
+          <div class="oIcon" style="background:linear-gradient(135deg,#334155,#64748b)">AS</div>
+          <div class="oTitle">
+            <h4>Astraweb — بلوك <span class="newTag">جديد</span></h4>
+            <div class="oTag">سعر ثابت</div>
+          </div>
+          <span class="disc soft">ثابت</span>
+        </div>
+        <div class="priceRow">
+          <span class="price ltr">$50</span>
+          <span class="per">/ 1TB</span>
+          
+        </div>
+        
+        <div class="sar">≈ 188 ر.س <span>/ 1TB</span></div>
+        <ul class="feats"><li>لا ينتهي · 50 اتصالًا</li></ul>
         
         
         <div class="oFoot">
           <span class="renew"></span>
           
-          <a class="dealBtn" href="https://billing.blocknews.net/signup/blockfriday26" target="_blank" rel="noopener nofollow">اشترك ←</a>
+          <a class="dealBtn" href="https://www.astraweb.com/" target="_blank" rel="noopener nofollow">اشترِ ←</a>
         </div>
       </article>
       </div>
     </section>
 
     <section class="sec" data-sec="index">
-      <div class="sectionTitle"><h3>🎫 الفهارس والأدوات</h3><span class="secCount">4</span></div>
+      <div class="sectionTitle"><h3>🎫 الفهارس والتراكيرز</h3><span class="secCount">9</span></div>
       <div class="grid">
-      <article class="offer card" data-name="SignalNZB Pro" data-tags="index" data-disc="100" data-monthly="" data-new="0">
+      <article class="offer card" data-name="SignalNZB Pro" data-tags="index soon" data-disc="100" data-monthly="" data-new="0">
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#15803d,#4ade80)">SG</div>
           <div class="oTitle">
             <h4>SignalNZB Pro </h4>
-            <div class="oTag">مجاني 100%</div>
+            <div class="oTag">سنة مجانًا</div>
           </div>
           <span class="disc soft">مجاني</span>
         </div>
         <div class="priceRow">
           <span class="price ltr">$0</span>
           <span class="per">/ سنة</span>
-          <span class="perM">بدل $25</span>
+          <span class="perM">بدل $25/سنة</span>
         </div>
-        <div class="oldRow"><s>$25</s><span class="save">توفير مجاني</span></div>
-        <div class="sar">≈ 0 ر.س <span>/ سنة</span></div>
-        <ul class="feats"><li>لا يتطلب بطاقة بنكية</li><li>تطبيق Windows لتحميل NZB ومشاركة التلفاز</li></ul>
+        <div class="oldRow"><s>$25</s><span class="save">بدل $25</span></div>
         
-        <div class="warn">⏳ ينتهي 13 ديسمبر</div>
+        <ul class="feats"><li>بلا بطاقة · بلا تجديد تلقائي</li><li>تطبيق Windows لتحميل NZB</li></ul>
+        
+        <div class="cd" data-until="2026-12-13T23:59:59+03:00">⏳ ينتهي بعد <b>—</b></div>
         <div class="oFoot">
           <span class="renew"></span>
           
-          <a class="dealBtn" href="https://signalnzb.com/" target="_blank" rel="noopener nofollow">اشترك ←</a>
+          <a class="dealBtn" href="https://www.signalbz.com/" target="_blank" rel="noopener nofollow">التفاصيل ←</a>
         </div>
       </article>
-      <article class="offer card" data-name="Miatrix" data-tags="index" data-disc="25" data-monthly="" data-new="0">
+      <article class="offer card" data-name="NZBPlanet" data-tags="index new" data-disc="0" data-monthly="" data-new="1">
+        <div class="oHead">
+          <div class="oIcon" style="background:linear-gradient(135deg,#0f766e,#14b8a6)">NP</div>
+          <div class="oTitle">
+            <h4>NZBPlanet <span class="newTag">جديد</span></h4>
+            <div class="oTag">تسجيل مفتوح</div>
+          </div>
+          <span class="disc soft">مفتوح</span>
+        </div>
+        <div class="priceRow">
+          <span class="price ltr">$0</span>
+          <span class="per">/ تسجيل</span>
+          <span class="perM">تصفح مجاني</span>
+        </div>
+        
+        
+        <ul class="feats"><li>فهرس ويب + API</li></ul>
+        
+        
+        <div class="oFoot">
+          <span class="renew"></span>
+          
+          <a class="dealBtn" href="https://www.nzbplanet.net/register" target="_blank" rel="noopener nofollow">سجّل ←</a>
+        </div>
+      </article>
+      <article class="offer card" data-name="NZBGeek" data-tags="index new" data-disc="0" data-monthly="" data-new="1">
+        <div class="oHead">
+          <div class="oIcon" style="background:linear-gradient(135deg,#b45309,#fbbf24)">NG</div>
+          <div class="oTitle">
+            <h4>NZBGeek <span class="newTag">جديد</span></h4>
+            <div class="oTag">الأشهر</div>
+          </div>
+          <span class="disc soft">خيارات</span>
+        </div>
+        <div class="priceRow">
+          <span class="price ltr">$12</span>
+          <span class="per">/ سنة</span>
+          <span class="perM">$6/6 أشهر · $40/5 سنوات</span>
+        </div>
+        
+        <div class="sar">≈ 45 ر.س <span>/ سنة</span></div>
+        <ul class="feats"><li>API + بحث ويب</li><li>دعم Sonarr / Radarr</li><li>مدى الحياة $80</li></ul>
+        
+        
+        <div class="oFoot">
+          <span class="renew"></span>
+          
+          <a class="dealBtn" href="https://nzbgeek.info/" target="_blank" rel="noopener nofollow">سجّل ←</a>
+        </div>
+      </article>
+      <article class="offer card" data-name="NZBFinder" data-tags="index" data-disc="0" data-monthly="" data-new="0">
+        <div class="oHead">
+          <div class="oIcon" style="background:linear-gradient(135deg,#a16207,#facc15)">NF</div>
+          <div class="oTitle">
+            <h4>NZBFinder </h4>
+            <div class="oTag">تسجيل مفتوح</div>
+          </div>
+          <span class="disc soft">مفتوح</span>
+        </div>
+        <div class="priceRow">
+          <span class="price ltr">$15</span>
+          <span class="per">/ سنة</span>
+          <span class="perM">Pro $30 · Elite $45</span>
+        </div>
+        
+        <div class="sar">≈ 56 ر.س <span>/ سنة</span></div>
+        <ul class="feats"><li>كود BF2026 انتهى 3 ديسمبر</li></ul>
+        
+        
+        <div class="oFoot">
+          <span class="renew"></span>
+          
+          <a class="dealBtn" href="https://nzbfinder.ws/register" target="_blank" rel="noopener nofollow">سجّل ←</a>
+        </div>
+      </article>
+      <article class="offer card" data-name="Miatrix" data-tags="index" data-disc="0" data-monthly="" data-new="0">
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#0f766e,#14b8a6)">MX</div>
           <div class="oTitle">
             <h4>Miatrix </h4>
-            <div class="oTag">تسجيل مفتوح</div>
+            <div class="oTag">خصم 25%</div>
           </div>
           <span class="disc soft">مفتوح</span>
         </div>
@@ -886,13 +1235,13 @@ html[data-theme="dark"] .dealBtn{color:#04241f}
         </div>
         
         
-        <ul class="feats"><li>فهرس يوزنت خاص</li><li>أكثر من 13 مليون إصدار</li></ul>
+        <ul class="feats"><li>فهرس يوزنت خاص</li><li>13+ مليون إصدار</li></ul>
         
         
         <div class="oFoot">
           <span class="renew"></span>
           
-          <a class="dealBtn" href="https://www.miatrix.com/register" target="_blank" rel="noopener nofollow">اشترك ←</a>
+          <a class="dealBtn" href="https://www.miatrix.com/register" target="_blank" rel="noopener nofollow">سجّل ←</a>
         </div>
       </article>
       <article class="offer card" data-name="SearchNZB" data-tags="index" data-disc="0" data-monthly="" data-new="0">
@@ -907,42 +1256,92 @@ html[data-theme="dark"] .dealBtn{color:#04241f}
         <div class="priceRow">
           <span class="price ltr">$10</span>
           <span class="per">/ سنة</span>
-          <span class="perM">أو $40 مدى الحياة</span>
+          <span class="perM">$40 مدى الحياة</span>
         </div>
         
         <div class="sar">≈ 38 ر.س <span>/ سنة</span></div>
-        <ul class="feats"><li>API متوافق مع Newznab</li></ul>
+        <ul class="feats"><li>API متوافق Newznab</li></ul>
         
         
         <div class="oFoot">
           <span class="renew"></span>
           
-          <a class="dealBtn" href="https://searchnzb.com/register" target="_blank" rel="noopener nofollow">اشترك ←</a>
+          <a class="dealBtn" href="https://searchnzb.com/register" target="_blank" rel="noopener nofollow">سجّل ←</a>
         </div>
       </article>
-      <article class="offer card" data-name="NZBFinder" data-tags="index" data-disc="15" data-monthly="" data-new="0">
+      <article class="offer card" data-name="NinjaCentral" data-tags="index new" data-disc="0" data-monthly="" data-new="1">
         <div class="oHead">
-          <div class="oIcon" style="background:linear-gradient(135deg,#b45309,#fbbf24)">NF</div>
+          <div class="oIcon" style="background:linear-gradient(135deg,#6d28d9,#a78bfa)">NC</div>
           <div class="oTitle">
-            <h4>NZBFinder </h4>
-            <div class="oTag">خصم BF2026</div>
+            <h4>NinjaCentral <span class="newTag">جديد</span></h4>
+            <div class="oTag">بالدعوة</div>
           </div>
-          <span class="disc">-15%</span>
+          <span class="disc soft">دعوة</span>
         </div>
         <div class="priceRow">
-          <span class="price ltr">~$12.75</span>
+          <span class="price ltr">€15</span>
           <span class="per">/ سنة</span>
-          <span class="perM">Pro ~$25.50</span>
+          <span class="perM">€30 · €80/5 سنوات</span>
         </div>
         
-        <div class="sar">≈ 48 ر.س <span>/ سنة</span></div>
-        <ul class="feats"><li>Basic و Pro</li><li>كود الخصم يطبَّق عند التسجيل</li></ul>
-        <div class="codeRow">كود الخصم: <span class="code">BF2026</span></div>
+        <div class="sar">≈ 61 ر.س <span>/ سنة</span></div>
+        <ul class="feats"><li>Dan 0 / PurpleX / UNLIM Plus</li></ul>
+        
         
         <div class="oFoot">
           <span class="renew"></span>
           
-          <a class="dealBtn" href="https://nzbfinder.ws/register" target="_blank" rel="noopener nofollow">اشترك ←</a>
+          <a class="dealBtn" href="https://ninjacentral.co.za/" target="_blank" rel="noopener nofollow">التفاصيل ←</a>
+        </div>
+      </article>
+      <article class="offer card" data-name="altHUB" data-tags="index new" data-disc="0" data-monthly="" data-new="1">
+        <div class="oHead">
+          <div class="oIcon" style="background:linear-gradient(135deg,#0e7490,#22d3ee)">AH</div>
+          <div class="oTitle">
+            <h4>altHUB <span class="newTag">جديد</span></h4>
+            <div class="oTag">تسجيل</div>
+          </div>
+          <span class="disc soft">خطط</span>
+        </div>
+        <div class="priceRow">
+          <span class="price ltr">$15</span>
+          <span class="per">/ سنة</span>
+          <span class="perM">3 و5 سنوات · مدى الحياة</span>
+        </div>
+        
+        <div class="sar">≈ 56 ر.س <span>/ سنة</span></div>
+        <ul class="feats"><li>مفهرس معروف · API</li></ul>
+        
+        
+        <div class="oFoot">
+          <span class="renew"></span>
+          
+          <a class="dealBtn" href="https://www.althub.co.za/" target="_blank" rel="noopener nofollow">سجّل ←</a>
+        </div>
+      </article>
+      <article class="offer card" data-name="DrunkenSlug" data-tags="index new" data-disc="0" data-monthly="" data-new="1">
+        <div class="oHead">
+          <div class="oIcon" style="background:linear-gradient(135deg,#be123c,#fb7185)">DS</div>
+          <div class="oTitle">
+            <h4>DrunkenSlug <span class="newTag">جديد</span></h4>
+            <div class="oTag">بالدعوة فقط</div>
+          </div>
+          <span class="disc soft">دعوة</span>
+        </div>
+        <div class="priceRow">
+          <span class="price ltr">بالدعوة</span>
+          
+          
+        </div>
+        
+        
+        <ul class="feats"><li>Wine / Ale سنوي</li></ul>
+        
+        
+        <div class="oFoot">
+          <span class="renew"></span>
+          
+          <a class="dealBtn" href="https://drunkenslug.com/" target="_blank" rel="noopener nofollow">التفاصيل ←</a>
         </div>
       </article>
       </div>
@@ -950,14 +1349,14 @@ html[data-theme="dark"] .dealBtn{color:#04241f}
 
   <div class="empty hide" id="empty"><b>لا توجد نتائج مطابقة</b>جرّب كلمة بحث أخرى أو أزل الفلاتر.</div>
 
-  <div class="sectionTitle" style="margin-top:26px"><h3>📅 مواعيد انتهاء العروض</h3></div>
+  <div class="sectionTitle" style="margin-top:26px"><h3>⏳ مواعيد الانتهاء</h3></div>
   <div class="infoBox">
     <ul>
-      <li><b>نهاية الأسبوع:</b> NewsDemon.</li>
-      <li><b>8 ديسمبر:</b> TurboUsenet.</li>
-      <li><b>13 ديسمبر:</b> SignalNZB Pro (المجاني).</li>
-      <li><b>يتغيّر تلقائيًا:</b> theCubeNet (عدّاد BF26).</li>
-      <li style="color:var(--bad)"><b>حُذفت لانتهائها:</b> Frugal وUseNight وUsenetAgency.</li>
+      <li><b>13 ديسمبر (الأحد):</b> SignalNZB Pro — سنة مجانية Pro، بلا بطاقة.</li>
+      <li><b>عدّاد أسبوعي:</b> theCubeNet $50/سنة — قد ينتهي أي لحظة.</li>
+      <li><b>بلا تاريخ معلن:</b> Cheapnews وGiganews — لافتة العرض القديمة ما زالت تظهر، وقد تُغلق دون إشعار.</li>
+      <li style="color:var(--bad)"><b>انتهت عروض الجمعة السوداء (اشتراكات):</b> Newshosting $25.05/15شهر · Eweka €37.50 · Sunny/Pure €29.85 · Tweaknews 15 شهرًا · NewsDemon $48/سنتين · Prime $30+2TB · theCubeNet $24 · NGD $30 · Frugal $32 · Easynews $24.75.</li>
+      <li style="color:var(--bad)"><b>انتهت عروض البلوكات:</b> Blocknews 3TB بـ $15.99 — عاد لسعره القياسي.</li>
     </ul>
   </div>
 
@@ -968,7 +1367,8 @@ html[data-theme="dark"] .dealBtn{color:#04241f}
       <li>كل ما هنا معلومات عامة عن العروض والأسعار، مع روابط تحويل إلى المواقع الرسمية للمزوّدين.</li>
       <li>جميع الأسماء والعلامات التجارية مملوكة لأصحابها، ولا توجد أي علاقة رسمية أو رعاية بين هذا الدليل وتلك الشركات.</li>
       <li>الأسعار بالريال السعودي تحويل تقديري من سعر الصرف المعلن أعلى الصفحة، وقد يختلف المبلغ النهائي حسب طريقة الدفع والعملة.</li>
-      <li>الأسعار والمدد قابلة للتغيير من المزوّد في أي وقت؛ ما يظهر بعلامة <b>✔ تحقق اليوم</b> رُوجع في 4 ديسمبر 2026، والبقية آخر تحقق لها 30 نوفمبر 2026.</li>
+      <li>الأسعار والمدد قابلة للتغيير من المزوّد في أي وقت؛ ما يظهر بعلامة <b>✔ تحقق اليوم</b> رُوجع في 11 ديسمبر 2026، والبقية (Giganews، Astraweb، Usenet.agency، UseNight، Stingy، وأغلب الفهارس) لم يُتحقق منها آليًا وتحتاج تأكيدًا قبل الشراء.</li>
+      <li>أي مزوّد لا يحمل علامة <b>✔</b> إما يحجب الفحص الآلي أو أن سعره غير مؤكد؛ لا تعتمد عليه قبل مراجعة صفحته.</li>
       <li>لا نتحمّل مسؤولية محتوى أو سياسات المواقع الخارجية، واستخدامك لها على مسؤوليتك.</li>
     </ul>
   </div>
@@ -976,7 +1376,7 @@ html[data-theme="dark"] .dealBtn{color:#04241f}
   <footer class="site-author">
     <p>إعداد وتنسيق: <a class="telegram" href="https://t.me/Abdulluh_X" target="_blank" rel="noopener noreferrer">عبدالله <span class="tg-handle">@Abdulluh_X</span></a> — للتواصل والجديد</p>
     <p class="dua">هذه الصفحة مجانية، ولا تنسونا من صالح دعواتكم 🤍</p>
-    <div class="meta">دليل مستقل غير رسمي · تحديث أسبوعي كل جمعة · آخر تحديث: <b>الجمعة 4 ديسمبر 2026</b></div>
+    <div class="meta">دليل مستقل غير رسمي · تحديث أسبوعي كل جمعة · آخر تحديث: <b>الجمعة 11 ديسمبر 2026</b></div>
   </footer>
 </div>
 
@@ -1069,6 +1469,31 @@ html[data-theme="dark"] .dealBtn{color:#04241f}
   });
   paint();
   apply();
+})();
+</script>
+<script>
+(function(){
+  var els = [].slice.call(document.querySelectorAll('[data-until]'));
+  if(!els.length) return;
+  function pad(n){ return n < 10 ? '0'+n : ''+n; }
+  function tick(){
+    var now = Date.now();
+    els.forEach(function(el){
+      var b = el.querySelector('b'); if(!b) return;
+      var end = new Date(el.getAttribute('data-until')).getTime();
+      var d = end - now;
+      if(isNaN(end)) return;
+      if(d <= 0){ el.classList.add('over'); b.textContent = 'انتهى'; return; }
+      var days = Math.floor(d/86400000);
+      var hrs = Math.floor(d%86400000/3600000);
+      var mins = Math.floor(d%3600000/60000);
+      if(days > 0) b.textContent = days + ' يوم و' + hrs + ' ساعة';
+      else if(hrs > 0) b.textContent = hrs + ' ساعة و' + mins + ' دقيقة';
+      else b.textContent = mins + ' دقيقة';
+    });
+  }
+  tick();
+  setInterval(tick, 30000);
 })();
 </script>
 </body>
