@@ -196,9 +196,6 @@ html[data-theme="dark"] .cd{color:#fbbf24}
 <meta property="og:url" content="https://hfip.github.io/usenet-deals-2026/">
 <meta name="twitter:card" content="summary">
 <style>
-.bbChips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
-.bbChip{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:700;cursor:pointer}
-.bbChip.on{background:#0f766e;color:#fff;border-color:#0f766e}
 .expBox{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:18px 0;box-shadow:var(--shadow)}
 .expBox h3{margin:0 0 8px;font-size:17px}
 .expBox select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--text);font-size:15px;margin:8px 0}
@@ -208,11 +205,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
 .bundle b.t{display:block;font-size:15px;margin-bottom:6px}
 .bundle .tot{font-size:19px;font-weight:900;color:#0f766e;margin-top:8px}
 .cheapBb{position:absolute;bottom:0;inset-inline-start:0;z-index:3;font-size:10.5px;font-weight:800;color:#fff;background:linear-gradient(135deg,#b45309,#f59e0b);padding:2px 9px;border-start-end-radius:10px}
-.cmpBtn{margin-top:6px;border:1px dashed var(--line);background:transparent;color:var(--muted);border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer}
-.cmpBtn.on{background:#0f766e;color:#fff;border-style:solid}
-#cmpBar{position:fixed;bottom:14px;inset-inline:14px;z-index:50;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 34px rgba(0,0,0,.28);padding:14px;display:none;max-height:55vh;overflow:auto}
-#cmpBar table{width:100%;border-collapse:collapse;font-size:13.5px}
-#cmpBar td,#cmpBar th{border-bottom:1px solid var(--line);padding:7px 6px;text-align:right}
+.extraBadge{position:absolute;bottom:0;inset-inline-end:0;z-index:3;font-size:10.5px;font-weight:800;color:#fff;padding:2px 9px;border-start-start-radius:10px}
 .calBtn{border:none;background:transparent;cursor:pointer;font-size:15px;padding:0 2px}
 .hist{font-size:11.5px;color:var(--muted)}
 </style></head>
@@ -301,18 +294,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
   </div>
   <div class="rateNote">💱 الأسعار بالريال تقديرية بسعر صرف <b>1$ = 3.75 ر.س</b> و<b>1€ = 4.06 ر.س</b> (18 ديسمبر 2026) — الدفع الفعلي حسب عملة المزوّد.</div>
 
-    
-<div class="expBox" id="bundles"><h3>🧭 وش أشتري؟ باقات جاهزة للمبتدئ</h3>
-<div class="bundleGrid">
-<div class="bundle"><b class="t">💸 اقتصادية</b>Cheapnews سنة (Abavia) + بلوك ViperNews 500GB (Uzo Reto)<div class="tot">≈ 211 ر.س</div><small>باكبونان مختلفان بأقل تكلفة</small></div>
-<div class="bundle"><b class="t">⚖️ متوازنة</b>Eweka 15 شهرًا + بلوك theCubeNet 500GB (UsenetExpress)<div class="tot">≈ 246 ر.س</div><small>حفظ أوروبي طويل + احتياطي أمريكي</small></div>
-<div class="bundle"><b class="t">🏆 أقصى حفظ</b>Newshosting 15 شهرًا (Omicron) + بلوك Usenet.Farm 500GB (Its Hosted)<div class="tot">≈ 134 ر.س</div><small>أطول حفظ + باكبون مستقل تمامًا</small></div>
-</div></div>
-<div class="expBox" id="backup"><h3>🛟 عندي اشتراك، وش آخذ احتياطي؟</h3>
-<p style="margin:0;color:var(--muted);font-size:13.5px">اختر مزوّدك الحالي ونقترح أرخص بلوك من باكبون مختلف عن باكبونه.</p>
-<select id="curProv"><option value="">اختر مزوّدك الحالي…</option></select>
-<div id="backupOut" style="font-weight:800"></div></div>
-<section class="sec" data-sec="best">
+    <section class="sec" data-sec="best">
       <div class="sectionTitle"><h3>🏆 أفضل قيمة هذا الأسبوع</h3><span class="secCount">4</span></div>
       <div class="grid">
       <article class="offer card" data-name="Cheapnews" data-tags="sub eu ver" data-disc="67" data-monthly="3.25" data-new="0">
@@ -1708,7 +1690,25 @@ html[data-theme="dark"] .cd{color:#fbbf24}
     </ul>
   </div>
 
-  <footer class="site-author">
+  
+<div class="expBox" id="bundles"><h3>🧭 وش أشتري؟ باقات جاهزة للمبتدئ</h3>
+<div class="bundleGrid">
+<div class="bundle"><b class="t">💸 اقتصادية</b>Cheapnews سنة (Abavia) + بلوك ViperNews 500GB (Uzo Reto)<div class="tot">≈ 211 ر.س</div><small>باكبونان مختلفان بأقل تكلفة</small></div>
+<div class="bundle"><b class="t">⚖️ متوازنة</b>Eweka 15 شهرًا + بلوك theCubeNet 500GB (UsenetExpress)<div class="tot">≈ 246 ر.س</div><small>حفظ أوروبي طويل + احتياطي أمريكي</small></div>
+<div class="bundle"><b class="t">🏆 أقصى حفظ</b>Newshosting 15 شهرًا (Omicron) + بلوك Usenet.Farm 500GB (Its Hosted)<div class="tot">≈ 134 ر.س</div><small>أطول حفظ + باكبون مستقل تمامًا</small></div>
+</div></div>
+<div class="expBox" id="backup"><h3>🛟 عندي اشتراك، وش آخذ احتياطي؟</h3>
+<p style="margin:0;color:var(--muted);font-size:13.5px">اختر مزوّدك الحالي ونقترح أرخص بلوك من باكبون مختلف عن باكبونه.</p>
+<select id="curProv"><option value="">اختر مزوّدك الحالي…</option></select>
+<div id="backupOut" style="font-weight:800"></div></div>
+<div class="expBox"><h3>ℹ️ تعليمات سريعة</h3>
+<ul style="margin:0;padding-inline-start:18px;display:grid;gap:5px;font-size:13.5px;color:var(--muted)">
+<li><b>زر 📅 جنب عدّاد الانتهاء:</b> يضيف تذكيرًا لتقويم جوالك قبل انتهاء العرض، عشان ما يفوتك. اضغطه وينزّل ملف تقويم تفتحه ويُحفظ الموعد.</li>
+<li><b>شارة 🏅 أرخص بلوك:</b> تعني أن هذا أرخص بلوك على باكبونه بين كل البلوكات المعروضة.</li>
+<li><b>فلتر الباكبون:</b> من قائمة «الباكبون» جنب الترتيب، اختر باكبونًا وتظهر بطاقاته فقط.</li>
+<li><b>سجل السعر:</b> يبين سعر هذا الأسبوع، ومع كل تحديث جمعة يتراكم ويظهر تغيّر السعر.</li>
+</ul></div>
+<footer class="site-author">
     <p>إعداد وتنسيق: <a class="telegram" href="https://t.me/Abdulluh_X" target="_blank" rel="noopener noreferrer">عبدالله <span class="tg-handle">@Abdulluh_X</span></a> — للتواصل والجديد</p>
     <p class="dua">هذه الصفحة مجانية، ولا تنسونا من صالح دعواتكم 🤍</p>
     <div class="meta">دليل مستقل غير رسمي · تحديث أسبوعي كل جمعة · آخر تحديث: <b>الجمعة 18 ديسمبر 2026</b></div>
@@ -1849,28 +1849,39 @@ html[data-theme="dark"] .cd{color:#fbbf24}
  function bb(c){var e=c.querySelector('.bbRow b');return e?e.textContent.trim():'';}
  function price(c){var e=c.querySelector('.price');return e?e.textContent.trim():'';}
  function sar(c){var e=c.querySelector('.sar');return e?e.textContent.trim():'';}
- // 1) backbone filter chips
+ // backbone dropdown next to sort select
  var bbs={}; cards.forEach(function(c){var b=bb(c); if(b) b.split('+').forEach(function(x){bbs[x.trim().replace(/\(.*\)/,'').trim()]=1;});});
- var chips=document.getElementById('chips');
- if(chips){ var row=document.createElement('div'); row.className='bbChips';
-   row.innerHTML='<button class="bbChip on" data-bb="">كل الباكبونات</button>'+Object.keys(bbs).sort().map(function(b){return '<button class="bbChip" data-bb="'+b+'">🧬 '+b+'</button>';}).join('');
-   chips.parentNode.insertBefore(row,chips.nextSibling);
-   row.addEventListener('click',function(e){var btn=e.target.closest('.bbChip'); if(!btn)return;
-     [].slice.call(row.children).forEach(function(x){x.classList.toggle('on',x===btn);});
-     var want=btn.dataset.bb;
+ var sortSel=document.getElementById('sort');
+ if(sortSel){ var lab=document.createElement('label'); lab.className='selWrap';
+   lab.innerHTML='الباكبون <select id="bbSel"><option value="">الكل</option>'
+     +Object.keys(bbs).sort().map(function(b){return '<option value="'+b+'">'+b+'</option>';}).join('')+'</select>';
+   sortSel.closest('.fRow').insertBefore(lab, sortSel.closest('.selWrap').nextSibling);
+   lab.querySelector('select').addEventListener('change',function(){
+     var want=this.value;
      cards.forEach(function(c){ c.style.display=(!want||bb(c).indexOf(want)>-1)?'':'none'; });
      document.querySelectorAll('.sec').forEach(function(sec){
        var any=[].slice.call(sec.querySelectorAll('.offer')).some(function(c){return c.style.display!=='none'&&!c.classList.contains('hide');});
        sec.style.display=any?'':'none'; });
    }); }
- // 2) cheapest block per backbone badge
+ // cheapest block per backbone badge
  var best={};
  cards.forEach(function(c){ if((c.dataset.tags||'').indexOf('block')===-1)return;
    var b=bb(c), m=parseFloat(c.dataset.monthly||'999');
    if(!best[b]||m<best[b].m) best[b]={c:c,m:m}; });
  Object.keys(best).forEach(function(b){ var s=document.createElement('span');
    s.className='cheapBb'; s.textContent='🏅 أرخص بلوك على '+b; best[b].c.appendChild(s); });
- // 3) backup recommender
+ // extra badge ideas: cheapest subscription overall, biggest discount, ending soonest
+ function badge(c,text,bg){ if(!c)return; var s=document.createElement('span');
+   s.className='extraBadge'; s.style.background=bg; s.textContent=text; c.appendChild(s); }
+ var subs=cards.filter(function(c){return (c.dataset.tags||'').indexOf('sub')>-1 && c.dataset.monthly;})
+   .sort(function(a,b){return parseFloat(a.dataset.monthly)-parseFloat(b.dataset.monthly);});
+ badge(subs[0],'💸 أرخص اشتراك شهري','linear-gradient(135deg,#15803d,#22c55e)');
+ var disc=cards.slice().sort(function(a,b){return (b.dataset.disc||0)-(a.dataset.disc||0);});
+ badge(disc[0],'🔥 أعلى خصم هذا الأسبوع','linear-gradient(135deg,#b91c1c,#ef4444)');
+ var soon=cards.filter(function(c){return c.querySelector('.cd[data-until]');})
+   .sort(function(a,b){return new Date(a.querySelector('.cd').getAttribute('data-until'))-new Date(b.querySelector('.cd').getAttribute('data-until'));});
+ badge(soon[0],'⏰ ينتهي أولاً','linear-gradient(135deg,#7c3aed,#a855f7)');
+ // backup recommender
  var sel=document.getElementById('curProv'), out=document.getElementById('backupOut');
  if(sel){ cards.filter(function(c){return bb(c)&&(c.dataset.tags||'').indexOf('sub')>-1;})
    .forEach(function(c){var o=document.createElement('option');o.value=c.dataset.name;o.textContent=c.dataset.name+' ('+bb(c)+')';sel.appendChild(o);});
@@ -1883,25 +1894,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
     if(cands.length){var w=cands[0];
       out.innerHTML='الاحتياطي المقترح: '+w.dataset.name+' — '+price(w)+' '+sar(w)+' · الباكبون '+bb(w);}
   }); }
- // 4) compare two cards
- var picked=[];
- var bar=document.createElement('div'); bar.id='cmpBar'; document.body.appendChild(bar);
- cards.forEach(function(c){ var b=document.createElement('button'); b.className='cmpBtn'; b.textContent='⚖️ قارن';
-   b.addEventListener('click',function(){
-     var i=picked.indexOf(c);
-     if(i>-1){picked.splice(i,1);b.classList.remove('on');}
-     else{ if(picked.length>=2){var old=picked.shift();} picked.push(c); b.classList.add('on'); }
-     if(picked.length===2){ var a=picked[0],d=picked[1];
-       bar.innerHTML='<b>مقارنة</b><table><tr><th></th><th>'+a.dataset.name+'</th><th>'+d.dataset.name+'</th></tr>'
-       +'<tr><td>السعر</td><td>'+price(a)+' '+sar(a)+'</td><td>'+price(d)+' '+sar(d)+'</td></tr>'
-       +'<tr><td>الباكبون</td><td>'+(bb(a)||'فهرس')+'</td><td>'+(bb(d)||'فهرس')+'</td></tr>'
-       +'<tr><td>الخصم</td><td>'+(a.dataset.disc>0?a.dataset.disc+'%':'—')+'</td><td>'+(d.dataset.disc>0?d.dataset.disc+'%':'—')+'</td></tr></table>'
-       +'<button class="cmpBtn" onclick="document.getElementById(\'cmpBar\').style.display=\'none\'">إغلاق</button>';
-       bar.style.display='block';
-     } else bar.style.display='none';
-   });
-   c.appendChild(b); });
- // 5) calendar reminder + price history seed
+ // calendar reminder + price history
  cards.forEach(function(c){
    var cd=c.querySelector('.cd[data-until]');
    if(cd){ var b=document.createElement('button'); b.className='calBtn'; b.title='ذكّرني قبل الانتهاء'; b.textContent='📅';
