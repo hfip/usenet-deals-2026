@@ -225,7 +225,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
 .oFoot .renew{white-space:nowrap;font-size:12.5px}
 .oFoot .verif{white-space:nowrap}
 .verifBadge{display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;border-radius:50%;background:#16a34a;color:#fff;font-size:8px;font-weight:900;vertical-align:2px;margin-inline-start:6px;cursor:help}
-.verifBadge.warn{background:#f59e0b}
+.verifBadge.warn{background:transparent;width:auto;height:auto;font-size:13px}
 .shareRow{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
 .shareRow a{flex:1;text-align:center;text-decoration:none;font-weight:800;color:#fff;border-radius:12px;padding:12px}
 .offer.hl{outline:3px solid #f59e0b;outline-offset:2px;animation:hlGlow 1.1s ease-in-out infinite alternate}
@@ -1731,7 +1731,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
 <li><b>زر 📅 جنب عدّاد الانتهاء:</b> يضيف تذكيرًا لتقويم جوالك قبل انتهاء العرض، عشان ما يفوتك. اضغطه وينزّل ملف تقويم تفتحه ويُحفظ الموعد.</li>
 <li><b>شارة 🏅 أرخص بلوك:</b> تعني أن هذا أرخص بلوك على باكبونه بين كل البلوكات المعروضة.</li>
 <li><b>سجل السعر:</b> يبين سعر هذا الأسبوع، ومع كل تحديث جمعة يتراكم ويظهر تغيّر السعر.</li>
-<li><b>علامة التوثيق</b> جنب اسم المزوّد: الخضراء ✓ تعني تحققنا من السعر هذا الأسبوع، والبرتقالية ! تعني لم يُتحقق منه، واضغطها لعرض تاريخ التحقق.</li>
+<li><b>علامة التوثيق</b> جنب اسم المزوّد: الخضراء ✓ تعني تحققنا من السعر هذا الأسبوع، وعلامة ⚠️ تعني لم يُتحقق منه، واضغطها لعرض تاريخ التحقق.</li>
 <li><b>زر 🔗 نسخ العرض:</b> ينسخ رابطًا مباشرًا لهذا العرض، ومن يفتحه تنزل الصفحة عنده للبطاقة نفسها.</li>
 <li><b>كود الخصم:</b> اضغط الكود نفسه وينسخ تلقائيًا.</li>
 <li><b>إخفاء المنتهي:</b> خانة جنب الترتيب تخفي البطاقات المنتهية من العرض.</li>
@@ -1962,7 +1962,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
      var warn=v.textContent.indexOf('⚠')>-1;
      var badge=document.createElement('span');
      badge.className='verifBadge'+(warn?' warn':'');
-     badge.textContent=warn?'!':'✓';
+     badge.textContent=warn?'⚠️':'✓';
      badge.title=v.textContent.trim();
      badge.addEventListener('click',function(){ toast(badge.title); });
      if(name){ var nt=name.querySelector('.newTag');
