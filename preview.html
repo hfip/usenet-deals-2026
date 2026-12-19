@@ -1723,6 +1723,10 @@ html[data-theme="dark"] .cd{color:#fbbf24}
 <li><b>شارة 🏅 أرخص بلوك:</b> تعني أن هذا أرخص بلوك على باكبونه بين كل البلوكات المعروضة.</li>
 <li><b>فلتر الباكبون:</b> من قائمة «الباكبون» جنب الترتيب، اختر باكبونًا وتظهر بطاقاته فقط.</li>
 <li><b>سجل السعر:</b> يبين سعر هذا الأسبوع، ومع كل تحديث جمعة يتراكم ويظهر تغيّر السعر.</li>
+<li><b>زر 🔗 نسخ العرض:</b> ينسخ رابطًا مباشرًا لهذا العرض، ومن يفتحه تنزل الصفحة عنده للبطاقة نفسها.</li>
+<li><b>زر 📋 نسخ الكود:</b> ينسخ كود الخصم بضغطة وحدة.</li>
+<li><b>إخفاء المنتهي:</b> خانة جنب الترتيب تخفي البطاقات المنتهية من العرض.</li>
+<li><b>قسم 📤 شارك الموقع:</b> آخر الصفحة، يرسل ملخصًا جاهزًا بأبرز العروض لتيليجرام أو واتساب.</li>
 </ul></div>
 
 <div class="expBox"><h3>📤 شارك الموقع</h3>
@@ -1731,7 +1735,6 @@ html[data-theme="dark"] .cd{color:#fbbf24}
 <a id="shareWa" style="background:#25D366" target="_blank" rel="noopener">واتساب</a>
 <button class="copyBtn" id="copySummary" style="flex:1;border-radius:12px;padding:12px">📋 نسخ ملخص التحديث</button>
 </div>
-<label style="display:flex;gap:8px;align-items:center;font-weight:700"><input type="checkbox" id="hideExpired"> إخفاء العروض المنتهية</label>
 </div>
 <div class="expBox"><h3>🗂️ أرشيف التحديثات</h3>
 <ul style="margin:0;padding-inline-start:18px;display:grid;gap:5px;font-size:13.5px;color:var(--muted)">
@@ -1966,7 +1969,12 @@ html[data-theme="dark"] .cd{color:#fbbf24}
  if(location.hash){ var t=document.querySelector(location.hash);
    if(t){ setTimeout(function(){ t.scrollIntoView({behavior:'smooth',block:'center'}); t.classList.add('hl');
      setTimeout(function(){t.classList.remove('hl');},3500); },350); } }
- // hide expired toggle
+ // hide expired toggle, injected beside sort/backbone
+ var sortSel2=document.getElementById('sort');
+ if(sortSel2){ var lab2=document.createElement('label');
+   lab2.style.cssText='display:flex;gap:7px;align-items:center;font-weight:700;font-size:14px';
+   lab2.innerHTML='<input type="checkbox" id="hideExpired"> إخفاء المنتهي';
+   sortSel2.closest('.fRow').appendChild(lab2); }
  var he=document.getElementById('hideExpired');
  if(he) he.addEventListener('change',function(){
    cards.forEach(function(c){ if(c.classList.contains('is-expired')) c.style.display=he.checked?'none':''; }); });
