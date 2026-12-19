@@ -1953,6 +1953,9 @@ html[data-theme="dark"] .cd{color:#fbbf24}
  function copy(txt,msg){ if(navigator.clipboard) navigator.clipboard.writeText(txt).then(function(){toast(msg);});
    else { var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast(msg);} }
  cards.forEach(function(c){
+   // provider name: English only, drop long Arabic suffix
+   var h4=c.querySelector('.oTitle h4');
+   if(h4){ h4.childNodes.forEach(function(n){ if(n.nodeType===3) n.textContent=n.textContent.split(' — ')[0].trim()+' '; }); }
    // verified -> small badge beside provider name, date in tooltip
    var v=c.querySelector('.verif');
    if(v){ var name=c.querySelector('.oTitle h4');
