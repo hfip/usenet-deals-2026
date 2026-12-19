@@ -177,7 +177,9 @@ html[data-theme="dark"] .dealBtn{color:#04241f}
 html[data-theme="dark"] .cd{color:#fbbf24}
 .cd b{font-weight:800}
 .cd.over{color:var(--bad);background:var(--badSoft);border-color:transparent}
-.officialRow{display:flex;align-self:flex-start;width:max-content;align-items:center;font-size:11.5px;font-weight:700;color:var(--muted);background:var(--bg2);border:1px dashed var(--line);border-radius:8px;padding:3px 9px;margin-top:7px}
+.offer{position:relative}
+.officialBadge{position:absolute;top:0;inset-inline-start:0;z-index:2;font-size:10.5px;font-weight:800;color:#fff;background:#64748b;padding:2px 9px;border-end-end-radius:10px;border-start-start-radius:var(--radius)}
+.offer .cd{display:flex;justify-content:center;width:100%;box-sizing:border-box;padding:7px 10px;border-radius:10px;margin-top:auto}
 .visitor-count{display:flex;justify-content:center;margin-top:10px;opacity:.8}
 .visitor-count img{display:block;height:20px;width:auto}
 .refs{display:grid;gap:10px}
@@ -224,7 +226,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
 
   <div class="hero">
     <h2>🔥 49 عرضًا — مسح الجمعة 18 ديسمبر 2026</h2>
-    <p>وصلت عروض الشتاء والأعياد: Newshosting وEweka وUsenetServer وTweaknews (15 شهرًا)، وFarm وStingy بخصومات الكريسماس، وNZBGeek بعرض عيد ميلاده 19–20 ديسمبر، إضافة إلى NewsDemon وUsenetPrime حتى نهاية العام.</p>
+    <p>وصلت عروض الشتاء والأعياد: Newshosting وEweka وUsenetServer وTweaknews (15 شهرًا)، وFarm وStingy بخصومات النهاية العام، وNZBGeek بعرض عيد ميلاده 19–20 ديسمبر، إضافة إلى NewsDemon وUsenetPrime حتى نهاية العام.</p>
     <div class="stats">
       <span class="pill"><b>49</b> عرضًا</span>
       <span class="pill"><b>39</b> تحقق اليوم</span>
@@ -273,6 +275,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
       <div class="sectionTitle"><h3>🏆 أفضل قيمة هذا الأسبوع</h3><span class="secCount">4</span></div>
       <div class="grid">
       <article class="offer card" data-name="Cheapnews" data-tags="sub eu ver" data-disc="67" data-monthly="3.25" data-new="0">
+        
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#4d7c0f,#a3e635)">CH</div>
           <div class="oTitle">
@@ -288,7 +291,6 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
         <div class="oldRow"><s>€117</s><span class="save">توفير 67%</span></div>
         <div class="sar">≈ 158 ر.س <span>/ سنة</span></div>
-        
         <ul class="feats"><li>120Mbit · تحميل غير محدود</li><li>4000+ يوم حفظ · تجربة 20GB</li><li>شرائح US/EU · 50 اتصالًا</li></ul>
         <div class="codeRow">كود الخصم: <span class="code">bf261</span></div>
         
@@ -299,6 +301,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
       </article>
       <article class="offer card" data-name="Easynews" data-tags="sub us ver" data-disc="0" data-monthly="1.99" data-new="0">
+        
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#0284c7,#38bdf8)">EN</div>
           <div class="oTitle">
@@ -314,7 +317,6 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
         
         <div class="sar">≈ 112 ر.س <span>/ 15 شهرًا</span></div>
-        
         <ul class="feats"><li>NNTP غير محدود + بحث Easynews</li><li>VPN مجاني + 60 اتصالًا · 6700+ يوم</li></ul>
         
         
@@ -325,6 +327,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
       </article>
       <article class="offer card" data-name="Newsgroup Ninja" data-tags="sub us ver" data-disc="27" data-monthly="5.83" data-new="0">
+        
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#334155,#64748b)">NJ</div>
           <div class="oTitle">
@@ -340,7 +343,6 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
         <div class="oldRow"><s>$95.88</s><span class="save">توفير 27%</span></div>
         <div class="sar">≈ 262 ر.س <span>/ سنة</span></div>
-        
         <ul class="feats"><li>غير محدود · VPN مجاني</li><li>50 اتصالًا · 6692 يوم حفظ</li></ul>
         
         
@@ -351,6 +353,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
       </article>
       <article class="offer card" data-name="Supernews" data-tags="sub us ver" data-disc="51" data-monthly="4.00" data-new="0">
+        
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#0284c7,#38bdf8)">SN</div>
           <div class="oTitle">
@@ -366,7 +369,6 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
         <div class="oldRow"><s>$99</s><span class="save">توفير 51%</span></div>
         <div class="sar">≈ 180 ر.س <span>/ سنة أولى</span></div>
-        
         <ul class="feats"><li>غير محدود · 30 اتصالًا</li><li>حفظ 3+ سنوات ثنائي / 20+ سنة نصي</li><li>تجربة 14 يومًا</li></ul>
         
         
@@ -380,9 +382,10 @@ html[data-theme="dark"] .cd{color:#fbbf24}
     </section>
 
     <section class="sec" data-sec="xmas">
-      <div class="sectionTitle"><h3>🎄 عروض نهاية العام</h3><span class="secCount">3</span></div>
+      <div class="sectionTitle"><h3>🎁 عروض نهاية العام</h3><span class="secCount">3</span></div>
       <div class="grid">
       <article class="offer card" data-name="NewsDemon — Holiday" data-tags="sub us soon ver" data-disc="67" data-monthly="2.00" data-new="0">
+        
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#be123c,#fb7185)">ND</div>
           <div class="oTitle">
@@ -398,7 +401,6 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
         <div class="oldRow"><s>$144</s><span class="save">توفير 67%</span></div>
         <div class="sar">≈ 180 ر.س <span>/ سنتان</span></div>
-        
         <ul class="feats"><li>غير محدود · 50 اتصالًا · 5,700+ يوم</li><li>تشفير post-quantum · سيرفرات US/EU</li><li>ضمان 30 يومًا · كريبتو وPayPal</li></ul>
         
         <div class="cd" data-until="2027-01-01T23:59:59-05:00">⏳ ينتهي بعد <b>—</b></div>
@@ -409,6 +411,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
       </article>
       <article class="offer card" data-name="Usenet Prime — Christmas" data-tags="sub us soon ver" data-disc="50" data-monthly="2.08" data-new="0">
+        
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#c2410c,#fb923c)">UP</div>
           <div class="oTitle">
@@ -424,7 +427,6 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
         <div class="oldRow"><s>$50</s><span class="save">توفير 50%</span></div>
         <div class="sar">≈ 94 ر.س <span>/ سنة</span></div>
-        
         <ul class="feats"><li>Prime Unlimited سنويًا</li><li>+ بلوك 1TB XSNews احتياطي</li><li>5,963+ يوم · 50 اتصالًا</li></ul>
         
         <div class="cd" data-until="2026-12-31T23:59:59-05:00">⏳ ينتهي بعد <b>—</b></div>
@@ -435,6 +437,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
       </article>
       <article class="offer card" data-name="Usenet Prime — بلوكات العيد" data-tags="block us soon ver" data-disc="0" data-monthly="" data-new="0">
+        
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#c2410c,#fb923c)">UP</div>
           <div class="oTitle">
@@ -450,7 +453,6 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
         
         <div class="sar">≈ 94 ر.س <span>/ 4TB</span></div>
-        
         <ul class="feats"><li>بلوكان لا ينتهيان</li><li>2TB على كل باكبون</li><li>أسماء Prime Day عند الدفع</li></ul>
         
         <div class="cd" data-until="2026-12-31T23:59:59-05:00">⏳ ينتهي بعد <b>—</b></div>
@@ -467,6 +469,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
       <div class="sectionTitle"><h3>🌐 المزوّدون (اشتراكات)</h3><span class="secCount">23</span></div>
       <div class="grid">
       <article class="offer card" data-name="Newshosting" data-tags="sub us new ver" data-disc="92" data-monthly="1.67" data-new="1">
+        
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#0f766e,#14b8a6)">NH</div>
           <div class="oTitle">
@@ -482,7 +485,6 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
         <div class="oldRow"><s>$299.10</s><span class="save">توفير 92%</span></div>
         <div class="sar">≈ 94 ر.س <span>/ 15 شهرًا</span></div>
-        
         <ul class="feats"><li>غير محدود · 100 اتصال · 6,700 يوم</li><li>250GB Easynews + 500GB TweakNews</li><li>VPN غير محدود مشمول · ضمان 30 يومًا</li></ul>
         
         
@@ -493,6 +495,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
       </article>
       <article class="offer card" data-name="Eweka" data-tags="sub eu new ver" data-disc="83" data-monthly="2.50" data-new="1">
+        
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#6d28d9,#a78bfa)">EW</div>
           <div class="oTitle">
@@ -508,7 +511,6 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
         <div class="oldRow"><s>€217.35</s><span class="save">توفير 83%</span></div>
         <div class="sar">≈ 152 ر.س <span>/ 15 شهرًا</span></div>
-        
         <ul class="feats"><li>غير محدود · 50 اتصالًا · 6,689 يوم</li><li>1TB Easynews + VPN مجاني</li><li>ضمان استرداد 30 يومًا</li></ul>
         
         
@@ -519,6 +521,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
       </article>
       <article class="offer card" data-name="UsenetServer" data-tags="sub us new ver" data-disc="90" data-monthly="1.99" data-new="1">
+        
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#6d28d9,#a78bfa)">US</div>
           <div class="oTitle">
@@ -534,7 +537,6 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
         <div class="oldRow"><s>$299.10</s><span class="save">توفير 90%</span></div>
         <div class="sar">≈ 112 ر.س <span>/ 15 شهرًا</span></div>
-        
         <ul class="feats"><li>غير محدود · 60 اتصالًا · 6,700 يوم</li><li>500GB TweakNews + VPN غير محدود</li><li>ضمان استرداد 30 يومًا</li></ul>
         
         
@@ -545,6 +547,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
       </article>
       <article class="offer card" data-name="Usenet Prime" data-tags="sub us ver" data-disc="33" data-monthly="4.17" data-new="0">
+        
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#c2410c,#fb923c)">UP</div>
           <div class="oTitle">
@@ -560,7 +563,6 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
         <div class="oldRow"><s>$75</s><span class="save">توفير 33%</span></div>
         <div class="sar">≈ 188 ر.س <span>/ سنة</span></div>
-        
         <ul class="feats"><li>غير محدود + 750GB XS News</li><li>50 اتصالًا · 5913+ يوم</li><li>بلوك 1TB بـ $35</li></ul>
         
         
@@ -571,6 +573,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
       </article>
       <article class="offer card" data-name="theCubeNet" data-tags="sub us soon ver" data-disc="48" data-monthly="4.17" data-new="0">
+        
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#1d4ed8,#0ea5e9)">CN</div>
           <div class="oTitle">
@@ -586,7 +589,6 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
         <div class="oldRow"><s>$95.88</s><span class="save">توفير 48%</span></div>
         <div class="sar">≈ 188 ر.س <span>/ سنة</span></div>
-        
         <ul class="feats"><li>100 اتصال · 5900+ يوم</li><li>سيرفرات US/EU · 50GB تجربة</li><li>بلوك 1TB بـ $45</li></ul>
         
         <div class="warn">⏳ عدّاد أسبوعي — قد ينتهي أي لحظة</div>
@@ -597,6 +599,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
       </article>
       <article class="offer card" data-name="Giganews" data-tags="sub us new ver" data-disc="74" data-monthly="4.65" data-new="1">
+        
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#334155,#64748b)">GN</div>
           <div class="oTitle">
@@ -612,7 +615,6 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
         <div class="oldRow"><s>$217.39</s><span class="save">توفير 74%</span></div>
         <div class="sar">≈ 210 ر.س <span>/ سنة</span></div>
-        
         <ul class="feats"><li>عرض العيد — السنة الأولى $56</li><li>100 اتصال + VyprVPN</li><li>تجربة 14 يومًا مجانية</li></ul>
         
         
@@ -623,6 +625,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
       </article>
       <article class="offer card" data-name="ThunderNews" data-tags="sub us ver" data-disc="54" data-monthly="6.00" data-new="0">
+        
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#a16207,#facc15)">TH</div>
           <div class="oTitle">
@@ -638,7 +641,6 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
         <div class="oldRow"><s>$12.95</s><span class="save">توفير 54%</span></div>
         <div class="sar">≈ 22 ر.س <span>/ شهر</span></div>
-        
         <ul class="feats"><li>50 اتصالًا · 5800+ يوم</li><li>200GB بـ $35/سنة ($2.91/شهر)</li><li>بلوك 50GB بـ $6.25</li></ul>
         
         
@@ -649,6 +651,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
       </article>
       <article class="offer card" data-name="ViperNews" data-tags="sub us new ver official" data-disc="0" data-monthly="1.79" data-new="1">
+        <span class="officialBadge">رسمي</span>
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#047857,#34d399)">VP</div>
           <div class="oTitle">
@@ -664,7 +667,6 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
         
         <div class="sar">≈ 6.7 ر.س <span>/ شهر</span></div>
-        <div class="officialRow">سعر رسمي بدون عرض</div>
         <ul class="feats"><li>VIPER10: 10Mbit · 5 اتصالات</li><li>VIPER50: 50Mbit · 20 اتصالًا</li><li>VIPERUNL: سرعة كاملة · 40 اتصالًا</li><li>ضمان 30 يومًا · بدون عروض مؤقتة</li></ul>
         
         
@@ -675,6 +677,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
       </article>
       <article class="offer card" data-name="UsenetExpress" data-tags="sub us ver" data-disc="25" data-monthly="7.50" data-new="0">
+        
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#4338ca,#818cf8)">EX</div>
           <div class="oTitle">
@@ -690,7 +693,6 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
         <div class="oldRow"><s>$10</s><span class="save">توفير 25%</span></div>
         <div class="sar">≈ 28 ر.س <span>/ شهر</span></div>
-        
         <ul class="feats"><li>50–150 اتصالًا · 6000+ يوم</li><li>VPN مشمول · ضمان 30 يومًا</li><li>بلوك 500GB بـ $20</li></ul>
         
         
@@ -701,6 +703,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
       </article>
       <article class="offer card" data-name="Sunny Usenet" data-tags="sub eu ver" data-disc="51" data-monthly="6.23" data-new="0">
+        
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#b45309,#fbbf24)">SU</div>
           <div class="oTitle">
@@ -716,7 +719,6 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
         
         <div class="sar">≈ 25 ر.س <span>/ شهر</span></div>
-        
         <ul class="feats"><li>40 اتصالًا · 4100 يوم</li><li>VPN + مانع إعلانات مجاني</li></ul>
         
         
@@ -727,6 +729,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
       </article>
       <article class="offer card" data-name="Pure Usenet" data-tags="sub eu ver" data-disc="20" data-monthly="5.97" data-new="0">
+        
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#0e7490,#22d3ee)">PU</div>
           <div class="oTitle">
@@ -742,7 +745,6 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
         
         <div class="sar">≈ 24 ر.س <span>/ شهر</span></div>
-        
         <ul class="feats"><li>20 اتصالًا · 4100 يوم</li><li>VPN اختياري +€4.99/شهر</li></ul>
         
         
@@ -753,6 +755,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
       </article>
       <article class="offer card" data-name="Tweaknews" data-tags="sub eu new ver" data-disc="85" data-monthly="1.99" data-new="1">
+        
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#15803d,#4ade80)">TW</div>
           <div class="oTitle">
@@ -768,7 +771,6 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
         <div class="oldRow"><s>€194.25</s><span class="save">توفير 85%</span></div>
         <div class="sar">≈ 121 ر.س <span>/ 15 شهرًا</span></div>
-        
         <ul class="feats"><li>غير محدود · 60 اتصالًا · 6,000 يوم</li><li>1TB Easynews + VPN مجاني</li><li>ضمان استرداد 30 يومًا</li></ul>
         
         
@@ -779,6 +781,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
       </article>
       <article class="offer card" data-name="NewsDemon" data-tags="sub us ver official" data-disc="0" data-monthly="6.00" data-new="0">
+        <span class="officialBadge">رسمي</span>
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#be123c,#fb7185)">ND</div>
           <div class="oTitle">
@@ -794,7 +797,6 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
         
         <div class="sar">≈ 22 ر.س <span>/ شهر</span></div>
-        <div class="officialRow">سعر رسمي بدون عرض</div>
         <ul class="feats"><li>50 اتصالًا · 5962+ يوم</li><li>3 مناطق · استرجاع 30 يومًا</li></ul>
         
         
@@ -805,6 +807,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
       </article>
       <article class="offer card" data-name="NewsgroupDirect" data-tags="sub us ver" data-disc="0" data-monthly="6.25" data-new="0">
+        
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#1d4ed8,#0ea5e9)">NG</div>
           <div class="oTitle">
@@ -820,7 +823,6 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
         
         <div class="sar">≈ 281 ر.س <span>/ سنة</span></div>
-        
         <ul class="feats"><li>100 اتصالًا · 5,973+ يوم حفظ</li><li>VPN مجاني · Triple Play $13/شهر</li><li>بلوكات: 50GB $6 · 250GB $16 · 1TB $45</li></ul>
         
         
@@ -831,6 +833,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
       </article>
       <article class="offer card" data-name="Frugal Usenet" data-tags="sub us ver official" data-disc="0" data-monthly="5.00" data-new="0">
+        <span class="officialBadge">رسمي</span>
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#78350f,#d97706)">FR</div>
           <div class="oTitle">
@@ -846,7 +849,6 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
         
         <div class="sar">≈ 225 ر.س <span>/ سنة</span></div>
-        <div class="officialRow">سعر رسمي بدون عرض</div>
         <ul class="feats"><li>8 سيرفرات عالمية</li><li>+ بلوك Blocknews مجاني</li><li>250 اتصالًا · 5500+ يوم</li></ul>
         
         
@@ -857,6 +859,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
       </article>
       <article class="offer card" data-name="EasyUsenet" data-tags="sub eu ver" data-disc="33" data-monthly="3.98" data-new="0">
+        
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#4338ca,#818cf8)">EU</div>
           <div class="oTitle">
@@ -872,7 +875,6 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
         <div class="oldRow"><s>€5.98/شهر</s><span class="save">توفير 33%</span></div>
         <div class="sar">≈ 194 ر.س <span>/ سنة</span></div>
-        
         <ul class="feats"><li>100 اتصالًا · 4000+ يوم</li><li>السعر ثابت مدى الحياة</li></ul>
         
         
@@ -883,6 +885,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
       </article>
       <article class="offer card" data-name="XS News" data-tags="sub eu ver" data-disc="50" data-monthly="4.95" data-new="0">
+        
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#0284c7,#38bdf8)">XS</div>
           <div class="oTitle">
@@ -898,7 +901,6 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
         
         <div class="sar">≈ 20 ر.س <span>/ شهر</span></div>
-        
         <ul class="feats"><li>100 اتصالًا · 4000+ يوم</li><li>US/EU · إيقاف مؤقت للاشتراك</li></ul>
         
         
@@ -909,6 +911,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
       </article>
       <article class="offer card" data-name="Astraweb" data-tags="sub us" data-disc="47" data-monthly="8.00" data-new="0">
+        
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#334155,#64748b)">AS</div>
           <div class="oTitle">
@@ -924,7 +927,6 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
         <div class="oldRow"><s>$15</s><span class="save">توفير 47%</span></div>
         <div class="sar">≈ 30 ر.س <span>/ شهر</span></div>
-        
         <ul class="feats"><li>50 اتصالًا · 5500 يوم</li><li>سيرفرات US/EU</li><li>بلوك 1TB بـ $50</li></ul>
         
         
@@ -935,11 +937,12 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
       </article>
       <article class="offer card" data-name="Usenet.Farm" data-tags="sub eu soon new ver" data-disc="35" data-monthly="5.17" data-new="1">
+        
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#15803d,#4ade80)">UF</div>
           <div class="oTitle">
             <h4>Usenet.Farm <span class="newTag">جديد</span></h4>
-            <div class="oTag">خصم الكريسماس 35%</div>
+            <div class="oTag">خصم النهاية العام 35%</div>
           </div>
           <span class="disc">-35%</span>
         </div>
@@ -950,8 +953,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
         <div class="oldRow"><s>€7.95</s><span class="save">توفير 35%</span></div>
         <div class="sar">≈ 21 ر.س <span>/ شهر</span></div>
-        
-        <ul class="feats"><li>عرض الكريسماس حتى 3 يناير</li><li>Stingy: €3.22/شهر بدل €4.95</li><li>Block 500GB: €9.75 بدل €15</li><li>40 اتصالًا · 10TB FUP · مشاركة الحساب</li></ul>
+        <ul class="feats"><li>عرض النهاية العام حتى 3 يناير</li><li>Stingy: €3.22/شهر بدل €4.95</li><li>Block 500GB: €9.75 بدل €15</li><li>40 اتصالًا · 10TB FUP · مشاركة الحساب</li></ul>
         
         <div class="cd" data-until="2027-01-03T23:59:59+01:00">⏳ ينتهي بعد <b>—</b></div>
         <div class="oFoot">
@@ -961,6 +963,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
       </article>
       <article class="offer card" data-name="UsenetBucket" data-tags="sub eu ver official" data-disc="0" data-monthly="2.95" data-new="0">
+        <span class="officialBadge">رسمي</span>
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#0e7490,#22d3ee)">UB</div>
           <div class="oTitle">
@@ -976,7 +979,6 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
         
         <div class="sar">≈ 12 ر.س <span>/ شهر</span></div>
-        <div class="officialRow">سعر رسمي بدون عرض</div>
         <ul class="feats"><li>10 اتصالات · 1600 يوم</li><li>ترافيك غير محدود</li></ul>
         
         
@@ -987,6 +989,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
       </article>
       <article class="offer card" data-name="Usenet.agency" data-tags="sub eu official" data-disc="0" data-monthly="2.46" data-new="0">
+        <span class="officialBadge">رسمي</span>
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#0f766e,#14b8a6)">UA</div>
           <div class="oTitle">
@@ -1002,7 +1005,6 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
         
         <div class="sar">≈ 10 ر.س <span>/ شهر</span></div>
-        <div class="officialRow">سعر رسمي بدون عرض</div>
         <ul class="feats"><li>50 اتصالًا · باكبون Abavia</li></ul>
         
         
@@ -1013,6 +1015,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
       </article>
       <article class="offer card" data-name="UseNight" data-tags="sub eu official" data-disc="0" data-monthly="1.64" data-new="0">
+        <span class="officialBadge">رسمي</span>
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#334155,#64748b)">UN</div>
           <div class="oTitle">
@@ -1028,7 +1031,6 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
         
         <div class="sar">≈ 6.7 ر.س <span>/ شهر</span></div>
-        <div class="officialRow">سعر رسمي بدون عرض</div>
         <ul class="feats"><li>سرعة كاملة داخل النافذة الليلية</li><li>بعدها 1Mbit</li></ul>
         
         
@@ -1039,11 +1041,12 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
       </article>
       <article class="offer card" data-name="StingyUsenet" data-tags="sub eu soon new ver" data-disc="40" data-monthly="2.75" data-new="1">
+        
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#78350f,#d97706)">ST</div>
           <div class="oTitle">
             <h4>StingyUsenet <span class="newTag">جديد</span></h4>
-            <div class="oTag">خصم الكريسماس 40%</div>
+            <div class="oTag">خصم النهاية العام 40%</div>
           </div>
           <span class="disc">-40%</span>
         </div>
@@ -1054,8 +1057,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
         <div class="oldRow"><s>€54.95</s><span class="save">توفير 40%</span></div>
         <div class="sar">≈ 134 ر.س <span>/ سنة</span></div>
-        
-        <ul class="feats"><li>عرض الكريسماس — الكود يُطبّق تلقائيًا</li><li>ينتهي الثلاثاء 29 ديسمبر 12:00 CET</li><li>سرعة غير محدودة · 50 اتصالًا · باكبون Abavia</li></ul>
+        <ul class="feats"><li>عرض النهاية العام — الكود يُطبّق تلقائيًا</li><li>ينتهي الثلاثاء 29 ديسمبر 12:00 CET</li><li>سرعة غير محدودة · 50 اتصالًا · باكبون Abavia</li></ul>
         
         <div class="cd" data-until="2026-12-29T12:00:00+01:00">⏳ ينتهي بعد <b>—</b></div>
         <div class="oFoot">
@@ -1071,6 +1073,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
       <div class="sectionTitle"><h3>📦 بلوكات بلا تجديد</h3><span class="secCount">7</span></div>
       <div class="grid">
       <article class="offer card" data-name="theCubeNet — بلوكات" data-tags="block us ver official" data-disc="0" data-monthly="" data-new="0">
+        <span class="officialBadge">رسمي</span>
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#1d4ed8,#0ea5e9)">CN</div>
           <div class="oTitle">
@@ -1086,7 +1089,6 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
         
         <div class="sar">≈ 94 ر.س <span>/ 500GB</span></div>
-        <div class="officialRow">سعر رسمي بدون عرض</div>
         <ul class="feats"><li>لا ينتهي · 100 اتصال</li><li>دفعة واحدة بلا تجديد</li></ul>
         
         
@@ -1097,6 +1099,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
       </article>
       <article class="offer card" data-name="ViperNews — بلوكات" data-tags="block us ver official" data-disc="0" data-monthly="" data-new="0">
+        <span class="officialBadge">رسمي</span>
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#047857,#34d399)">VP</div>
           <div class="oTitle">
@@ -1112,7 +1115,6 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
         
         <div class="sar">≈ 52 ر.س <span>/ 500GB</span></div>
-        <div class="officialRow">سعر رسمي بدون عرض</div>
         <ul class="feats"><li>لا ينتهي · 40 اتصالًا</li><li>مشاركة الحساب مسموحة</li></ul>
         
         
@@ -1123,6 +1125,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
       </article>
       <article class="offer card" data-name="Usenet Prime — بلوك" data-tags="block us ver official" data-disc="0" data-monthly="" data-new="0">
+        <span class="officialBadge">رسمي</span>
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#c2410c,#fb923c)">UP</div>
           <div class="oTitle">
@@ -1138,7 +1141,6 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
         
         <div class="sar">≈ 131 ر.س <span>/ 1TB</span></div>
-        <div class="officialRow">سعر رسمي بدون عرض</div>
         <ul class="feats"><li>لا ينتهي · 50 اتصالًا</li><li>باكبون UsenetExpress</li></ul>
         
         
@@ -1149,6 +1151,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
       </article>
       <article class="offer card" data-name="UsenetExpress — بلوك" data-tags="block us ver official" data-disc="0" data-monthly="" data-new="0">
+        <span class="officialBadge">رسمي</span>
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#4338ca,#818cf8)">EX</div>
           <div class="oTitle">
@@ -1164,7 +1167,6 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
         
         <div class="sar">≈ 75 ر.س <span>/ 500GB</span></div>
-        <div class="officialRow">سعر رسمي بدون عرض</div>
         <ul class="feats"><li>لا ينتهي · 50 اتصالًا</li><li>خيار ممتاز كاحتياطي</li></ul>
         
         
@@ -1175,6 +1177,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
       </article>
       <article class="offer card" data-name="ThunderNews — بلوك" data-tags="block us ver official" data-disc="0" data-monthly="" data-new="0">
+        <span class="officialBadge">رسمي</span>
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#a16207,#facc15)">TH</div>
           <div class="oTitle">
@@ -1190,7 +1193,6 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
         
         <div class="sar">≈ 23 ر.س <span>/ 50GB</span></div>
-        <div class="officialRow">سعر رسمي بدون عرض</div>
         <ul class="feats"><li>لا ينتهي · 50 اتصالًا</li><li>مناسب للاستخدام الخفيف</li></ul>
         
         
@@ -1201,11 +1203,12 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
       </article>
       <article class="offer card" data-name="Usenet.Farm — بلوك" data-tags="block eu soon new ver" data-disc="35" data-monthly="" data-new="1">
+        
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#15803d,#4ade80)">UF</div>
           <div class="oTitle">
             <h4>Usenet.Farm — بلوك <span class="newTag">جديد</span></h4>
-            <div class="oTag">خصم الكريسماس 35%</div>
+            <div class="oTag">خصم النهاية العام 35%</div>
           </div>
           <span class="disc">-35%</span>
         </div>
@@ -1216,8 +1219,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
         <div class="oldRow"><s>€15</s><span class="save">توفير 35%</span></div>
         <div class="sar">≈ 40 ر.س <span>/ 500GB</span></div>
-        
-        <ul class="feats"><li>عرض الكريسماس حتى 3 يناير</li><li>دفعة واحدة بلا تجديد · 50 اتصالًا</li><li>مشاركة الحساب مسموحة · 500GB</li></ul>
+        <ul class="feats"><li>عرض النهاية العام حتى 3 يناير</li><li>دفعة واحدة بلا تجديد · 50 اتصالًا</li><li>مشاركة الحساب مسموحة · 500GB</li></ul>
         
         <div class="cd" data-until="2027-01-03T23:59:59+01:00">⏳ ينتهي بعد <b>—</b></div>
         <div class="oFoot">
@@ -1227,6 +1229,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
       </article>
       <article class="offer card" data-name="Astraweb — بلوك" data-tags="block us official" data-disc="0" data-monthly="" data-new="0">
+        <span class="officialBadge">رسمي</span>
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#334155,#64748b)">AS</div>
           <div class="oTitle">
@@ -1242,7 +1245,6 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
         
         <div class="sar">≈ 188 ر.س <span>/ 1TB</span></div>
-        <div class="officialRow">سعر رسمي بدون عرض</div>
         <ul class="feats"><li>لا ينتهي · 50 اتصالًا</li></ul>
         
         
@@ -1259,6 +1261,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
       <div class="sectionTitle"><h3>🎫 الفهارس والتراكيرز</h3><span class="secCount">12</span></div>
       <div class="grid">
       <article class="offer card" data-name="NZBPlanet" data-tags="index" data-disc="0" data-monthly="1.08" data-new="0">
+        
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#0f766e,#14b8a6)">NP</div>
           <div class="oTitle">
@@ -1274,7 +1277,6 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
         
         <div class="sar">≈ 49 ر.س <span>/ سنة</span></div>
-        
         <ul class="feats"><li>VIP: 5,000 API يوميًا · $13/سنة</li><li>Platinum: 20,000 API · $20/سنة</li><li>LULT مدى الحياة $50 (20,000 API)</li><li>فهرس ويب + API + RSS</li></ul>
         
         
@@ -1285,6 +1287,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
       </article>
       <article class="offer card" data-name="NZBGeek" data-tags="index soon new ver" data-disc="25" data-monthly="0.75" data-new="1">
+        
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#b45309,#fbbf24)">NG</div>
           <div class="oTitle">
@@ -1300,7 +1303,6 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
         <div class="oldRow"><s>$12</s><span class="save">توفير 25%</span></div>
         <div class="sar">≈ 34 ر.س <span>/ سنة</span></div>
-        
         <ul class="feats"><li>العرض حتى 20 ديسمبر (UTC) — الأسعار تظهر بعد الدخول</li><li>API + بحث ويب · دعم Sonarr / Radarr</li><li>مدى الحياة $60 بدل $80 · 5 سنوات $30</li></ul>
         
         <div class="cd" data-until="2026-12-20T23:59:59Z">⏳ ينتهي بعد <b>—</b></div>
@@ -1311,6 +1313,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
       </article>
       <article class="offer card" data-name="NZBFinder" data-tags="index" data-disc="0" data-monthly="1.25" data-new="0">
+        
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#a16207,#facc15)">NF</div>
           <div class="oTitle">
@@ -1326,7 +1329,6 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
         
         <div class="sar">≈ 56 ر.س <span>/ سنة</span></div>
-        
         <ul class="feats"><li>Basic: 5,000 API + 5,000 تحميل يوميًا</li><li>Pro $30 · Elite $45 (API غير محدود)</li><li>حساب مجاني للتجربة ثم تصفح فقط</li></ul>
         
         
@@ -1337,6 +1339,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
       </article>
       <article class="offer card" data-name="NZB.life" data-tags="index ver" data-disc="0" data-monthly="" data-new="0">
+        
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#0284c7,#38bdf8)">NL</div>
           <div class="oTitle">
@@ -1352,7 +1355,6 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
         
         <div class="sar">≈ 56 ر.س <span>/ سنة</span></div>
-        
         <ul class="feats"><li>VIP $15/سنة · VIP+ $22 (بطاقة)</li><li>كريبتو: VIP $17 · VIP+ $25</li><li>API + RSS متوافق Newznab</li></ul>
         
         
@@ -1363,6 +1365,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
       </article>
       <article class="offer card" data-name="SceneNZB" data-tags="index ver" data-disc="0" data-monthly="" data-new="0">
+        
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#6d28d9,#a78bfa)">SZ</div>
           <div class="oTitle">
@@ -1378,7 +1381,6 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
         
         
-        
         <ul class="feats"><li>التسجيل العام متاح حتى 3,000 عضو (بقي 86)</li><li>يتطلب بريد Gmail + تأكيد</li><li>أرشيف سين / تلفزيون</li></ul>
         
         <div class="warn">⏳ يغلق عند اكتمال 3,000 عضو</div>
@@ -1389,6 +1391,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
       </article>
       <article class="offer card" data-name="NzbNest" data-tags="index soon new ver" data-disc="0" data-monthly="" data-new="1">
+        
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#0f766e,#14b8a6)">NN</div>
           <div class="oTitle">
@@ -1404,7 +1407,6 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
         
         <div class="sar">≈ 61 ر.س <span>/ سنة</span></div>
-        
         <ul class="feats"><li>عرض العيد: سنة Member + 3 أشهر مجانًا حتى 1 يناير</li><li>Lifetime €49 · كريبتو €34.30 (-30%)</li><li>حساب مجاني للمختبرين خلال البيتا</li></ul>
         
         <div class="cd" data-until="2027-01-01T23:59:59+01:00">⏳ ينتهي بعد <b>—</b></div>
@@ -1415,6 +1417,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
       </article>
       <article class="offer card" data-name="DOGnzb" data-tags="index ver" data-disc="0" data-monthly="" data-new="0">
+        
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#b91c1c,#f87171)">DN</div>
           <div class="oTitle">
@@ -1430,7 +1433,6 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
         
         <div class="sar">≈ 75 ر.س <span>/ سنة</span></div>
-        
         <ul class="feats"><li>التسجيل مفتوح بدون دعوة — تم التسجيل فعليًا ✓</li><li>الحساب الجديد يبدأ بـ VIP مؤقت (تجربة)</li><li>الأسعار تظهر داخل صفحة العضوية بالحساب</li><li>بطاقة (+~$15 رسوم) أو BTC/DOGE</li><li>1,000 تحميل + 2,000 API يوميًا (VIP)</li></ul>
         
         <div class="warn">⚠️ السعر من مراجعات خارجية — يظهر داخل الحساب</div>
@@ -1441,6 +1443,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
       </article>
       <article class="offer card" data-name="Miatrix" data-tags="index" data-disc="0" data-monthly="1.25" data-new="0">
+        
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#0f766e,#14b8a6)">MX</div>
           <div class="oTitle">
@@ -1456,7 +1459,6 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
         
         <div class="sar">≈ 56 ر.س <span>/ سنة</span></div>
-        
         <ul class="feats"><li>تجربة مجانية: 100 API + 2 تحميل/يوم</li><li>Member $15 · VIP $30 · Lifetime $75</li><li>Lifetime Extra $150 · 5,000 API</li><li>13+ مليون إصدار</li></ul>
         
         <div class="warn">⚠️ الأسعار من Usenet Almanac — تتطلب تسجيل الدخول</div>
@@ -1467,6 +1469,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
       </article>
       <article class="offer card" data-name="SearchNZB" data-tags="index" data-disc="0" data-monthly="1.25" data-new="0">
+        
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#0284c7,#38bdf8)">SZ</div>
           <div class="oTitle">
@@ -1482,7 +1485,6 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
         
         <div class="sar">≈ 56 ر.س <span>/ سنة</span></div>
-        
         <ul class="feats"><li>كود LAUNCH: سنة $10 بدل $15</li><li>مدى الحياة $40 بدل $60 (كود LAUNCH)</li><li>تجربة 3 أيام · API متوافق Newznab</li></ul>
         
         
@@ -1493,6 +1495,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
       </article>
       <article class="offer card" data-name="NinjaCentral" data-tags="index" data-disc="0" data-monthly="" data-new="0">
+        
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#6d28d9,#a78bfa)">NC</div>
           <div class="oTitle">
@@ -1508,7 +1511,6 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
         
         <div class="sar">≈ 61 ر.س <span>/ سنة</span></div>
-        
         <ul class="feats"><li>Dan 0 / PurpleX / UNLIM Plus</li></ul>
         
         
@@ -1519,6 +1521,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
       </article>
       <article class="offer card" data-name="altHUB" data-tags="index new ver" data-disc="0" data-monthly="" data-new="1">
+        
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#0e7490,#22d3ee)">AH</div>
           <div class="oTitle">
@@ -1534,7 +1537,6 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
         
         
-        
         <ul class="feats"><li>حساب مجاني: 100 API + 25 تحميل/يوم</li><li>تجربة 14 يومًا: 500 API + 100 تحميل/يوم</li><li>Premium من $10/سنة · Lifetime $55</li><li>API متوافق Newznab</li></ul>
         
         <div class="warn">⚠️ تفاصيل الخطط من Usenet Almanac — راجعها عند الترقية</div>
@@ -1545,6 +1547,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
       </article>
       <article class="offer card" data-name="DrunkenSlug" data-tags="index" data-disc="0" data-monthly="" data-new="0">
+        
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#be123c,#fb7185)">DS</div>
           <div class="oTitle">
@@ -1558,7 +1561,6 @@ html[data-theme="dark"] .cd{color:#fbbf24}
           
           
         </div>
-        
         
         
         <ul class="feats"><li>Wine / Ale سنوي</li></ul>
@@ -1593,10 +1595,10 @@ html[data-theme="dark"] .cd{color:#fbbf24}
   <div class="infoBox">
     <ul>
       <li><b>20 ديسمبر (UTC):</b> NZBGeek Birthday Sale — 6 أشهر $5 · سنة $9 · 5 سنوات $30 · مدى الحياة $60 (الأسعار تظهر بعد الدخول).</li>
-      <li><b>29 ديسمبر 12:00 CET:</b> StingyUsenet — خصم الكريسماس 40% (السنة €32.97 بدل €54.95).</li>
+      <li><b>29 ديسمبر 12:00 CET:</b> StingyUsenet — خصم النهاية العام 40% (السنة €32.97 بدل €54.95).</li>
       <li><b>31 ديسمبر:</b> UsenetPrime — باقة Christmas السنوية $25 (+1TB XSNews) وبلوك 4TB بـ $25.</li>
       <li><b>1 يناير 2027:</b> NewsDemon Holiday (سنتان بـ $48 حتى 11:59 م ET) وNzbNest (سنة Member + 3 أشهر مجانًا، ومضاعفة حدود الحسابات المجانية).</li>
-      <li><b>3 يناير 2027:</b> Usenet.Farm — خصم الكريسماس 35% (To the max €5.17 · Stingy €3.22 · بلوك 500GB €9.75).</li>
+      <li><b>3 يناير 2027:</b> Usenet.Farm — خصم النهاية العام 35% (To the max €5.17 · Stingy €3.22 · بلوك 500GB €9.75).</li>
       <li><b>عدّاد أسبوعي:</b> theCubeNet $50/سنة — قد ينتهي أي لحظة.</li>
       <li><b>بلا تاريخ معلن:</b> Cheapnews (كود bf261 → €39/سنة) · Newshosting · Eweka · UsenetServer · Tweaknews · Giganews — قد تُغلق دون إشعار.</li>
       <li style="color:var(--bad)"><b>عروض انتهت/استُبدلت:</b> Sunny وPure €29.85 السنوي · UsenetPrime $30+2TB · theCubeNet $24 · NewsgroupDirect $30 · Frugal $32 · Easynews $24.75 · Blocknews 3TB $15.99.</li>
