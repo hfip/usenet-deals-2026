@@ -1955,12 +1955,13 @@ html[data-theme="dark"] .cd{color:#fbbf24}
  cards.forEach(function(c){
    // verified -> small badge beside provider name, date in tooltip
    var v=c.querySelector('.verif');
-   if(v){ var name=c.querySelector('.oName')||c.querySelector('h3');
+   if(v){ var name=c.querySelector('.oTitle h4');
      var warn=v.textContent.indexOf('⚠')>-1;
      var badge=document.createElement('span');
      badge.className='verifBadge'+(warn?' warn':'');
      badge.textContent=warn?'!':'✓';
      badge.title=v.textContent.trim();
+     badge.addEventListener('click',function(){ toast(badge.title); });
      if(name) name.appendChild(badge);
      v.remove(); }
    // copy offer deep link
