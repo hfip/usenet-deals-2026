@@ -224,6 +224,8 @@ html[data-theme="dark"] .cd{color:#fbbf24}
 .bbRow{display:inline-block;width:auto;max-width:100%}
 .oFoot .renew{white-space:nowrap;font-size:12.5px}
 .oFoot .verif{white-space:nowrap}
+.verifBadge{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:50%;background:#16a34a;color:#fff;font-size:11px;font-weight:900;vertical-align:2px;margin-inline-start:6px;cursor:help}
+.verifBadge.warn{background:#f59e0b}
 .shareRow{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
 .shareRow a{flex:1;text-align:center;text-decoration:none;font-weight:800;color:#fff;border-radius:12px;padding:12px}
 .offer.hl{outline:3px solid #f59e0b;outline-offset:2px;animation:hlGlow 1.1s ease-in-out infinite alternate}
@@ -1951,6 +1953,16 @@ html[data-theme="dark"] .cd{color:#fbbf24}
  function copy(txt,msg){ if(navigator.clipboard) navigator.clipboard.writeText(txt).then(function(){toast(msg);});
    else { var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast(msg);} }
  cards.forEach(function(c){
+   // verified -> small badge beside provider name, date in tooltip
+   var v=c.querySelector('.verif');
+   if(v){ var name=c.querySelector('.oName')||c.querySelector('h3');
+     var warn=v.textContent.indexOf('⚠')>-1;
+     var badge=document.createElement('span');
+     badge.className='verifBadge'+(warn?' warn':'');
+     badge.textContent=warn?'!':'✓';
+     badge.title=v.textContent.trim();
+     if(name) name.appendChild(badge);
+     v.remove(); }
    // copy offer deep link
    var foot=c.querySelector('.oFoot');
    if(foot){ var b=document.createElement('button'); b.className='copyBtn'; b.textContent='🔗'; b.title='نسخ رابط العرض';
