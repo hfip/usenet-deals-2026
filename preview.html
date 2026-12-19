@@ -204,7 +204,12 @@ html[data-theme="dark"] .cd{color:#fbbf24}
 .bundle{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg2)}
 .bundle b.t{display:block;font-size:15px;margin-bottom:6px}
 .bundle .tot{font-size:19px;font-weight:900;color:#0f766e;margin-top:8px}
-.cheapBb{position:absolute;bottom:0;inset-inline-start:0;z-index:3;font-size:10.5px;font-weight:800;color:#fff;background:linear-gradient(135deg,#b45309,#f59e0b);padding:2px 9px;border-start-end-radius:10px}
+.cheapBb{position:absolute;top:0;inset-inline-end:0;z-index:3;font-size:10.5px;font-weight:800;color:#fff;background:linear-gradient(135deg,#b45309,#f59e0b);padding:2px 9px;border-end-start-radius:10px;border-start-end-radius:var(--radius)}
+.offer.has-cheap .oHead{margin-top:16px}
+.offer.has-cheap.has-extra .extraBadge{top:23px}
+.offer.has-cheap.has-extra .oHead{margin-top:39px}
+.offer.has-cheap .expiredBadge{top:23px}
+.offer.has-cheap.has-extra .expiredBadge{top:46px}
 .extraBadge{position:absolute;top:0;inset-inline-end:0;z-index:3;font-size:10.5px;font-weight:800;color:#fff;padding:2px 9px;border-end-start-radius:10px;border-start-end-radius:var(--radius)}
 .offer.has-extra .oHead{margin-top:16px}
 .offer.has-extra .expiredBadge{top:23px}
@@ -1871,7 +1876,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
    var b=bb(c), m=parseFloat(c.dataset.monthly||'999');
    if(!best[b]||m<best[b].m) best[b]={c:c,m:m}; });
  Object.keys(best).forEach(function(b){ var s=document.createElement('span');
-   s.className='cheapBb'; s.textContent='🏅 أرخص بلوك على '+b; best[b].c.appendChild(s); });
+   s.className='cheapBb'; s.textContent='🏅 أرخص بلوك على '+b; best[b].c.classList.add('has-cheap'); best[b].c.appendChild(s); });
  // extra badge ideas: cheapest subscription overall, biggest discount, ending soonest
  function badge(c,text,bg){ if(!c)return; var s=document.createElement('span');
    s.className='extraBadge'; s.style.background=bg; s.textContent=text; c.classList.add('has-extra'); c.appendChild(s); }
