@@ -224,7 +224,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
 .bbRow{display:inline-block;width:auto;max-width:100%}
 .oFoot .renew{white-space:nowrap;font-size:12.5px}
 .oFoot .verif{white-space:nowrap}
-.verifBadge{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:50%;background:#16a34a;color:#fff;font-size:11px;font-weight:900;vertical-align:2px;margin-inline-start:6px;cursor:help}
+.verifBadge{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:#16a34a;color:#fff;font-size:9px;font-weight:900;vertical-align:2px;margin-inline-start:6px;cursor:help}
 .verifBadge.warn{background:#f59e0b}
 .shareRow{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
 .shareRow a{flex:1;text-align:center;text-decoration:none;font-weight:800;color:#fff;border-radius:12px;padding:12px}
@@ -1965,7 +1965,8 @@ html[data-theme="dark"] .cd{color:#fbbf24}
      badge.textContent=warn?'!':'✓';
      badge.title=v.textContent.trim();
      badge.addEventListener('click',function(){ toast(badge.title); });
-     if(name) name.appendChild(badge);
+     if(name){ var nt=name.querySelector('.newTag');
+       if(nt) name.insertBefore(badge, nt); else name.appendChild(badge); }
      v.remove(); }
    // copy offer deep link
    var foot=c.querySelector('.oFoot');
