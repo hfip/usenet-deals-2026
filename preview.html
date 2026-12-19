@@ -217,7 +217,10 @@ html[data-theme="dark"] .cd{color:#fbbf24}
 .calBtn{border:none;background:transparent;cursor:pointer;font-size:15px;padding:0 2px}
 .hist{font-size:11.5px;color:var(--muted)}
 </style><style>
-.copyBtn{border:1px solid var(--line);background:var(--bg2);color:var(--text);border-radius:8px;padding:4px 10px;font-size:12px;font-weight:800;cursor:pointer}
+.copyBtn{border:1px solid var(--line);background:var(--bg2);color:var(--text);border-radius:8px;padding:3px 8px;font-size:13px;line-height:1.2;cursor:pointer;flex:none}
+.oFoot{flex-wrap:nowrap !important}
+.oFoot .renew{flex:1;min-width:0}
+.code{cursor:pointer}
 .shareRow{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
 .shareRow a{flex:1;text-align:center;text-decoration:none;font-weight:800;color:#fff;border-radius:12px;padding:12px}
 .offer.hl{outline:3px solid #f59e0b;outline-offset:2px;animation:hlGlow 1.1s ease-in-out infinite alternate}
@@ -1725,7 +1728,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
 <li><b>فلتر الباكبون:</b> من قائمة «الباكبون» جنب الترتيب، اختر باكبونًا وتظهر بطاقاته فقط.</li>
 <li><b>سجل السعر:</b> يبين سعر هذا الأسبوع، ومع كل تحديث جمعة يتراكم ويظهر تغيّر السعر.</li>
 <li><b>زر 🔗 نسخ العرض:</b> ينسخ رابطًا مباشرًا لهذا العرض، ومن يفتحه تنزل الصفحة عنده للبطاقة نفسها.</li>
-<li><b>زر 📋 نسخ الكود:</b> ينسخ كود الخصم بضغطة وحدة.</li>
+<li><b>كود الخصم:</b> اضغط الكود نفسه وينسخ تلقائيًا.</li>
 <li><b>إخفاء المنتهي:</b> خانة جنب الترتيب تخفي البطاقات المنتهية من العرض.</li>
 </ul></div>
 
@@ -1947,15 +1950,14 @@ html[data-theme="dark"] .cd{color:#fbbf24}
  cards.forEach(function(c){
    // copy offer deep link
    var foot=c.querySelector('.oFoot');
-   if(foot){ var b=document.createElement('button'); b.className='copyBtn'; b.textContent='🔗'; b.title='نسخ رابط العرض'; b.style.fontSize='15px';
+   if(foot){ var b=document.createElement('button'); b.className='copyBtn'; b.textContent='🔗'; b.title='نسخ رابط العرض';
      b.addEventListener('click',function(){
        copy(location.origin+location.pathname+'#'+c.id,'تم نسخ رابط العرض ✅'); });
      foot.insertBefore(b, foot.firstChild); }
    // copy discount code
    var code=c.querySelector('.code');
-   if(code){ var cb=document.createElement('button'); cb.className='copyBtn'; cb.textContent='📋'; cb.title='نسخ الكود'; cb.style.fontSize='15px';
-     cb.addEventListener('click',function(){ copy(code.textContent.trim(),'تم نسخ الكود ✅'); });
-     code.parentNode.appendChild(cb); }
+   if(code){ code.title='اضغط لنسخ الكود';
+     code.addEventListener('click',function(){ copy(code.textContent.trim(),'تم نسخ الكود ✅'); }); }
  });
  // deep link highlight on open
  if(location.hash){ var t=document.querySelector(location.hash);
