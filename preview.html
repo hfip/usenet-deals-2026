@@ -220,7 +220,8 @@ html[data-theme="dark"] .cd{color:#fbbf24}
 .copyBtn{border:1px solid var(--line);background:var(--bg2);color:var(--text);border-radius:8px;padding:4px 10px;font-size:12px;font-weight:800;cursor:pointer}
 .shareRow{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
 .shareRow a{flex:1;text-align:center;text-decoration:none;font-weight:800;color:#fff;border-radius:12px;padding:12px}
-.offer.hl{outline:3px solid #f59e0b;outline-offset:2px}
+.offer.hl{outline:3px solid #f59e0b;outline-offset:2px;animation:hlGlow 1.1s ease-in-out infinite alternate}
+@keyframes hlGlow{from{box-shadow:0 0 6px 2px rgba(245,158,11,.45)}to{box-shadow:0 0 26px 8px rgba(245,158,11,.85)}}
 </style>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📡</text></svg>">
 <meta property="og:image" content="https://hfip.github.io/usenet-deals-2026/og.png">
@@ -1726,21 +1727,12 @@ html[data-theme="dark"] .cd{color:#fbbf24}
 <li><b>زر 🔗 نسخ العرض:</b> ينسخ رابطًا مباشرًا لهذا العرض، ومن يفتحه تنزل الصفحة عنده للبطاقة نفسها.</li>
 <li><b>زر 📋 نسخ الكود:</b> ينسخ كود الخصم بضغطة وحدة.</li>
 <li><b>إخفاء المنتهي:</b> خانة جنب الترتيب تخفي البطاقات المنتهية من العرض.</li>
-<li><b>قسم 📤 شارك الموقع:</b> آخر الصفحة، يرسل ملخصًا جاهزًا بأبرز العروض لتيليجرام أو واتساب.</li>
 </ul></div>
 
-<div class="expBox"><h3>📤 شارك الموقع</h3>
-<div class="shareRow">
-<a id="shareTg" style="background:#229ED9" target="_blank" rel="noopener">تيليجرام</a>
-<a id="shareWa" style="background:#25D366" target="_blank" rel="noopener">واتساب</a>
-<button class="copyBtn" id="copySummary" style="flex:1;border-radius:12px;padding:12px">📋 نسخ ملخص التحديث</button>
-</div>
-</div>
 <div class="expBox"><h3>🗂️ أرشيف التحديثات</h3>
 <ul style="margin:0;padding-inline-start:18px;display:grid;gap:5px;font-size:13.5px;color:var(--muted)">
-<li><b>19 ديسمبر 2026:</b> اعتماد الباكبون والشارات وقسم «وش أشتري؟» وفلتر الباكبون.</li>
-<li><b>18 ديسمبر 2026:</b> تحديث الجمعة الأسبوعي، 49 عرضًا، عروض نهاية العام وNZBGeek.</li>
-<li><b>11 ديسمبر 2026:</b> إضافة عدّادات الانتهاء والأسعار بالريال.</li>
+<li><b>19 ديسمبر 2026:</b> إضافة عرض NZBGeek لعيد ميلاده وعروض شتاء 15 شهرًا عند Newshosting وEweka وUsenetServer وTweaknews.</li>
+<li><b>18 ديسمبر 2026:</b> تحديث الجمعة: 49 عرضًا، خصومات نهاية العام عند Usenet.Farm وStingyUsenet وGiganews وViperNews.</li>
 </ul></div>
 <footer class="site-author">
     <p>إعداد وتنسيق: <a class="telegram" href="https://t.me/Abdulluh_X" target="_blank" rel="noopener noreferrer">عبدالله <span class="tg-handle">@Abdulluh_X</span></a> — للتواصل والجديد</p>
@@ -1884,11 +1876,11 @@ html[data-theme="dark"] .cd{color:#fbbf24}
  function price(c){var e=c.querySelector('.price');return e?e.textContent.trim():'';}
  function sar(c){var e=c.querySelector('.sar');return e?e.textContent.trim():'';}
  // backbone dropdown next to sort select
- var bbs={}; cards.forEach(function(c){var b=bb(c); if(b) b.split('+').forEach(function(x){bbs[x.trim().replace(/\(.*\)/,'').trim()]=1;});});
+ var bbs={}; cards.forEach(function(c){var b=bb(c); if(b) b.split('+').forEach(function(x){var k=x.trim().replace(/\(.*\)/,'').trim(); bbs[k]=(bbs[k]||0)+1;});});
  var sortSel=document.getElementById('sort');
  if(sortSel){ var lab=document.createElement('label'); lab.className='selWrap';
    lab.innerHTML='الباكبون <select id="bbSel"><option value="">الكل</option>'
-     +Object.keys(bbs).sort().map(function(b){return '<option value="'+b+'">'+b+'</option>';}).join('')+'</select>';
+     +Object.keys(bbs).sort().map(function(b){return '<option value="'+b+'">'+b+' ('+bbs[b]+')</option>';}).join('')+'</select>';
    sortSel.closest('.fRow').insertBefore(lab, sortSel.closest('.selWrap').nextSibling);
    lab.querySelector('select').addEventListener('change',function(){
      var want=this.value;
@@ -1955,25 +1947,26 @@ html[data-theme="dark"] .cd{color:#fbbf24}
  cards.forEach(function(c){
    // copy offer deep link
    var foot=c.querySelector('.oFoot');
-   if(foot){ var b=document.createElement('button'); b.className='copyBtn'; b.textContent='🔗 نسخ العرض';
+   if(foot){ var b=document.createElement('button'); b.className='copyBtn'; b.textContent='🔗'; b.title='نسخ رابط العرض'; b.style.fontSize='15px';
      b.addEventListener('click',function(){
        copy(location.origin+location.pathname+'#'+c.id,'تم نسخ رابط العرض ✅'); });
      foot.insertBefore(b, foot.firstChild); }
    // copy discount code
    var code=c.querySelector('.code');
-   if(code){ var cb=document.createElement('button'); cb.className='copyBtn'; cb.textContent='📋 نسخ الكود';
+   if(code){ var cb=document.createElement('button'); cb.className='copyBtn'; cb.textContent='📋'; cb.title='نسخ الكود'; cb.style.fontSize='15px';
      cb.addEventListener('click',function(){ copy(code.textContent.trim(),'تم نسخ الكود ✅'); });
      code.parentNode.appendChild(cb); }
  });
  // deep link highlight on open
  if(location.hash){ var t=document.querySelector(location.hash);
    if(t){ setTimeout(function(){ t.scrollIntoView({behavior:'smooth',block:'center'}); t.classList.add('hl');
-     setTimeout(function(){t.classList.remove('hl');},3500); },350); } }
+     setTimeout(function(){t.classList.remove('hl');},7000); },350); } }
  // hide expired toggle, injected beside sort/backbone
  var sortSel2=document.getElementById('sort');
  if(sortSel2){ var lab2=document.createElement('label');
    lab2.style.cssText='display:flex;gap:7px;align-items:center;font-weight:700;font-size:14px';
-   lab2.innerHTML='<input type="checkbox" id="hideExpired"> إخفاء المنتهي';
+   var expN=cards.filter(function(c){return c.classList.contains('is-expired');}).length;
+   lab2.innerHTML='<input type="checkbox" id="hideExpired"> إخفاء المنتهي ('+expN+')';
    sortSel2.closest('.fRow').appendChild(lab2); }
  var he=document.getElementById('hideExpired');
  if(he) he.addEventListener('change',function(){
