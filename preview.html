@@ -1962,6 +1962,9 @@ html[data-theme="dark"] .cd{color:#fbbf24}
   }); }
 
  // bundles live totals + indexer + copy + renewal trap
+ function toast2(t){ var d=document.createElement('div'); d.textContent=t;
+   d.style.cssText='position:fixed;bottom:22px;inset-inline:0;margin:auto;width:max-content;max-width:90vw;background:#0f766e;color:#fff;font-weight:800;padding:11px 20px;border-radius:999px;z-index:999;box-shadow:0 8px 26px rgba(0,0,0,.3)';
+   document.body.appendChild(d); setTimeout(function(){d.remove();},2200); }
  function cardSar(id){ var c=document.getElementById(id); if(!c) return 0;
    var m=sar(c).match(/[\d,.]+/); return m?parseFloat(m[0].replace(',','')):0; }
  var idxSel=document.getElementById('idxSel');
@@ -1977,13 +1980,13 @@ html[data-theme="dark"] .cd{color:#fbbf24}
      var name=b.querySelector('.t').textContent.trim();
      var parts=[...b.querySelectorAll('a')].map(function(a){return a.textContent.trim();}).join(' + ');
      var tot=b.querySelector('.tot').textContent.trim();
-     var txt='🧭 '+name+': '+parts+' — الإجمالي '+tot+'\nمن دليل عروض اليوزنت: https://hfip.github.io/usenet-deals-2026/#'+b.id;
+     var txt='https://hfip.github.io/usenet-deals-2026/#'+b.id;
      (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject())
-       .then(function(){ toast('تم النسخ ✔'); })
+       .then(function(){ toast2('تم نسخ رابط الباقة ✅'); })
        .catch(function(){ var ta=document.createElement('textarea'); ta.value=txt;
          document.body.appendChild(ta); ta.select();
          try{ document.execCommand('copy'); }catch(e){}
-         ta.remove(); toast('تم النسخ ✔'); }); });
+         ta.remove(); toast2('تم نسخ رابط الباقة ✅'); }); });
    b.appendChild(btn); });
  cards.forEach(function(c){ var r=c.querySelector('.renew'); if(!r) return;
    var rm=r.textContent.match(/([$€])\s*([\d.]+)/); var pm=price(c).match(/([$€])\s*([\d.]+)/);
@@ -1993,7 +1996,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
      icon.textContent='⚠️'; icon.title='فخ التجديد';
      icon.style.cssText='cursor:pointer;font-size:15px;margin-inline-start:6px;vertical-align:middle';
      icon.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation();
-       toast('⚠️ فخ التجديد: '+r.textContent.trim()+' — ألغِ التجديد التلقائي بعد الاشتراك'); });
+       toast2('⚠️ فخ التجديد: '+r.textContent.trim()+' — ألغِ التجديد التلقائي بعد الاشتراك'); });
      if(sub&&sub.parentNode) sub.parentNode.insertBefore(icon,sub.nextSibling);
      else r.parentNode.appendChild(icon); } });
 
