@@ -1920,7 +1920,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
  // backup recommender v2: deduped, full backbone overlap, price-per-GB, two options, links
  var sel=document.getElementById('curProv'), out=document.getElementById('backupOut');
  function bbSet(c){ var set={};
-   bb(c).split('+').forEach(function(x){ var k=x.trim().replace(/\(.*\)/,'').trim(); if(k) set[k]=1; });
+   bb(c).replace(/متعدد/g,'').replace(/[()]/g,'').split('+').forEach(function(x){ var k=x.trim(); if(k) set[k]=1; });
    if(set['Eweka']) set['Omicron']=1;
    if(set['Omicron']) set['Eweka']=1;
    return set; }
@@ -1950,8 +1950,9 @@ html[data-theme="dark"] .cd{color:#fbbf24}
     function line(label,x){ return label+': '+x.c.dataset.name.split(' — ')[0]+' — '+price(x.c)+' '+sar(x.c)
       +' · الباكبون '+bb(x.c)
       +' <a href="#'+x.c.id+'" style="color:#0f766e;font-weight:800">اذهب للعرض ↑</a>'; }
-    out.innerHTML = line('💸 أرخص تجربة',cheapest)
-      + (best.c!==cheapest.c ? '<br>'+line('🏆 أفضل قيمة مقابل الحجم',best) : '');
+    out.innerHTML = best.c===cheapest.c
+      ? line('🏆 الأرخص والأفضل قيمة',cheapest)
+      : line('💸 أرخص تجربة',cheapest)+'<br>'+line('🏆 أفضل قيمة مقابل الحجم',best);
   }); }
  // calendar reminder + price history
  cards.forEach(function(c){
