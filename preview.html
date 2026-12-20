@@ -1978,18 +1978,23 @@ html[data-theme="dark"] .cd{color:#fbbf24}
      var parts=[...b.querySelectorAll('a')].map(function(a){return a.textContent.trim();}).join(' + ');
      var tot=b.querySelector('.tot').textContent.trim();
      var txt='🧭 '+name+': '+parts+' — الإجمالي '+tot+'\nمن دليل عروض اليوزنت: https://hfip.github.io/usenet-deals-2026/#'+b.id;
-     navigator.clipboard.writeText(txt).then(function(){ toast('تم النسخ ✔'); }); });
+     (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject())
+       .then(function(){ toast('تم النسخ ✔'); })
+       .catch(function(){ var ta=document.createElement('textarea'); ta.value=txt;
+         document.body.appendChild(ta); ta.select();
+         try{ document.execCommand('copy'); }catch(e){}
+         ta.remove(); toast('تم النسخ ✔'); }); });
    b.appendChild(btn); });
  cards.forEach(function(c){ var r=c.querySelector('.renew'); if(!r) return;
    var rm=r.textContent.match(/([$€])\s*([\d.]+)/); var pm=price(c).match(/([$€])\s*([\d.]+)/);
    if(rm&&pm&&rm[1]===pm[1]&&parseFloat(rm[2])>=parseFloat(pm[2])*1.8){
-     var sub=c.querySelector('.copyOffer, .copyBtn, [class*=copy]');
+     var sub=r;
      var icon=document.createElement('span');
      icon.textContent='⚠️'; icon.title='فخ التجديد';
      icon.style.cssText='cursor:pointer;font-size:15px;margin-inline-start:6px;vertical-align:middle';
      icon.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation();
        toast('⚠️ فخ التجديد: '+r.textContent.trim()+' — ألغِ التجديد التلقائي بعد الاشتراك'); });
-     if(sub&&sub.parentNode) sub.parentNode.insertBefore(icon,sub);
+     if(sub&&sub.parentNode) sub.parentNode.insertBefore(icon,sub.nextSibling);
      else r.parentNode.appendChild(icon); } });
 
  // move bundles + backup above references
