@@ -2036,6 +2036,12 @@ html[data-theme="dark"] .cd{color:#fbbf24}
        'أداة «عندي اشتراك»: اختر مزوّدك وترشّح لك أرخص بلوك احتياطي وأفضل قيمة بباكبون مختلف تمامًا.']
        .forEach(function(t){ var li=document.createElement('li'); li.textContent=t; ul.appendChild(li); }); } }
  })();
+
+ // green check icon in instructions/warning + wording جنب -> بجانب
+ (function(){ var svg='<svg width="15" height="15" viewBox="0 0 24 24" style="vertical-align:-2px"><circle cx="12" cy="12" r="11" fill="#16a34a"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+   document.querySelectorAll('li').forEach(function(li){
+     if(li.innerHTML.indexOf('✓')>-1) li.innerHTML=li.innerHTML.replace(/✓/g,svg);
+     if(li.innerHTML.indexOf('جنب')>-1) li.innerHTML=li.innerHTML.replace(/جنب/g,'بجانب'); }); })();
  // calendar reminder + price history
  cards.forEach(function(c){
    var cd=c.querySelector('.cd[data-until]');
