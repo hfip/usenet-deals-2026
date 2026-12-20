@@ -1916,18 +1916,41 @@ html[data-theme="dark"] .cd{color:#fbbf24}
  var soon=cards.filter(function(c){return c.querySelector('.cd[data-until]');})
    .sort(function(a,b){return new Date(a.querySelector('.cd').getAttribute('data-until'))-new Date(b.querySelector('.cd').getAttribute('data-until'));});
  badge(soon[0],'⏰ ينتهي أولاً','linear-gradient(135deg,#7c3aed,#a855f7)');
- // backup recommender
+ // backup recommender v2: deduped, full backbone overlap, price-per-GB, two options, links
  var sel=document.getElementById('curProv'), out=document.getElementById('backupOut');
- if(sel){ cards.filter(function(c){return bb(c)&&(c.dataset.tags||'').indexOf('sub')>-1;})
-   .forEach(function(c){var o=document.createElement('option');o.value=c.dataset.name;o.textContent=c.dataset.name+' ('+bb(c)+')';sel.appendChild(o);});
+ function bbSet(c){ var set={};
+   bb(c).split('+').forEach(function(x){ var k=x.trim().replace(/\(.*\)/,'').trim(); if(k) set[k]=1; });
+   if(set['Eweka']) set['Omicron']=1;
+   if(set['Omicron']) set['Eweka']=1;
+   return set; }
+ function gbOf(c){ var m=c.textContent.match(/([\d,.]+)\s*(TB|GB)/i);
+   if(!m) return 0; var n=parseFloat(m[1].replace(',',''));
+   return m[2].toUpperCase()==='TB' ? n*1000 : n; }
+ function sarNum(c){ var m=sar(c).match(/[\d,.]+/); return m?parseFloat(m[0].replace(',','')):9999; }
+ if(sel){ var seen={};
+   cards.filter(function(c){return bb(c)&&(c.dataset.tags||'').indexOf('sub')>-1;})
+   .forEach(function(c){ var base=c.dataset.name.split(' — ')[0].trim();
+     if(seen[base]) return; seen[base]=1;
+     var o=document.createElement('option'); o.value=c.dataset.name;
+     o.textContent=base+' ('+bb(c)+')'; sel.appendChild(o); });
   sel.addEventListener('change',function(){
     var cur=cards.filter(function(c){return c.dataset.name===sel.value;})[0];
-    if(!cur){out.textContent='';return;}
-    var curBb=bb(cur);
-    var cands=cards.filter(function(c){return (c.dataset.tags||'').indexOf('block')>-1 && bb(c) && curBb.indexOf(bb(c).split('+')[0].trim())===-1;})
-      .sort(function(a,b){return parseFloat(a.dataset.monthly||999)-parseFloat(b.dataset.monthly||999);});
-    if(cands.length){var w=cands[0];
-      out.innerHTML='الاحتياطي المقترح: '+w.dataset.name+' — '+price(w)+' '+sar(w)+' · الباكبون '+bb(w);}
+    if(!cur){out.innerHTML='';return;}
+    var curSet=bbSet(cur);
+    var cands=cards.filter(function(c){
+      if((c.dataset.tags||'').indexOf('block')===-1 || !bb(c)) return false;
+      var bs=bbSet(c);
+      return !Object.keys(bs).some(function(k){return curSet[k];});
+    }).map(function(c){ var g=gbOf(c);
+      return {c:c, gb:g, perGb:g? sarNum(c)/g : 999, total:sarNum(c)}; });
+    if(!cands.length){ out.innerHTML='لا يوجد بلوك بباكبون مختلف تمامًا عن مزوّدك في القائمة الحالية.'; return; }
+    var cheapest=cands.slice().sort(function(a,b){return a.total-b.total;})[0];
+    var best=cands.slice().sort(function(a,b){return a.perGb-b.perGb;})[0];
+    function line(label,x){ return label+': '+x.c.dataset.name.split(' — ')[0]+' — '+price(x.c)+' '+sar(x.c)
+      +' · الباكبون '+bb(x.c)
+      +' <a href="#'+x.c.id+'" style="color:#0f766e;font-weight:800">اذهب للعرض ↑</a>'; }
+    out.innerHTML = line('💸 أرخص تجربة',cheapest)
+      + (best.c!==cheapest.c ? '<br>'+line('🏆 أفضل قيمة مقابل الحجم',best) : '');
   }); }
  // calendar reminder + price history
  cards.forEach(function(c){
