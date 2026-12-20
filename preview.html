@@ -1997,7 +1997,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
      icon.style.cssText='cursor:pointer;font-size:15px;margin-inline-start:6px;vertical-align:middle';
      icon.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation();
        toast2('⚠️ فخ التجديد: '+r.textContent.trim()+' — ألغِ التجديد التلقائي بعد الاشتراك'); });
-     if(sub&&sub.parentNode) sub.parentNode.insertBefore(icon,sub.nextSibling);
+     if(sub&&sub.parentNode) sub.parentNode.insertBefore(icon,sub);
      else r.parentNode.appendChild(icon); } });
 
  // move bundles + backup above references
