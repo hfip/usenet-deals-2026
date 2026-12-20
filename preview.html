@@ -1720,10 +1720,15 @@ html[data-theme="dark"] .cd{color:#fbbf24}
   
 <div class="expBox" id="bundles"><h3>🧭 وش أشتري؟ باقات جاهزة للمبتدئ</h3>
 <p style="margin:0 0 10px;color:#b45309;font-weight:700;font-size:13.5px">⚠️ تحتاج مع أي باقة مفهرس (Indexer) واحد على الأقل من <a href="#indexers" style="color:#0f766e">قسم الفهارس</a> عشان تبحث وتحمّل.</p>
+<label style="display:block;margin:0 0 10px;font-size:13.5px;font-weight:700">أضف مفهرسًا للإجمالي:
+<select id="idxSel" style="padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font-weight:700">
+<option value="0">بدون مفهرس</option><option value="0">altHUB مجاني</option>
+<option value="49">NZBPlanet +49 ر.س تقريبًا</option><option value="56">NZBFinder +56 ر.س تقريبًا</option>
+</select></label>
 <div class="bundleGrid">
-<div class="bundle"><b class="t">💸 اقتصادية للتجربة</b><a href="#offer-stingy">StingyUsenet</a> سنة (Abavia) بدون بلوك<div class="tot">≈ 134 ر.س</div><small>أرخص بداية للتجربة، وتضيف بلوك احتياطي لاحقًا · العرض ينتهي 29 ديسمبر</small></div>
-<div class="bundle" style="border:2px solid #0f766e;position:relative"><span style="position:absolute;top:-11px;inset-inline-start:12px;background:#0f766e;color:#fff;font-size:11px;font-weight:800;padding:2px 10px;border-radius:999px">⭐ الأنسب لأغلب المبتدئين</span><b class="t">⚖️ متوازنة</b><a href="#offer-eweka">Eweka</a> 15 شهرًا (باكبون Eweka · سياسة NTD) + بلوك <a href="#offer-express-block">UsenetExpress</a> 500GB<div class="tot">≈ 227 ر.س</div><small>حفظ أوروبي طويل + احتياطي أمريكي، أوفر على المدى الطويل</small></div>
-<div class="bundle"><b class="t">🏆 أقصى حفظ</b><a href="#offer-eweka">Eweka</a> 15 شهرًا (باكبون Eweka · سياسة NTD) + بلوك <a href="#offer-express-block">UsenetExpress</a> 500GB + بلوك <a href="#offer-farm-block">Usenet.Farm</a> 500GB (Its Hosted)<div class="tot">≈ 267 ر.س</div><small>اشتراك واحد + بلوكان من باكبونين مستقلين تمامًا · عرض Farm ينتهي 3 يناير</small></div>
+<div class="bundle"><b class="t">💸 اقتصادية للتجربة</b><a href="#offer-stingy">StingyUsenet</a> سنة (Abavia) بدون بلوك<div class="tot" data-cards="offer-stingy">≈ 134 ر.س</div><small>أرخص بداية للتجربة، وتضيف بلوك احتياطي لاحقًا · العرض ينتهي 29 ديسمبر</small></div>
+<div class="bundle" style="border:2px solid #0f766e;position:relative"><span style="position:absolute;top:-11px;inset-inline-start:12px;background:#0f766e;color:#fff;font-size:11px;font-weight:800;padding:2px 10px;border-radius:999px">⭐ الأنسب لأغلب المبتدئين</span><b class="t">⚖️ متوازنة</b><a href="#offer-eweka">Eweka</a> 15 شهرًا (باكبون Eweka · سياسة NTD) + بلوك <a href="#offer-express-block">UsenetExpress</a> 500GB<div class="tot" data-cards="offer-eweka,offer-express-block">≈ 227 ر.س</div><small>حفظ أوروبي طويل + احتياطي أمريكي، أوفر على المدى الطويل</small></div>
+<div class="bundle"><b class="t">🏆 أقصى حفظ</b><a href="#offer-eweka">Eweka</a> 15 شهرًا (باكبون Eweka · سياسة NTD) + بلوك <a href="#offer-express-block">UsenetExpress</a> 500GB + بلوك <a href="#offer-farm-block">Usenet.Farm</a> 500GB (Its Hosted)<div class="tot" data-cards="offer-eweka,offer-express-block,offer-farm-block">≈ 267 ر.س</div><small>اشتراك واحد + بلوكان من باكبونين مستقلين تمامًا · عرض Farm ينتهي 3 يناير</small></div>
 </div></div>
 <div class="expBox" id="backup"><h3>🛟 عندي اشتراك، وش آخذ احتياطي؟</h3>
 <p style="margin:0;color:var(--muted);font-size:13.5px">اختر مزوّدك الحالي ونقترح أرخص بلوك من باكبون مختلف عن باكبونه.</p>
@@ -1955,6 +1960,33 @@ html[data-theme="dark"] .cd{color:#fbbf24}
       ? line('🏆 الأرخص والأفضل قيمة',cheapest)
       : line('💸 أرخص تجربة',cheapest)+'<br>'+line('🏆 أفضل قيمة مقابل الحجم',best);
   }); }
+
+ // bundles live totals + indexer + copy + renewal trap
+ function cardSar(id){ var c=document.getElementById(id); if(!c) return 0;
+   var m=sar(c).match(/[\d,.]+/); return m?parseFloat(m[0].replace(',','')):0; }
+ var idxSel=document.getElementById('idxSel');
+ function bundleTotals(){ var add=idxSel?parseFloat(idxSel.value)||0:0;
+   document.querySelectorAll('.bundle .tot').forEach(function(t){
+     var sum=add; (t.dataset.cards||'').split(',').forEach(function(id){ sum+=cardSar(id); });
+     t.textContent='≈ '+Math.round(sum)+' ر.س'+(add?' شامل المفهرس':''); }); }
+ if(idxSel){ idxSel.addEventListener('change',bundleTotals); bundleTotals(); }
+ document.querySelectorAll('.bundle').forEach(function(b){
+   var btn=document.createElement('button'); btn.type='button'; btn.textContent='📋 نسخ التوصية';
+   btn.style.cssText='margin-top:9px;background:none;border:1px solid var(--line);color:var(--text);border-radius:999px;padding:6px 14px;font-weight:800;cursor:pointer';
+   btn.addEventListener('click',function(){
+     var name=b.querySelector('.t').textContent.trim();
+     var parts=[...b.querySelectorAll('a')].map(function(a){return a.textContent.trim();}).join(' + ');
+     var tot=b.querySelector('.tot').textContent.trim();
+     var txt='🧭 '+name+': '+parts+' — الإجمالي '+tot+'\nمن دليل عروض اليوزنت: https://hfip.github.io/usenet-deals-2026/#bundles';
+     navigator.clipboard.writeText(txt).then(function(){ toast('نُسخت التوصية ✔'); }); });
+   b.appendChild(btn); });
+ cards.forEach(function(c){ var r=c.querySelector('.renew'); if(!r) return;
+   var rm=r.textContent.match(/([$€])\s*([\d.]+)/); var pm=price(c).match(/([$€])\s*([\d.]+)/);
+   if(rm&&pm&&rm[1]===pm[1]&&parseFloat(rm[2])>=parseFloat(pm[2])*1.8){
+     var hint=document.createElement('div');
+     hint.style.cssText='margin-top:6px;color:#b45309;font-weight:800;font-size:12.5px';
+     hint.textContent='⚠️ فخ التجديد: ألغِ التجديد التلقائي بعد الاشتراك';
+     r.parentNode.appendChild(hint); } });
  // calendar reminder + price history
  cards.forEach(function(c){
    var cd=c.querySelector('.cd[data-until]');
