@@ -1971,8 +1971,8 @@ html[data-theme="dark"] .cd{color:#fbbf24}
      t.textContent='≈ '+Math.round(sum)+' ر.س'+(add?' شامل المفهرس':''); }); }
  if(idxSel){ idxSel.addEventListener('change',bundleTotals); bundleTotals(); }
  document.querySelectorAll('.bundle').forEach(function(b){
-   var btn=document.createElement('button'); btn.type='button'; btn.textContent='📋 نسخ التوصية';
-   btn.style.cssText='margin-top:9px;background:none;border:1px solid var(--line);color:var(--text);border-radius:999px;padding:6px 14px;font-weight:800;cursor:pointer';
+   var btn=document.createElement('button'); btn.type='button'; btn.textContent='🔗'; btn.title='نسخ التوصية';
+   btn.style.cssText='margin-top:9px;background:none;border:none;font-size:17px;cursor:pointer;padding:2px 4px';
    btn.addEventListener('click',function(){
      var name=b.querySelector('.t').textContent.trim();
      var parts=[...b.querySelectorAll('a')].map(function(a){return a.textContent.trim();}).join(' + ');
@@ -1983,10 +1983,14 @@ html[data-theme="dark"] .cd{color:#fbbf24}
  cards.forEach(function(c){ var r=c.querySelector('.renew'); if(!r) return;
    var rm=r.textContent.match(/([$€])\s*([\d.]+)/); var pm=price(c).match(/([$€])\s*([\d.]+)/);
    if(rm&&pm&&rm[1]===pm[1]&&parseFloat(rm[2])>=parseFloat(pm[2])*1.8){
-     var hint=document.createElement('div');
-     hint.style.cssText='margin-top:6px;color:#b45309;font-weight:800;font-size:12.5px';
-     hint.textContent='⚠️ فخ التجديد: ألغِ التجديد التلقائي بعد الاشتراك';
-     r.parentNode.appendChild(hint); } });
+     var sub=c.querySelector('a.subBtn, a[href].btn, .oFoot a');
+     var icon=document.createElement('span');
+     icon.textContent='⚠️'; icon.title='فخ التجديد';
+     icon.style.cssText='cursor:pointer;font-size:15px;margin-inline-start:6px;vertical-align:middle';
+     icon.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation();
+       toast('⚠️ فخ التجديد: '+r.textContent.trim()+' — ألغِ التجديد التلقائي بعد الاشتراك'); });
+     if(sub&&sub.parentNode) sub.parentNode.insertBefore(icon,sub.nextSibling);
+     else r.parentNode.appendChild(icon); } });
 
  // move bundles + backup above references
  (function(){ var refs=[...document.querySelectorAll('.sectionTitle')].filter(function(t){return t.textContent.indexOf('مراجع ومجتمعات')>-1;})[0];
