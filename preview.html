@@ -1987,6 +1987,12 @@ html[data-theme="dark"] .cd{color:#fbbf24}
      hint.style.cssText='margin-top:6px;color:#b45309;font-weight:800;font-size:12.5px';
      hint.textContent='⚠️ فخ التجديد: ألغِ التجديد التلقائي بعد الاشتراك';
      r.parentNode.appendChild(hint); } });
+
+ // move bundles + backup above references
+ (function(){ var refs=[...document.querySelectorAll('.sectionTitle')].filter(function(t){return t.textContent.indexOf('مراجع ومجتمعات')>-1;})[0];
+   var bundles=document.getElementById('bundles'), backup=document.getElementById('backup');
+   if(refs&&bundles) refs.parentNode.insertBefore(bundles,refs);
+   if(refs&&backup) refs.parentNode.insertBefore(backup,refs); })();
  // calendar reminder + price history
  cards.forEach(function(c){
    var cd=c.querySelector('.cd[data-until]');
