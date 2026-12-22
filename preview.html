@@ -2015,18 +2015,6 @@ html[data-theme="dark"] .cd{color:#fbbf24}
          try{ document.execCommand('copy'); }catch(e){}
          ta.remove(); toast2('تم نسخ رابط الباقة ✅'); }); });
    b.appendChild(btn); });
- cards.forEach(function(c){ var r=c.querySelector('.renew'); if(!r) return;
-   var rm=r.textContent.match(/([$€])\s*([\d.]+)/); var pm=price(c).match(/([$€])\s*([\d.]+)/);
-   if(rm&&pm&&rm[1]===pm[1]&&parseFloat(rm[2])>=parseFloat(pm[2])*1.8){
-     var sub=r;
-     var icon=document.createElement('span');
-     icon.textContent='⚠️'; icon.title='فخ التجديد';
-     icon.style.cssText='cursor:pointer;font-size:15px;margin-inline-start:6px;vertical-align:middle';
-     icon.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation();
-       toast2('⚠️ فخ التجديد: '+r.textContent.trim()+' — ألغِ التجديد التلقائي بعد الاشتراك'); });
-     if(sub&&sub.parentNode) sub.parentNode.insertBefore(icon,sub);
-     else r.parentNode.appendChild(icon); } });
-
  // move bundles + backup above references
  (function(){ var refs=[...document.querySelectorAll('.sectionTitle')].filter(function(t){return t.textContent.indexOf('مراجع ومجتمعات')>-1;})[0];
    var bundles=document.getElementById('bundles'), backup=document.getElementById('backup');
@@ -2053,11 +2041,11 @@ html[data-theme="dark"] .cd{color:#fbbf24}
      if(li.textContent.indexOf('الدائرة الخضراء')>-1)
        li.innerHTML=li.innerHTML.replace('الدائرة الخضراء ✓','علامة ✓ الخضراء');
      if(li.textContent.indexOf('أي مزوّد يحمل علامة')>-1)
-       li.innerHTML='أي مزوّد يحمل علامة <b>⚠️</b> جنب اسمه إما يحجب الفحص الآلي أو أن سعره غير مؤكد؛ لا تعتمد عليه قبل مراجعة صفحته. أما ⚠️ جنب أيقونة النسخ فتعني فخ تجديد: سعر التجديد أعلى بكثير من سعر العرض.';
+       li.innerHTML='أي مزوّد يحمل علامة <b>⚠️</b> جنب اسمه إما يحجب الفحص الآلي أو أن سعره غير مؤكد؛ لا تعتمد عليه قبل مراجعة صفحته. أما ⚠️ أسفل البطاقة فتعني فخ تجديد: سعر التجديد أعلى بكثير من سعر العرض.';
    });
    var instr=[...document.querySelectorAll('h3')].filter(function(h){return h.textContent.indexOf('تعليمات سريعة')>-1;})[0];
    if(instr){ var ul=instr.parentNode.querySelector('ul')||instr.nextElementSibling;
-     if(ul){ ['علامة ⚠️ جنب أيقونة النسخ: فخ تجديد، اضغطها لعرض سعر التجديد وتنبيه إلغاء التجديد التلقائي.',
+     if(ul){ ['علامتا 🔄 و⚠️ أسفل البطاقة: اضغط أيًا منهما لعرض بيانات التجديد، و⚠️ تعني أن سعر التجديد أعلى بكثير من سعر العرض.',
        'زر 🔗 في الباقات: ينسخ رابط الباقة فقط، ومن يفتحه ينزل للباقة مع وميض برتقالي.',
        'قائمة المفهرس فوق الباقات: تضيف سعره لإجمالي الباقات الثلاث فورًا.',
        'أداة «عندي اشتراك»: اختر مزوّدك وترشّح لك أرخص بلوك احتياطي وأفضل قيمة بباكبون مختلف تمامًا.',
