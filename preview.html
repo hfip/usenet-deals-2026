@@ -2042,6 +2042,53 @@ html[data-theme="dark"] .cd{color:#fbbf24}
    document.querySelectorAll('li').forEach(function(li){
      if(li.innerHTML.indexOf('✓')>-1) li.innerHTML=li.innerHTML.replace(/✓/g,svg);
      if(li.innerHTML.indexOf('جنب')>-1) li.innerHTML=li.innerHTML.replace(/جنب/g,'بجانب'); }); })();
+
+ // 2026-12-23 checks: NewsDemon yearly, NGD Grand Slam, NewzVault indexer
+ (function(){
+  var nd=document.getElementById('offer-nd-holiday');
+  if(nd){ nd.querySelector('.oTag').textContent='عرض نهاية العام · سنة واحدة';
+    nd.querySelector('.price').textContent='$23.88';
+    nd.querySelector('.per').textContent='/ سنة';
+    nd.querySelector('.perM').textContent='$1.99/شهر · تُدفع سنويًا';
+    var old=nd.querySelector('.oldRow'); if(old) old.remove();
+    nd.querySelector('.sar').innerHTML='≈ 90 ر.س <span>/ سنة</span>';
+    nd.querySelector('.disc').textContent='سعر مخفّض';
+    nd.dataset.disc='0'; nd.dataset.monthly='1.99';
+    var cd=nd.querySelector('.cd'); if(cd) cd.remove();
+    nd.dataset.tags='sub us ver';
+    var rn=nd.querySelector('.renew'); if(rn) rn.textContent='';
+    var vf=nd.querySelector('.verif'); if(vf) vf.textContent='✔ تحقق 23 ديسمبر';
+    var btn=nd.querySelector('.dealBtn'); if(btn) btn.href='https://www.newsdemon.com/usenet-deals/'; }
+  var ngd=document.getElementById('offer-ngd');
+  if(ngd){ ngd.classList.remove('has-official');
+    var ob=ngd.querySelector('.officialBadge'); if(ob) ob.remove();
+    ngd.querySelector('.oTag').textContent='Grand Slam · 4 باكبونات';
+    ngd.querySelector('.disc').textContent='-33%'; ngd.querySelector('.disc').classList.remove('soft');
+    ngd.querySelector('.price').textContent='$50';
+    ngd.querySelector('.perM').textContent='$4.17/شهر · يتجدد $50/سنة';
+    ngd.querySelector('.sar').innerHTML='≈ 188 ر.س <span>/ سنة</span>';
+    ngd.querySelector('.feats').innerHTML='<li>UsenetExpress + Supernews (Giganews) غير محدود</li><li>Vipernews (Uzo Reto) غير محدود · Farm بحد 1.5TB شهريًا</li><li>إلغاء أي وقت · دفع بالبطاقة وPayPal وكريبتو</li>';
+    ngd.querySelector('.bbRow').innerHTML='🧬 الباكبون: <b>متعدد (UsenetExpress + Giganews + Uzo Reto + Its Hosted)</b>';
+    ngd.dataset.disc='33'; ngd.dataset.monthly='4.17'; ngd.dataset.tags='sub us ver new'; ngd.dataset.new='1';
+    var h4=ngd.querySelector('.oTitle h4');
+    if(h4&&!h4.querySelector('.newTag')){ var nt=document.createElement('span'); nt.className='newTag'; nt.textContent='جديد'; h4.appendChild(nt); }
+    var rn2=ngd.querySelector('.renew'); if(rn2) rn2.textContent='🔄 يتجدد $50/سنة';
+    var vf2=ngd.querySelector('.verif'); if(vf2) vf2.textContent='✔ تحقق 23 ديسمبر';
+    var btn2=ngd.querySelector('.dealBtn'); if(btn2) btn2.href='https://newsgroupdirect.com/holiday'; }
+  var ah=document.getElementById('offer-althub');
+  if(ah&&!document.getElementById('offer-newzvault')){
+    var nv=ah.cloneNode(true); nv.id='offer-newzvault'; nv.dataset.name='NewzVault';
+    nv.dataset.tags='index new ver'; nv.dataset.new='1'; nv.dataset.monthly='0.00'; nv.dataset.disc='0';
+    nv.querySelector('.oIcon').textContent='NV';
+    nv.querySelector('.oTitle h4').innerHTML='NewzVault <span class="newTag">جديد</span>';
+    nv.querySelector('.oTag').textContent='تسجيل مفتوح · مجاني';
+    nv.querySelector('.perM').textContent='عضوية مجانية حاليًا';
+    nv.querySelector('.feats').innerHTML='<li>مفهرس صغير جديد · بحث وتصنيفات منظمة</li><li>NZB وRSS وAPI متوافق Newznab</li><li>تسجيل بدون دعوة مع تحقق بالبريد</li>';
+    var w=nv.querySelector('.warn'); if(w) w.remove();
+    var vf3=nv.querySelector('.verif'); if(vf3) vf3.textContent='✔ تحقق 23 ديسمبر';
+    var btn3=nv.querySelector('.dealBtn'); if(btn3) btn3.href='https://www.newzvault.com/register';
+    ah.parentNode.insertBefore(nv,ah.nextSibling); }
+ })();
  // calendar reminder + price history
  cards.forEach(function(c){
    var cd=c.querySelector('.cd[data-until]');
