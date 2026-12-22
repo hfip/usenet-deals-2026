@@ -2089,6 +2089,64 @@ html[data-theme="dark"] .cd{color:#fbbf24}
     var btn3=nv.querySelector('.dealBtn'); if(btn3) btn3.href='https://www.newzvault.com/register';
     ah.parentNode.insertBefore(nv,ah.nextSibling); }
  })();
+
+ // VPS-site additions adapted: favorites with waves, compare, fixed-renewal filter
+ (function(){
+  var favs={}; try{ favs=JSON.parse(localStorage.getItem('usenetFavs')||'{}'); }catch(e){}
+  var style=document.createElement('style');
+  style.textContent='.favBtn{position:absolute;top:8px;inset-inline-start:8px;background:none;border:none;font-size:19px;cursor:pointer;z-index:4;padding:2px}'
+   +'.offer{position:relative}.waveFx{position:absolute;inset:0;border-radius:inherit;pointer-events:none;overflow:hidden;z-index:3}'
+   +'.waveFx i{position:absolute;width:60%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(0);'
+   +'background:radial-gradient(circle,rgba(245,158,11,.55),rgba(14,165,233,.35) 55%,transparent 70%);animation:waveGo .9s ease-out forwards}'
+   +'@keyframes waveGo{to{transform:translate(-50%,-50%) scale(3.2);opacity:0}}'
+   +'.cmpBtn{position:absolute;bottom:8px;inset-inline-start:8px;background:none;border:1px solid var(--line);border-radius:999px;font-size:13px;cursor:pointer;padding:2px 8px;z-index:4;color:var(--text)}'
+   +'#cmpBar{position:fixed;bottom:16px;inset-inline:0;margin:auto;width:max-content;max-width:94vw;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px;z-index:98;box-shadow:0 10px 30px rgba(0,0,0,.25);display:none;font-size:13.5px}';
+  document.head.appendChild(style);
+  var cmp=[];
+  var bar=document.createElement('div'); bar.id='cmpBar'; document.body.appendChild(bar);
+  function renderCmp(){ if(cmp.length<2){ bar.style.display='none'; return; }
+    bar.style.display='block';
+    bar.innerHTML='<b>⚖️ مقارنة</b><br>'+cmp.map(function(c){
+      return c.dataset.name.split(' — ')[0]+': '+price(c)+' '+sar(c)+' · '+(bb(c)||'مفهرس');
+    }).join('<br>')+' <button id="cmpClear" style="margin-inline-start:8px;border:none;background:none;font-size:16px;cursor:pointer">✕</button>';
+    document.getElementById('cmpClear').addEventListener('click',function(){
+      cmp=[]; document.querySelectorAll('.cmpBtn').forEach(function(b){b.textContent='⚖️';}); renderCmp(); }); }
+  cards.forEach(function(c){
+    var star=document.createElement('button'); star.className='favBtn'; star.type='button';
+    star.textContent=favs[c.id]?'⭐':'☆'; star.title='المفضلة';
+    star.addEventListener('click',function(){
+      favs[c.id]=!favs[c.id]; if(!favs[c.id]) delete favs[c.id];
+      localStorage.setItem('usenetFavs',JSON.stringify(favs));
+      star.textContent=favs[c.id]?'⭐':'☆';
+      if(favs[c.id]){ var w=document.createElement('div'); w.className='waveFx';
+        var r=c.getBoundingClientRect(), sr=star.getBoundingClientRect();
+        w.innerHTML='<i style="left:'+(sr.left-r.left+10)+'px;top:'+(sr.top-r.top+10)+'px"></i>';
+        c.appendChild(w); setTimeout(function(){w.remove();},950); } });
+    c.appendChild(star);
+    var cb=document.createElement('button'); cb.className='cmpBtn'; cb.type='button'; cb.textContent='⚖️'; cb.title='قارن';
+    cb.addEventListener('click',function(){
+      var i=cmp.indexOf(c);
+      if(i>-1){ cmp.splice(i,1); cb.textContent='⚖️'; }
+      else { if(cmp.length>=2){ toast2('اختر عرضين فقط للمقارنة'); return; }
+        cmp.push(c); cb.textContent='⚖️✓'; }
+      renderCmp(); });
+    c.appendChild(cb); });
+  // favorites + fixed renewal chips
+  var chips=document.getElementById('chips');
+  if(chips){
+    [['⭐ المفضلة','fav'],['🔄 تجديد ثابت','fixed']].forEach(function(pair){
+      var chip=document.createElement('button'); chip.type='button'; chip.className='chip';
+      chip.textContent=pair[0]; chip.dataset.extra=pair[1];
+      chip.addEventListener('click',function(){
+        var on=chip.classList.toggle('on');
+        cards.forEach(function(c){
+          var show=true;
+          if(on&&pair[1]==='fav') show=!!favs[c.id];
+          if(on&&pair[1]==='fixed'){ var r=c.querySelector('.renew');
+            show=!!(r&&/يتجدد بنفس|تجديد ثابت/.test(r.textContent))||!r||!r.textContent.trim(); }
+          c.style.display=show?'':'none'; }); });
+      chips.appendChild(chip); }); }
+ })();
  // calendar reminder + price history
  cards.forEach(function(c){
    var cd=c.querySelector('.cd[data-until]');
