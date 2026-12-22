@@ -2127,6 +2127,23 @@ html[data-theme="dark"] .cd{color:#fbbf24}
    ov.addEventListener('click',function(e){ if(e.target===ov||e.target.tagName==='BUTTON') ov.remove(); });
    document.body.appendChild(ov); });
  })();
+
+ // renewal icon only, copied from VPS deals project
+ (function(){
+  var st=document.createElement('style');
+  st.textContent='.renewWarn{cursor:pointer;font-size:16px;flex:none;padding:2px 4px}';
+  document.head.appendChild(st);
+  cards.forEach(function(c){ var r=c.querySelector('.renew'); if(!r||!r.textContent.trim()) return;
+    var full=r.textContent.replace('🔄','').trim();
+    var rm=full.match(/([$€])\s*([\d.]+)/), pm=price(c).match(/([$€])\s*([\d.]+)/);
+    var same=!!(rm&&pm&&rm[1]===pm[1]&&parseFloat(rm[2])<=parseFloat(pm[2])*1.1);
+    var icon=document.createElement('span');
+    icon.className='renewWarn'; icon.textContent=same?'🔄':'⚠️';
+    icon.title=same?'التجديد':'فخ التجديد'; icon.setAttribute('data-full',full);
+    icon.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation();
+      toast2((same?'🔄 التجديد: ':'⚠️ فخ التجديد: ')+full+(same?'':' — ألغِ التجديد التلقائي بعد الاشتراك')); });
+    r.parentNode.insertBefore(icon,r); r.remove(); });
+ })();
  // calendar reminder + price history
  cards.forEach(function(c){
    var cd=c.querySelector('.cd[data-until]');
