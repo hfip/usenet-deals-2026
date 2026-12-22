@@ -2143,7 +2143,9 @@ html[data-theme="dark"] .cd{color:#fbbf24}
           var show=true;
           if(on&&pair[1]==='fav') show=!!favs[c.id];
           if(on&&pair[1]==='fixed'){ var r=c.querySelector('.renew');
-            show=!!(r&&/يتجدد بنفس|تجديد ثابت/.test(r.textContent))||!r||!r.textContent.trim(); }
+            var rm=r?r.textContent.match(/([$€])\s*([\d.]+)/):null;
+            var pm=price(c).match(/([$€])\s*([\d.]+)/);
+            show=!!(rm&&pm&&rm[1]===pm[1]&&parseFloat(rm[2])<=parseFloat(pm[2])*1.1); }
           c.style.display=show?'':'none'; }); });
       chips.appendChild(chip); }); }
  })();
