@@ -2090,64 +2090,60 @@ html[data-theme="dark"] .cd{color:#fbbf24}
     ah.parentNode.insertBefore(nv,ah.nextSibling); }
  })();
 
- // VPS-site additions adapted: favorites with waves, compare, fixed-renewal filter
+ // favorites + compare copied from VPS deals project, adapted rows only
  (function(){
-  var favs={}; try{ favs=JSON.parse(localStorage.getItem('usenetFavs')||'{}'); }catch(e){}
-  var style=document.createElement('style');
-  style.textContent='.favBtn{background:none;border:none;font-size:18px;cursor:pointer;padding:2px 4px;flex:none;line-height:1}'
-   +'.offer{position:relative}.waveFx{position:absolute;inset:0;border-radius:inherit;pointer-events:none;overflow:hidden;z-index:3}'
-   +'.waveFx i{position:absolute;width:60%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(0);'
-   +'background:radial-gradient(circle,rgba(245,158,11,.55),rgba(14,165,233,.35) 55%,transparent 70%);animation:waveGo .9s ease-out forwards}'
-   +'@keyframes waveGo{to{transform:translate(-50%,-50%) scale(3.2);opacity:0}}'
-   +'.cmpBtn{background:none;border:1px solid var(--line);border-radius:8px;font-size:13px;cursor:pointer;padding:3px 8px;color:var(--text);flex:none;line-height:1.2}'
-   +'#cmpBar{position:fixed;bottom:16px;inset-inline:0;margin:auto;width:max-content;max-width:94vw;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px;z-index:98;box-shadow:0 10px 30px rgba(0,0,0,.25);display:none;font-size:13.5px}';
-  document.head.appendChild(style);
-  var cmp=[];
-  var bar=document.createElement('div'); bar.id='cmpBar'; document.body.appendChild(bar);
-  function renderCmp(){ if(cmp.length<2){ bar.style.display='none'; return; }
-    bar.style.display='block';
-    bar.innerHTML='<b>⚖️ مقارنة</b><br>'+cmp.map(function(c){
-      return c.dataset.name.split(' — ')[0]+': '+price(c)+' '+sar(c)+' · '+(bb(c)||'مفهرس');
-    }).join('<br>')+' <button id="cmpClear" style="margin-inline-start:8px;border:none;background:none;font-size:16px;cursor:pointer">✕</button>';
-    document.getElementById('cmpClear').addEventListener('click',function(){
-      cmp=[]; document.querySelectorAll('.cmpBtn').forEach(function(b){b.textContent='⚖️';}); renderCmp(); }); }
-  cards.forEach(function(c){
-    var star=document.createElement('button'); star.className='favBtn'; star.type='button';
-    star.textContent=favs[c.id]?'⭐':'☆'; star.title='المفضلة';
-    star.addEventListener('click',function(){
-      favs[c.id]=!favs[c.id]; if(!favs[c.id]) delete favs[c.id];
-      localStorage.setItem('usenetFavs',JSON.stringify(favs));
-      star.textContent=favs[c.id]?'⭐':'☆';
-      if(favs[c.id]){ var w=document.createElement('div'); w.className='waveFx';
-        var r=c.getBoundingClientRect(), sr=star.getBoundingClientRect();
-        w.innerHTML='<i style="left:'+(sr.left-r.left+10)+'px;top:'+(sr.top-r.top+10)+'px"></i>';
-        c.appendChild(w); setTimeout(function(){w.remove();},950); } });
-    var foot=c.querySelector('.oFoot'); if(foot) foot.insertBefore(star,foot.firstChild); else c.appendChild(star);
-    var cb=document.createElement('button'); cb.className='cmpBtn'; cb.type='button'; cb.textContent='⚖️'; cb.title='قارن';
-    cb.addEventListener('click',function(){
-      var i=cmp.indexOf(c);
-      if(i>-1){ cmp.splice(i,1); cb.textContent='⚖️'; }
-      else { if(cmp.length>=2){ toast2('اختر عرضين فقط للمقارنة'); return; }
-        cmp.push(c); cb.textContent='⚖️✓'; }
-      renderCmp(); });
-    if(foot) foot.insertBefore(cb,foot.firstChild); else c.appendChild(cb); });
-  // favorites + fixed renewal chips
-  var chips=document.getElementById('chips');
-  if(chips){
-    [['⭐ المفضلة','fav'],['🔄 تجديد ثابت','fixed']].forEach(function(pair){
-      var chip=document.createElement('button'); chip.type='button'; chip.className='chip';
-      chip.textContent=pair[0]; chip.dataset.extra=pair[1];
-      chip.addEventListener('click',function(){
-        var on=chip.classList.toggle('on');
-        cards.forEach(function(c){
-          var show=true;
-          if(on&&pair[1]==='fav') show=!!favs[c.id];
-          if(on&&pair[1]==='fixed'){ var r=c.querySelector('.renew');
-            var rm=r?r.textContent.match(/([$€])\s*([\d.]+)/):null;
-            var pm=price(c).match(/([$€])\s*([\d.]+)/);
-            show=!!(rm&&pm&&rm[1]===pm[1]&&parseFloat(rm[2])<=parseFloat(pm[2])*1.1); }
-          c.style.display=show?'':'none'; }); });
-      chips.appendChild(chip); }); }
+ var favs=[]; try{ favs=JSON.parse(localStorage.getItem('usenetFavs')||'[]'); }catch(e){}
+ var favChip=document.createElement('button'); favChip.className='chip'; favChip.textContent='⭐ مفضلة';
+ document.getElementById('chips').after(favChip); favChip.style.marginTop='8px';
+ var favOnly=false;
+ favChip.addEventListener('click',function(e){ e.stopPropagation(); favOnly=!favOnly; favChip.classList.toggle('on',favOnly);
+   cards.forEach(function(c){ c.style.display=(!favOnly||favs.indexOf(c.id)>-1)?'':'none'; }); });
+ cards.forEach(function(c){
+   var foot=c.querySelector('.oFoot'); if(!foot) return;
+   var star=document.createElement('button'); star.type='button'; star.title='مفضلة';
+   star.style.cssText='border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 10px;cursor:pointer;font-size:15px';
+   function paint(){ star.textContent=favs.indexOf(c.id)>-1?'⭐':'☆'; } paint();
+   star.addEventListener('click',function(){ var i=favs.indexOf(c.id);
+     if(i>-1) favs.splice(i,1); else favs.push(c.id);
+     try{ localStorage.setItem('usenetFavs',JSON.stringify(favs)); }catch(e){}
+     document.querySelectorAll('article.offer').forEach(function(x){ if(x.id===c.id){ var b=x.querySelector('[title="مفضلة"]'); if(b) b.textContent=favs.indexOf(c.id)>-1?'⭐':'☆'; } }); });
+   foot.insertBefore(star,foot.firstChild);
+   var cmp=document.createElement('button'); cmp.type='button'; cmp.title='قارن'; cmp.textContent='⚖️';
+   cmp.style.cssText='border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 10px;cursor:pointer;font-size:15px';
+   cmp.addEventListener('click',function(){ toggleCompare(c,cmp); });
+   foot.insertBefore(cmp,foot.firstChild);
+ });
+ var cmpSel=[];
+ var cmpBar=document.createElement('div');
+ cmpBar.style.cssText='position:fixed;bottom:16px;inset-inline-start:12px;z-index:901;display:none;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 10px;box-shadow:0 3px 12px rgba(0,0,0,.14);font-weight:800;font-size:13px';
+ cmpBar.innerHTML='<span id="cmpN"></span><button type="button" id="cmpClear" title="إلغاء المقارنة" style="border:none;background:transparent;color:var(--muted);font-size:15px;font-weight:900;cursor:pointer;padding:4px 6px">✕</button><button type="button" id="cmpGo" style="border:none;background:#0f766e;color:#fff;border-radius:999px;padding:7px 14px;font-weight:800;cursor:pointer;font-family:inherit">قارن</button>';
+ document.body.appendChild(cmpBar);
+ function toggleCompare(c,btn){ var i=cmpSel.indexOf(c.id);
+   if(i>-1){ cmpSel.splice(i,1); }
+   else{ if(cmpSel.length>=3){ toast2('الحد الأقصى 3 عروض للمقارنة'); return; } cmpSel.push(c.id); }
+   document.querySelectorAll('article.offer').forEach(function(x){ if(x.id===c.id){ var b=x.querySelector('[title="قارن"]'); if(b) b.style.background=cmpSel.indexOf(c.id)>-1?'#ccfbf1':'var(--card)'; } });
+   cmpBar.style.display=cmpSel.length?'flex':'none';
+   document.getElementById('cmpN').textContent='⚖️ '+cmpSel.length+' للمقارنة'; }
+ document.getElementById('cmpClear').addEventListener('click',function(){
+   cmpSel=[]; cmpBar.style.display='none';
+   document.querySelectorAll('[title="قارن"]').forEach(function(b){ b.style.background='var(--card)'; }); });
+ document.getElementById('cmpGo').addEventListener('click',function(){
+   if(cmpSel.length<2){ toast2('اختر عرضين على الأقل'); return; }
+   var rows=[['المزوّد',function(c){return c.dataset.name;}],
+     ['السعر',function(c){return price(c)+' '+sar(c);}],
+     ['المعادل الشهري',function(c){var m=parseFloat(c.dataset.monthly);return isNaN(m)?'—':'$'+m.toFixed(2);}],
+     ['الباكبون',function(c){return bb(c)||'مفهرس';}],
+     ['التجديد',function(c){var t=c.querySelector('.renew');return t&&t.textContent.trim()?t.textContent.trim():'—';}]];
+   var html='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:14px">';
+   rows.forEach(function(r){ html+='<tr><td style="padding:8px;font-weight:800;border-bottom:1px solid var(--line)">'+r[0]+'</td>'
+     +cmpSel.map(function(id){ var c=document.getElementById(id);
+       var v=document.createElement('td'); v.style.cssText='padding:8px;border-bottom:1px solid var(--line)'; v.textContent=r[1](c); return v.outerHTML; }).join('')+'</tr>'; });
+   html+='</table></div>';
+   var ov=document.createElement('div');
+   ov.style.cssText='position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px';
+   ov.innerHTML='<div style="background:var(--card);color:var(--text);border-radius:18px;padding:18px;max-width:640px;width:100%"><h3 style="margin:0 0 10px">⚖️ مقارنة العروض</h3>'+html+'<button type="button" style="margin-top:14px;border:none;background:#0f766e;color:#fff;border-radius:12px;padding:10px 22px;font-weight:800;cursor:pointer;font-family:inherit">إغلاق</button></div>';
+   ov.addEventListener('click',function(e){ if(e.target===ov||e.target.tagName==='BUTTON') ov.remove(); });
+   document.body.appendChild(ov); });
  })();
  // calendar reminder + price history
  cards.forEach(function(c){
