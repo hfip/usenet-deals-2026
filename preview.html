@@ -1919,7 +1919,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
  function price(c){var e=c.querySelector('.price');return e?e.textContent.trim():'';}
  function sar(c){var e=c.querySelector('.sar');return e?e.textContent.trim():'';}
  // backbone dropdown next to sort select
- var bbs={}; cards.forEach(function(c){var b=bb(c); if(b) b.split('+').forEach(function(x){var k=x.trim().replace(/\(.*\)/,'').trim(); bbs[k]=(bbs[k]||0)+1;});});
+ var bbs={}; cards.forEach(function(c){var b=bb(c); if(b) b.replace(/متعدد/g,'').replace(/[()]/g,'').split('+').forEach(function(x){var k=x.trim().replace(/\(.*\)/,'').trim(); bbs[k]=(bbs[k]||0)+1;});});
  var sortSel=document.getElementById('sort');
  if(sortSel){ var lab=document.createElement('label'); lab.className='selWrap';
    lab.innerHTML='الباكبون <select id="bbSel"><option value="">الكل</option>'
@@ -2144,6 +2144,33 @@ html[data-theme="dark"] .cd{color:#fbbf24}
      icon.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation();
        toast2('⚠️ فخ التجديد: '+full+' — ألغِ التجديد التلقائي بعد الاشتراك'); });
      r.parentNode.insertBefore(icon,r); } });
+
+ // Gemini notes fixes: live counter, chip counts, expired text, hits onerror
+ (function(){
+  function recount(){ var el=document.getElementById('count'); if(!el) return;
+    var vis=cards.filter(function(c){return c.style.display!=='none'&&!c.classList.contains('hide');}).length;
+    var b=el.querySelector('b'); if(b) b.textContent=vis;
+    el.innerHTML='يظهر <b>'+vis+'</b> من '+cards.length; }
+  setInterval(recount,600); recount();
+  document.querySelectorAll('.chip[data-cat]').forEach(function(chip){
+    var cat=chip.dataset.cat, n=cat==='all'?cards.length
+      :cards.filter(function(c){return (c.dataset.tags||'').split(' ').indexOf(cat)>-1;}).length;
+    var sp=chip.querySelector('.c'); if(sp) sp.textContent=n; });
+  function fixExpired(){ document.querySelectorAll('.cd.over').forEach(function(cd){
+      cd.innerHTML='⏳ انتهى العرض'; });
+    document.querySelectorAll('.offer.is-expired .calBtn').forEach(function(b){b.style.display='none';});
+    var banner=document.querySelector('.alertBar, .topAlert, #alertBar');
+    if(banner&&/انتهى/.test(banner.textContent)){
+      var next=cards.filter(function(c){var cd=c.querySelector('.cd[data-until]:not(.over)');
+        return cd&&new Date(cd.getAttribute('data-until'))>new Date();})
+        .sort(function(a,b){return new Date(a.querySelector('.cd').getAttribute('data-until'))-new Date(b.querySelector('.cd').getAttribute('data-until'));})[0];
+      if(next) banner.innerHTML='⏰ أقرب عرض ينتهي: <b>'+next.dataset.name.split(' — ')[0]+'</b> — <a href="#'+next.id+'" style="color:inherit;font-weight:800">شوف العرض</a>';
+    } }
+  setInterval(fixExpired,1000); fixExpired();
+  document.querySelectorAll('img[src*="hits.sh"]').forEach(function(img){
+    img.onerror=function(){img.style.display='none';};
+    if(img.complete&&img.naturalWidth===0) img.style.display='none'; });
+ })();
  // calendar reminder + price history
  cards.forEach(function(c){
    var cd=c.querySelector('.cd[data-until]');
