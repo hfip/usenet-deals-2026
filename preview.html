@@ -269,7 +269,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
 
   <div class="notice">
     <div class="ni">⏳</div>
-    <div><b>ينتهي قريبًا: </b><span>NZBGeek Birthday Sale حتى 20 ديسمبر (UTC) — متبقٍ <span class="cd" data-until="2026-12-20T23:59:59Z"><b>—</b></span> · ثم StingyUsenet 29 ديسمبر · UsenetPrime 31 ديسمبر · NewsDemon 1 يناير · Usenet.Farm 3 يناير · NzbNest 1 يناير · theCubeNet عدّاد أسبوعي.</span></div>
+    <div><b>ينتهي قريبًا: </b><span>StingyUsenet 29 ديسمبر · UsenetPrime 31 ديسمبر · NewsDemon 1 يناير · Usenet.Farm 3 يناير · NzbNest 1 يناير · theCubeNet عدّاد أسبوعي.</span></div>
   </div>
 
   <div class="hero">
@@ -2101,9 +2101,9 @@ html[data-theme="dark"] .cd{color:#fbbf24}
    if(cmpSel.length<2){ toast2('اختر عرضين على الأقل'); return; }
    var rows=[['المزوّد',function(c){return c.dataset.name;}],
      ['السعر',function(c){return price(c)+' '+sar(c);}],
-     ['المعادل الشهري',function(c){var m=parseFloat(c.dataset.monthly);return isNaN(m)?'—':'$'+m.toFixed(2);}],
+     ['المعادل الشهري',function(c){var m=parseFloat(c.dataset.monthly);var sym=price(c).indexOf('€')>-1?'€':'$';return isNaN(m)?'—':sym+m.toFixed(2);}],
      ['الباكبون',function(c){return bb(c)||'مفهرس';}],
-     ['التجديد',function(c){var t=c.querySelector('.renew');return t&&t.textContent.trim()?t.textContent.trim():'—';}]];
+     ['التجديد',function(c){var t=c.querySelector('.renewWarn');if(t)return t.getAttribute('data-full')||'—';t=c.querySelector('.renew');return t&&t.textContent.trim()?t.textContent.trim():'—';}]];
    var html='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:14px">';
    rows.forEach(function(r){ html+='<tr><td style="padding:8px;font-weight:800;border-bottom:1px solid var(--line)">'+r[0]+'</td>'
      +cmpSel.map(function(id){ var c=document.getElementById(id);
@@ -2151,7 +2151,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
     var vis=cards.filter(function(c){return c.style.display!=='none'&&!c.classList.contains('hide');}).length;
     var b=el.querySelector('b'); if(b) b.textContent=vis;
     el.innerHTML='يظهر <b>'+vis+'</b> من '+cards.length; }
-  setInterval(recount,600); recount();
+  setInterval(recount,150); recount();
   document.querySelectorAll('.chip[data-cat]').forEach(function(chip){
     var cat=chip.dataset.cat, n=cat==='all'?cards.length
       :cards.filter(function(c){return (c.dataset.tags||'').split(' ').indexOf(cat)>-1;}).length;
