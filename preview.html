@@ -1947,7 +1947,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
  badge(subs[0],'💸 أرخص اشتراك شهري','linear-gradient(135deg,#15803d,#22c55e)');
  var disc=cards.slice().sort(function(a,b){return (b.dataset.disc||0)-(a.dataset.disc||0);});
  badge(disc[0],'🔥 أعلى خصم هذا الأسبوع','linear-gradient(135deg,#b91c1c,#ef4444)');
- var soon=cards.filter(function(c){return c.querySelector('.cd[data-until]');})
+ var soon=cards.filter(function(c){var cd=c.querySelector('.cd[data-until]');return cd&&new Date(cd.getAttribute('data-until'))>new Date();})
    .sort(function(a,b){return new Date(a.querySelector('.cd').getAttribute('data-until'))-new Date(b.querySelector('.cd').getAttribute('data-until'));});
  badge(soon[0],'⏰ ينتهي أولاً','linear-gradient(135deg,#7c3aed,#a855f7)');
  // backup recommender v2: deduped, full backbone overlap, price-per-GB, two options, links
