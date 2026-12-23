@@ -2119,7 +2119,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
  // renewal icon only, copied from VPS deals project
  (function(){
   var st=document.createElement('style');
-  st.textContent='.renewWarn{cursor:pointer;font-size:16px;flex:none;padding:2px 4px}';
+  st.textContent='.renewWarn{cursor:pointer;font-size:16px;flex:none;padding:2px 4px}.oFoot .dealBtn{margin-inline-start:auto}';
   document.head.appendChild(st);
   cards.forEach(function(c){ var r=c.querySelector('.renewWarn'); if(r){ r.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();toast2('🔄 التجديد: '+(r.getAttribute('data-full')||''));}); return; } r=c.querySelector('.renew'); if(!r||!r.textContent.trim()) return;
     var full=r.textContent.replace('🔄','').trim();
