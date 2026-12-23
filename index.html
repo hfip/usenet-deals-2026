@@ -2174,6 +2174,11 @@ html[data-theme="dark"] .cd{color:#fbbf24}
     img.onerror=function(){img.style.display='none';};
     if(img.complete&&img.naturalWidth===0) img.style.display='none'; });
  })();
+
+ // header click refreshes page
+ (function(){ var h=document.querySelector('header'); if(!h) return;
+   h.style.cursor='pointer'; h.title='اضغط لتحديث الصفحة';
+   h.addEventListener('click',function(e){ if(e.target.closest('button,a')) return; location.reload(); }); })();
  // calendar reminder + price history
  cards.forEach(function(c){
    var cd=c.querySelector('.cd[data-until]');
