@@ -2071,7 +2071,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
  document.getElementById('chips').after(favChip); favChip.style.marginTop='8px';
  var favOnly=false;
  favChip.addEventListener('click',function(e){ e.stopPropagation(); favOnly=!favOnly; favChip.classList.toggle('on',favOnly);
- var allChip=document.querySelector('#chips .chip[data-cat="all"]'); if(allChip) allChip.addEventListener('click',function(){ if(favOnly){ favOnly=false; favChip.classList.remove('on'); } });
+ var allChip=document.querySelector('#chips .chip[data-cat="all"]'); if(allChip) allChip.addEventListener('click',function(){ if(favOnly){ favOnly=false; favChip.classList.remove('on'); cards.forEach(function(c){ c.style.display=''; }); } });
    cards.forEach(function(c){ c.style.display=(!favOnly||favs.indexOf(c.id)>-1)?'':'none'; }); });
  cards.forEach(function(c){
    var foot=c.querySelector('.oFoot'); if(!foot) return;
