@@ -273,7 +273,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
 
   <div class="hero">
     <h2>🔥 50 عرضًا — مسح الجمعة 25 ديسمبر 2026</h2>
-    <p>وصلت عروض الشتاء ونهاية العام: Newshosting وEweka وUsenetServer وTweaknews (15 شهرًا)، وFarm وStingy بخصومات نهاية العام، وNZBGeek بعرض عيد ميلاده 19–20 ديسمبر، إضافة إلى NewsDemon وUsenetPrime حتى نهاية العام.</p>
+    <p>وصلت عروض الشتاء ونهاية العام: Newshosting وEweka وUsenetServer وTweaknews (15 شهرًا)، وFarm وStingy بخصومات نهاية العام، إضافة إلى NewsDemon وUsenetPrime حتى نهاية العام.</p>
     <div class="stats">
       <span class="pill"><b>50</b> عرضًا</span>
       <span class="pill"><b>41</b> متحقق هذا الأسبوع</span>
@@ -1773,9 +1773,9 @@ html[data-theme="dark"] .cd{color:#fbbf24}
 
 <div class="expBox"><h3>🗂️ أرشيف التحديثات</h3>
 <ul style="margin:0;padding-inline-start:18px;display:grid;gap:5px;font-size:13.5px;color:var(--muted)">
-<li><b>23 ديسمبر 2026:</b> عرض NewsgroupDirect Grand Slam ومفهرس NewzVault المجاني وتحديث سعر NewsDemon.</li>
+<li><b>25 ديسمبر 2026:</b> تحديث الجمعة: 50 عرضًا، خصومات نهاية العام عند Usenet.Farm وStingyUsenet وGiganews وViperNews.</li><li><b>23 ديسمبر 2026:</b> عرض NewsgroupDirect Grand Slam ومفهرس NewzVault المجاني وتحديث سعر NewsDemon.</li>
 <li><b>19 ديسمبر 2026:</b> إضافة عرض NZBGeek لعيد ميلاده وعروض شتاء 15 شهرًا عند Newshosting وEweka وUsenetServer وTweaknews.</li>
-<li><b>25 ديسمبر 2026:</b> تحديث الجمعة: 50 عرضًا، خصومات نهاية العام عند Usenet.Farm وStingyUsenet وGiganews وViperNews.</li>
+
 </ul></div>
 <footer class="site-author">
     <p>إعداد وتنسيق: <a class="telegram" href="https://t.me/Abdulluh_X" target="_blank" rel="noopener noreferrer">عبدالله <span class="tg-handle">@Abdulluh_X</span></a> — للتواصل والجديد</p>
@@ -2179,6 +2179,12 @@ html[data-theme="dark"] .cd{color:#fbbf24}
  (function(){ var h=document.querySelector('header'); if(!h) return;
    h.style.cursor='pointer'; h.title='اضغط لتحديث الصفحة';
    h.addEventListener('click',function(e){ if(e.target.closest('button,a')) return; location.reload(); }); })();
+
+ // All filter clears favourites
+ (function(){ document.addEventListener('click',function(e){
+   var b=e.target.closest('[data-filter="all"],.chipAll'); if(!b) return;
+   var f=document.querySelector('[data-filter="fav"].on,.chipFav.on');
+   if(f) f.click(); }); })();
  // calendar reminder + price history
  cards.forEach(function(c){
    var cd=c.querySelector('.cd[data-until]');
