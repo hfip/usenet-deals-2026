@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فاحص الباكبون: هل مزوّدوك على نفس السيرفرات؟</title>
+<style>body{font-family:system-ui;background:#0b141b;color:#e6eef3;margin:0;padding:20px;max-width:760px;margin-inline:auto}
+h1{font-size:24px}.sub{color:#93a6b4}input{width:100%;padding:12px;border-radius:12px;border:1px solid #223543;background:#13222d;color:#e6eef3;box-sizing:border-box}
+.list{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;max-height:300px;overflow:auto}
+button{padding:8px 14px;border-radius:999px;border:1px solid #223543;background:#13222d;color:#e6eef3;cursor:pointer}
+button.on{background:#0ea5e9;color:#fff;border-color:#0ea5e9}
+.card{background:#13222d;border:1px solid #223543;border-radius:14px;padding:14px;margin:10px 0}
+.same{border-color:#f59e0b}.diff{border-color:#22c55e}.co{border-color:#0ea5e9}
+</style></head><body>
+<h1>هل مزوّدوك على نفس السيرفرات؟</h1>
+<p class="sub">اختر مزوّديك وشوف هل يعتمدون على نفس الباكبون، قبل ما تدفع لحساب ثانٍ ما يضيف شيئاً.</p>
+<input id="f" placeholder="ابحث، مثال: Eweka">
+<div class="list" id="list"></div>
+<div id="out"></div>
+<script>
+const P={"CheapNews":"Abavia","EasyUsenet":"Abavia","XS News":"Abavia","StingyUsenet":"Abavia","Usenet.agency":"Abavia","UseNight":"Abavia","TurboUsenet":"Abavia","SunnyUsenet":"Abavia","PureUsenet":"Omicron","Astraweb":"Omicron","Easynews":"Omicron","UsenetServer":"Omicron","UsenetBucket":"Omicron","Newsgroup Ninja":"Omicron","Newshosting":"Omicron","Eweka":"Eweka","Tweaknews":"Base IP","Supernews":"Giganews","Giganews":"Giganews","UsenetExpress":"UsenetExpress","NewsDemon":"UsenetExpress","theCubeNet":"UsenetExpress","ThunderNews":"UsenetExpress","ViperNews":"Uzo Reto","Usenet.Farm":"Its Hosted","Frugal Usenet":"NetNews + Abavia","UsenetPrime":"Abavia + UsenetExpress","NewsgroupDirect":"متعدد"};
+const sel=new Set(location.hash.slice(1).split(',').filter(x=>P[x]));
+const list=document.getElementById('list'),out=document.getElementById('out'),f=document.getElementById('f');
+function render(){
+ list.innerHTML='';
+ Object.keys(P).filter(n=>n.toLowerCase().includes(f.value.toLowerCase())).forEach(n=>{
+  const b=document.createElement('button');b.textContent=n;b.className=sel.has(n)?'on':'';
+  b.onclick=()=>{sel.has(n)?sel.delete(n):sel.add(n);location.hash=[...sel].join(',');render();};
+  list.appendChild(b);});
+ const a=[...sel];out.innerHTML=a.map(n=>`<div class="card"><b>${n}</b> — الباكبون: ${P[n]}</div>`).join('');
+ for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++){
+  const x=a[i],y=a[j],same=P[x]===P[y];
+  const co=(P[x]==='Eweka'||P[y]==='Eweka')&&(P[x]==='Omicron'||P[y]==='Omicron');
+  out.innerHTML+=`<div class="card ${same?'same':co?'co':'diff'}"><b>${x} + ${y}</b><br>${same?'نفس الباكبون — الحساب الثاني ما يضيف شيئاً تقريباً، خلّك على الأرخص':co?'باكبونان مختلفان، نفس الشركة — يكملان بعضهما رغم وحدة الملكية':'باكبونان مختلفان — تغطية إضافية فعلية'}</div>`;}
+}
+f.oninput=render;render();
+</script></body></html>
