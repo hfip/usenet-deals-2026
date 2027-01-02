@@ -12,6 +12,7 @@
   --bg:#f3f6f8; --bg2:#e8eef2; --card:#ffffff; --text:#0f1f2b; --muted:#5b6b78; --line:#dfe6eb;
   --brand:#0f766e; --brand2:#14b8a6; --brandSoft:#d7f3ef; --accent:#f59e0b;
   --ok:#16a34a; --okSoft:#dcfce7; --bad:#dc2626; --badSoft:#fee2e2;
+  --brandStrong:#0f766e; --warnText:#b45309; --warnStrong:#b45309; --selBg:#ccfbf1;
   --shadow:0 1px 2px rgba(15,31,43,.06),0 8px 24px rgba(15,31,43,.07);
   --radius:18px;
   --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px);
@@ -20,6 +21,7 @@ html[data-theme="dark"]{
   --bg:#0b141b; --bg2:#101c25; --card:#13222d; --text:#e6eef3; --muted:#93a6b4; --line:#223543;
   --brand:#2dd4bf; --brand2:#14b8a6; --brandSoft:#123a37; --accent:#fbbf24;
   --ok:#22c55e; --okSoft:#0f3321; --bad:#f87171; --badSoft:#3b1616;
+  --brandStrong:#0d9488; --warnText:#fbbf24; --warnStrong:#d97706; --selBg:#134e4a;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -64,7 +66,7 @@ a{color:var(--brand)}
 .notice span{color:var(--text)}
 
 /* hero */
-.hero{background:linear-gradient(135deg,#0f766e 0%,#0e7490 55%,#1e40af 100%);color:#fff;border-radius:22px;padding:20px;box-shadow:var(--shadow);position:relative;overflow:hidden;margin-bottom:14px}
+.hero{background:linear-gradient(135deg,var(--brandStrong) 0%,#0e7490 55%,#1e40af 100%);color:#fff;border-radius:22px;padding:20px;box-shadow:var(--shadow);position:relative;overflow:hidden;margin-bottom:14px}
 .hero:after{content:"";position:absolute;inset:auto -40px -70px auto;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.08)}
 .hero h2{margin:0 0 6px;font-size:20px;font-weight:800}
 .hero p{margin:0;opacity:.92;font-size:13.5px;line-height:1.8}
@@ -107,9 +109,9 @@ select{font:inherit;font-size:13.5px;font-weight:700;color:var(--text);backgroun
 .oTitle h4{margin:0;font-size:16.5px;font-weight:800;line-height:1.35;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .oTag{font-size:12.5px;color:var(--muted);line-height:1.5}
 .newTag{font-size:10.5px;font-weight:800;color:var(--ok);background:var(--okSoft);border-radius:999px;padding:1px 7px}
-.disc{flex:none;font-size:12px;font-weight:800;color:#b45309;background:#fef3c7;border-radius:999px;padding:4px 10px;white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+.disc{flex:none;font-size:12px;font-weight:800;color:var(--warnText);background:#fef3c7;border-radius:999px;padding:4px 10px;white-space:nowrap;direction:ltr;unicode-bidi:isolate}
 .disc.soft{color:var(--muted);background:var(--bg2)}
-html[data-theme="dark"] .disc{color:#fbbf24;background:rgba(245,158,11,.16)}
+html[data-theme="dark"] .disc{background:rgba(245,158,11,.16)}
 html[data-theme="dark"] .disc.soft{color:var(--muted);background:var(--bg2)}
 .priceRow{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .price{font-size:21px;font-weight:800;color:var(--brand);line-height:1.2}
@@ -126,8 +128,7 @@ html[data-theme="dark"] .price{color:var(--brand2)}
 .feats li:before{content:"";position:absolute;inset-inline-start:2px;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--brand2)}
 .codeRow{font-size:12.5px;color:var(--muted)}
 .code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--bg2);border:1px dashed var(--line);border-radius:6px;padding:1px 7px;color:var(--text);font-weight:700;direction:ltr;display:inline-block}
-.warn{font-size:12.5px;color:#b45309;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.28);border-radius:9px;padding:4px 9px;display:inline-block;font-weight:600}
-html[data-theme="dark"] .warn{color:#fbbf24}
+.warn{font-size:12.5px;color:var(--warnText);background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.28);border-radius:9px;padding:4px 9px;display:inline-block;font-weight:600}
 .oFoot{margin-top:auto;display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding-top:9px;border-top:1px dashed var(--line)}
 .renew{font-size:12.5px;color:var(--muted);flex:1;min-width:110px}
 .verif{font-size:11.5px;font-weight:800;color:var(--ok)}
@@ -173,8 +174,7 @@ html[data-theme="dark"] .dealBtn{color:#04241f}
 .xt b{display:block;font-size:14px;font-weight:800}
 .xt small{display:block;font-size:11.5px;color:var(--muted)}
 .xa{flex:none;font-size:12.5px;font-weight:800;color:var(--brand);white-space:nowrap}
-.cd{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:800;color:#b45309;background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.35);border-radius:9px;padding:4px 9px}
-html[data-theme="dark"] .cd{color:#fbbf24}
+.cd{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:800;color:var(--warnText);background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.35);border-radius:9px;padding:4px 9px}
 .cd b{font-weight:800}
 .cd.over{color:var(--bad);background:var(--badSoft);border-color:transparent}
 .offer{position:relative}
@@ -182,7 +182,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
 .officialBadge{position:absolute;top:0;inset-inline-start:0;z-index:2;font-size:10.5px;font-weight:800;color:#fff;background:linear-gradient(135deg,#1d4ed8,#0ea5e9);box-shadow:0 2px 6px rgba(29,78,216,.35);padding:2px 9px;border-end-end-radius:10px;border-start-start-radius:var(--radius)}
 .offer .cd{display:flex;justify-content:center;width:100%;box-sizing:border-box;padding:7px 10px;border-radius:10px;margin-top:auto}
 .bbRow{font-size:12px;color:var(--muted);background:var(--bg2);border-radius:8px;padding:4px 9px}
-.unverif{font-size:11.5px;font-weight:700;color:#b45309}
+.unverif{font-size:11.5px;font-weight:700;color:var(--warnText)}
 .offer.is-expired{opacity:.55;filter:grayscale(.6)}
 .expiredBadge{position:absolute;top:0;inset-inline-end:0;z-index:3;font-size:11px;font-weight:800;color:#fff;background:#dc2626;padding:3px 11px;border-end-start-radius:10px;border-start-end-radius:var(--radius)}
 .visitor-count{display:flex;justify-content:center;margin-top:10px;opacity:.8}
@@ -204,8 +204,8 @@ html[data-theme="dark"] .cd{color:#fbbf24}
 @media(min-width:700px){.bundleGrid{grid-template-columns:repeat(3,1fr)}}
 .bundle{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg2)}
 .bundle b.t{display:block;font-size:15px;margin-bottom:6px}
-.bundle .tot{font-size:19px;font-weight:900;color:#0f766e;margin-top:8px}
-.cheapBb{position:absolute;top:0;inset-inline-end:0;z-index:3;font-size:10.5px;font-weight:800;color:#fff;background:linear-gradient(135deg,#b45309,#f59e0b);padding:2px 9px;border-end-start-radius:10px;border-start-end-radius:var(--radius)}
+.bundle .tot{font-size:19px;font-weight:900;color:var(--brand);margin-top:8px}
+.cheapBb{position:absolute;top:0;inset-inline-end:0;z-index:3;font-size:10.5px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--warnStrong),#f59e0b);padding:2px 9px;border-end-start-radius:10px;border-start-end-radius:var(--radius)}
 .offer.has-cheap .oHead{margin-top:16px}
 .offer.has-cheap.has-extra .extraBadge{top:23px}
 .offer.has-cheap.has-extra .oHead{margin-top:39px}
@@ -226,8 +226,6 @@ html[data-theme="dark"] .cd{color:#fbbf24}
 .oFoot .verif{white-space:nowrap}
 .verifBadge{display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;border-radius:50%;background:#16a34a;color:#fff;font-size:8px;font-weight:900;vertical-align:2px;margin-inline-start:6px;cursor:help}
 .verifBadge.warn{background:none;border:none;box-shadow:none;border-radius:0;width:auto;height:auto;font-size:13px;padding:0}
-.shareRow{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
-.shareRow a{flex:1;text-align:center;text-decoration:none;font-weight:800;color:#fff;border-radius:12px;padding:12px}
 .offer.hl{outline:3px solid #f59e0b;outline-offset:2px;animation:hlGlow 1.1s ease-in-out infinite alternate}
 @keyframes hlGlow{from{box-shadow:0 0 6px 2px rgba(245,158,11,.45)}to{box-shadow:0 0 26px 8px rgba(245,158,11,.85)}}
 </style>
@@ -235,7 +233,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
 <meta property="og:image" content="https://hfip.github.io/usenet-deals-2026/og.png">
 </head>
 <body>
-<div style="background:#b45309;color:#fff;text-align:center;padding:10px 14px;font-weight:800;font-size:14px">🧪 صفحة تجريبية للمعاينة فقط — ليست الصفحة الرسمية</div>
+<div style="background:var(--warnStrong);color:#fff;text-align:center;padding:10px 14px;font-weight:800;font-size:14px">🧪 صفحة تجريبية للمعاينة فقط — ليست الصفحة الرسمية</div>
 <div class="wrap">
 
   <div class="topbar">
@@ -256,9 +254,9 @@ html[data-theme="dark"] .cd{color:#fbbf24}
       <div class="phDate"><b>آخر تحديث</b>الجمعة 1 يناير 2027</div>
     </div>
     <div class="phMeta">
-      <span class="phPill brand">48 عرضًا</span>
-      <span class="phPill">7 جديد</span>
-      <span class="phPill">خصم يصل 92%</span>
+      <span class="phPill brand" data-stat="total" data-suffix=" عرضًا">48 عرضًا</span>
+      <span class="phPill" data-stat="new" data-suffix=" جديد">7 جديد</span>
+      <span class="phPill" data-stat="disc" data-prefix="خصم يصل " data-suffix="%">خصم يصل 92%</span>
     </div>
   </div>
 
@@ -269,16 +267,16 @@ html[data-theme="dark"] .cd{color:#fbbf24}
 
   <div class="notice">
     <div class="ni">⏳</div>
-    <div><b>ينتهي قريبًا: </b><span>UseNight 28 ديسمبر · Newshosting 29 ديسمبر · UsenetPrime 31 ديسمبر · Usenet.Farm 3 يناير · NzbNest وTurboUsenet 1 يناير · theCubeNet عدّاد أسبوعي.</span></div>
+    <div><b>ينتهي قريبًا: </b><span>ViperNews 3 يناير · theCubeNet عدّاد أسبوعي.</span></div>
   </div>
 
   <div class="hero">
-    <h2>🔥 48 عرضًا — مسح الجمعة 1 يناير 2027</h2>
-    <p>وصلت عروض الشتاء ونهاية العام: Newshosting وEweka وUsenetServer وTweaknews (15 شهرًا)، وFarm وStingy بخصومات نهاية العام، إضافة إلى NewsDemon وUsenetPrime حتى نهاية العام.</p>
+    <h2>🔥 <span data-stat="total" data-suffix=" عرضًا">48 عرضًا</span> — مسح الجمعة 1 يناير 2027</h2>
+    <p>وصلت عروض الشتاء ونهاية العام: Newshosting وEweka وUsenetServer وTweaknews (15 شهرًا)، وViperNews بخصم نهاية العام حتى 3 يناير.</p>
     <div class="stats">
-      <span class="pill"><b>51</b> عرضًا</span>
-      <span class="pill"><b>41</b> متحقق هذا الأسبوع</span>
-      <span class="pill"><b>92%</b> أعلى خصم</span>
+      <span class="pill"><b data-stat="total">48</b> عرضًا</span>
+      <span class="pill"><b data-stat="ver">39</b> متحقق هذا الأسبوع</span>
+      <span class="pill"><b data-stat="disc" data-suffix="%">92%</b> أعلى خصم</span>
     </div>
   </div>
 
@@ -295,16 +293,16 @@ html[data-theme="dark"] .cd{color:#fbbf24}
       <input id="q" type="search" placeholder="ابحث باسم المزوّد أو الميزة…" aria-label="بحث في العروض" autocomplete="off">
     </div>
     <div class="chips" id="chips" role="group" aria-label="تصفية العروض">
-      <button class="chip on" data-cat="all" aria-pressed="true">الكل <span class="c">49</span></button>
-      <button class="chip" data-cat="new" aria-pressed="false">⭐ جديد <span class="c">12</span></button>
-      <button class="chip" data-cat="sub" aria-pressed="false">اشتراكات <span class="c">29</span></button>
-      <button class="chip" data-cat="block" aria-pressed="false">بلوكات <span class="c">8</span></button>
-      <button class="chip" data-cat="index" aria-pressed="false">فهارس <span class="c">12</span></button>
-      <button class="chip" data-cat="soon" aria-pressed="false">⏳ ينتهي قريبًا <span class="c">9</span></button>
-      <button class="chip" data-cat="official" aria-pressed="false">🏷️ أسعار رسمية <span class="c">20</span></button>
+      <button class="chip on" data-cat="all" aria-pressed="true">الكل <span class="c">48</span></button>
+      <button class="chip" data-cat="new" aria-pressed="false">⭐ جديد <span class="c">7</span></button>
+      <button class="chip" data-cat="sub" aria-pressed="false">اشتراكات <span class="c">28</span></button>
+      <button class="chip" data-cat="block" aria-pressed="false">بلوكات <span class="c">6</span></button>
+      <button class="chip" data-cat="index" aria-pressed="false">فهارس <span class="c">14</span></button>
+      <button class="chip" data-cat="soon" aria-pressed="false">⏳ ينتهي قريبًا <span class="c">3</span></button>
+      <button class="chip" data-cat="official" aria-pressed="false">🏷️ أسعار رسمية <span class="c">17</span></button>
       <button class="chip" data-cat="ver" aria-pressed="false">✔ متحقق <span class="c">39</span></button>
-      <button class="chip" data-cat="eu" aria-pressed="false">أوروبا € <span class="c">13</span></button>
-      <button class="chip" data-cat="us" aria-pressed="false">دولار $ <span class="c">24</span></button>
+      <button class="chip" data-cat="eu" aria-pressed="false">أوروبا € <span class="c">12</span></button>
+      <button class="chip" data-cat="us" aria-pressed="false">دولار $ <span class="c">22</span></button>
     </div>
     <div class="fRow">
       <label class="selWrap">ترتيب
@@ -315,7 +313,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
           <option value="new">الجديد أولًا</option>
         </select>
       </label>
-      <span class="count" id="count" aria-live="polite">يظهر <b>49</b> من 49</span>
+      <span class="count" id="count" aria-live="polite">يظهر <b>48</b> من 48</span>
     </div>
   </div>
   <div class="rateNote">💱 الأسعار بالريال تقديرية بسعر صرف 1$ = 3.75 ر.س و1€ = 4.06 ر.س، الدفع حسب عملة المزوّد.</div>
@@ -435,7 +433,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
     </section>
 
     <section class="sec" data-sec="xmas">
-      <div class="sectionTitle"><h3>🎁 عروض نهاية العام</h3><span class="secCount">3</span></div>
+      <div class="sectionTitle"><h3>🎁 عروض نهاية العام</h3><span class="secCount">2</span></div>
       <div class="grid">
       <article id="offer-nd-holiday" class="offer card" data-name="NewsDemon — Holiday" data-tags="sub us ver" data-disc="0" data-monthly="1.99" data-new="0">
         
@@ -456,8 +454,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         <div class="sar">≈ 90 ر.س <span>/ سنة</span></div>
         <ul class="feats"><li>غير محدود · 50 اتصالًا · 5,700+ يوم</li><li>تشفير post-quantum · سيرفرات US/EU</li><li>ضمان 30 يومًا · كريبتو وPayPal</li></ul>
         <div class="bbRow">🧬 الباكبون: <b>UsenetExpress</b></div>
-        
-        
+        <div class="cd" data-until="2027-01-01T23:59:59-05:00">⏳ ينتهي بعد <b>—</b></div>
         <div class="oFoot">
           <span class="renew"></span>
           <span class="verif">✔ تحقق 23 ديسمبر</span>
@@ -496,7 +493,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
     </section>
 
     <section class="sec" data-sec="prov">
-      <div class="sectionTitle"><h3>🌐 المزوّدون (اشتراكات)</h3><span class="secCount">23</span></div>
+      <div class="sectionTitle"><h3>🌐 المزوّدون (اشتراكات)</h3><span class="secCount">22</span></div>
       <div class="grid">
       <article id="offer-newshosting" class="offer card" data-name="Newshosting" data-tags="sub us ver" data-disc="92" data-monthly="1.67" data-new="0">
         
@@ -633,7 +630,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
           <a class="dealBtn" href="https://thecubenet.com/" target="_blank" rel="noopener nofollow">اشترك ←</a>
         </div>
       </article>
-      <article id="offer-giganews" class="offer card" data-name="Giganews" data-tags="sub us ver" data-disc="74" data-monthly="4.65" data-new="0">
+      <article id="offer-giganews" class="offer card" data-name="Giganews" data-tags="sub us ver" data-disc="74" data-monthly="4.67" data-new="0">
         
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#334155,#64748b)">GN</div>
@@ -984,12 +981,12 @@ html[data-theme="dark"] .cd{color:#fbbf24}
           <a class="dealBtn" href="https://www.astraweb.com/landing/yourexclusivedeal" target="_blank" rel="noopener nofollow">اشترك ←</a>
         </div>
       </article>
-      <article id="offer-farm" class="offer card" data-name="Usenet.Farm" data-tags="sub eu soon ver" data-disc="35" data-monthly="5.17" data-new="0">
+      <article id="offer-farm" class="offer card" data-name="ViperNews" data-tags="sub eu soon ver" data-disc="35" data-monthly="5.17" data-new="0">
         
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#15803d,#4ade80)">UF</div>
           <div class="oTitle">
-            <h4>Usenet.Farm </h4>
+            <h4>ViperNews </h4>
             <div class="oTag">خصم نهاية العام 35%</div>
           </div>
           <span class="disc">-35%</span>
@@ -1098,7 +1095,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
     </section>
 
     <section class="sec" data-sec="block">
-      <div class="sectionTitle"><h3>📦 بلوكات بلا تجديد</h3><span class="secCount">7</span></div>
+      <div class="sectionTitle"><h3>📦 بلوكات بلا تجديد</h3><span class="secCount">6</span></div>
       <div class="grid">
       <article id="offer-cube-block" class="offer card has-official" data-name="theCubeNet — بلوكات" data-tags="block us ver official" data-disc="0" data-monthly="2.08" data-new="0">
         <span class="officialBadge">رسمي</span>
@@ -1209,12 +1206,12 @@ html[data-theme="dark"] .cd{color:#fbbf24}
           <a class="dealBtn" href="https://www.thundernews.com/" target="_blank" rel="noopener nofollow">اشترِ ←</a>
         </div>
       </article>
-      <article id="offer-farm-block" class="offer card" data-name="Usenet.Farm — بلوك" data-tags="block eu soon ver" data-disc="35" data-monthly="0.81" data-new="0">
+      <article id="offer-viper-block" class="offer card" data-name="ViperNews — بلوك" data-tags="block eu soon ver" data-disc="35" data-monthly="0.81" data-new="0">
         
         <div class="oHead">
           <div class="oIcon" style="background:linear-gradient(135deg,#15803d,#4ade80)">UF</div>
           <div class="oTitle">
-            <h4>Usenet.Farm — بلوك </h4>
+            <h4>ViperNews — بلوك </h4>
             <div class="oTag">خصم نهاية العام 35%</div>
           </div>
           <span class="disc">-35%</span>
@@ -1267,7 +1264,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
     </section>
 
     <section class="sec" data-sec="index" id="indexers">
-      <div class="sectionTitle"><h3>🎫 الفهارس والتراكيرز</h3><span class="secCount">12</span></div>
+      <div class="sectionTitle"><h3>🎫 الفهارس والتراكيرز</h3><span class="secCount">14</span></div>
       <div class="grid">
       <article id="offer-nzbplanet" class="offer card has-official" data-name="NZBPlanet" data-tags="index official" data-disc="0" data-monthly="1.08" data-new="0">
         <span class="officialBadge">رسمي</span>
@@ -1395,7 +1392,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
         </div>
         
         <div class="sar">≈ 61 ر.س <span>/ سنة</span></div>
-        <ul class="feats"><li>عرض نهاية العام: سنة Member + 3 أشهر مجانًا حتى 1 يناير</li><li>Lifetime €49 · كريبتو €34.30 (-30%)</li><li>حساب مجاني للمختبرين خلال البيتا</li></ul>
+        <ul class="feats"><li>عرض نهاية العام: سنة Member + 3 أشهر مجانًا (انتهى 1 يناير)</li><li>Lifetime €49 · كريبتو €34.30 (-30%)</li><li>حساب مجاني للمختبرين خلال البيتا</li></ul>
         
         
         <div class="cd" data-until="2027-01-01T23:59:59+01:00">⏳ ينتهي بعد <b>—</b></div>
@@ -1669,14 +1666,10 @@ html[data-theme="dark"] .cd{color:#fbbf24}
   <div class="sectionTitle" style="margin-top:26px"><h3>⏳ مواعيد الانتهاء</h3></div>
   <div class="infoBox">
     <ul>
-      <li><b>20 ديسمبر (UTC):</b> NZBGeek Birthday Sale — 6 أشهر $5 · سنة $9 · 5 سنوات $30 · مدى الحياة $60 (الأسعار تظهر بعد الدخول).</li>
-      <li><b>29 ديسمبر 12:00 CET:</b> Newshosting — خصم نهاية العام 40% (السنة €32.97 بدل €54.95).</li>
-      <li><b>31 ديسمبر:</b> UsenetPrime — باقة نهاية العام السنوية $25 (+1TB XSNews) وبلوك 4TB بـ $25.</li>
-      <li><b>1 يناير 2027:</b> NewsDemon Holiday (سنتان بـ $48 حتى 11:59 م ET) وNzbNest (سنة Member + 3 أشهر مجانًا، ومضاعفة حدود الحسابات المجانية).</li>
-      <li><b>3 يناير 2027:</b> Usenet.Farm — خصم نهاية العام 35% (To the max €5.17 · Stingy €3.22 · بلوك 500GB €9.75).</li>
+      <li><b>3 يناير 2027:</b> ViperNews — خصم نهاية العام 35% (To the max €5.17 · Stingy €3.22 · بلوك 500GB €9.75).</li>
       <li><b>عدّاد أسبوعي:</b> theCubeNet $50/سنة — قد ينتهي أي لحظة.</li>
       <li><b>بلا تاريخ معلن:</b> Cheapnews (كود bf261 → €39/سنة) · Newshosting · Eweka · UsenetServer · Tweaknews · Giganews — قد تُغلق دون إشعار.</li>
-      <li style="color:var(--bad)"><b>عروض انتهت/استُبدلت:</b> Sunny وPure €29.85 السنوي · UsenetPrime $30+2TB · theCubeNet $24 · NewsgroupDirect $30 · Frugal $32 · Easynews $24.75 · Blocknews 3TB $15.99.</li>
+      <li style="color:var(--bad)"><b>عروض انتهت/استُبدلت:</b> Sunny وPure €29.85 السنوي · UsenetPrime $30+2TB · theCubeNet $24 · NewsgroupDirect $30 · Frugal $32 · Easynews $24.75 · Blocknews 3TB $15.99 · NewsDemon Holiday $23.88/سنة (انتهى 1 يناير) · UsenetPrime نهاية العام $25 (انتهى 31 ديسمبر) · TurboUsenet €35.72/سنة (انتهى 1 يناير).</li>
     </ul>
   </div>
 
@@ -1695,16 +1688,16 @@ html[data-theme="dark"] .cd{color:#fbbf24}
 
   
 <div class="expBox" id="bundles"><h3>🧭 وش أشتري؟ باقات جاهزة للمبتدئ</h3>
-<p style="margin:0 0 10px;color:#b45309;font-weight:700;font-size:13.5px">⚠️ تحتاج مع أي باقة مفهرس (Indexer) واحد على الأقل من <a href="#indexers" style="color:#0f766e">قسم الفهارس</a> عشان تبحث وتحمّل.</p>
+<p style="margin:0 0 10px;color:var(--warnText);font-weight:700;font-size:13.5px">⚠️ تحتاج مع أي باقة مفهرس (Indexer) واحد على الأقل من <a href="#indexers" style="color:var(--brand)">قسم الفهارس</a> عشان تبحث وتحمّل.</p>
 <label style="display:block;margin:0 0 10px;font-size:13.5px;font-weight:700">أضف مفهرسًا للإجمالي:
 <select id="idxSel" style="padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font-weight:700">
 <option value="0">بدون مفهرس</option><option value="0">altHUB مجاني</option>
 <option value="49">NZBPlanet +49 ر.س تقريبًا</option><option value="56">NZBFinder +56 ر.س تقريبًا</option>
 </select></label>
 <div class="bundleGrid">
-<div class="bundle" id="bundle-eco"><b class="t">💸 اقتصادية للتجربة</b><a href="#offer-newshosting">Newshosting</a> سنة (Abavia) بدون بلوك<div class="tot" data-cards="offer-newshosting">≈ 134 ر.س</div><small>أرخص بداية للتجربة، وتضيف بلوك احتياطي لاحقًا · العرض ينتهي 29 ديسمبر</small></div>
-<div class="bundle" id="bundle-balanced" style="border:2px solid #0f766e;position:relative"><span style="position:absolute;top:-11px;inset-inline-start:12px;background:#0f766e;color:#fff;font-size:11px;font-weight:800;padding:2px 10px;border-radius:999px">⭐ الأنسب لأغلب المبتدئين</span><b class="t">⚖️ متوازنة</b><a href="#offer-eweka">Eweka</a> 15 شهرًا (باكبون Eweka · سياسة NTD) + بلوك <a href="#offer-express-block">UsenetExpress</a> 500GB<div class="tot" data-cards="offer-eweka,offer-express-block">≈ 227 ر.س</div><small>حفظ أوروبي طويل + احتياطي أمريكي، أوفر على المدى الطويل</small></div>
-<div class="bundle" id="bundle-max"><b class="t">🏆 أقصى حفظ</b><a href="#offer-eweka">Eweka</a> 15 شهرًا (باكبون Eweka · سياسة NTD) + بلوك <a href="#offer-express-block">UsenetExpress</a> 500GB + بلوك <a href="#offer-farm-block">Usenet.Farm</a> 500GB (Its Hosted)<div class="tot" data-cards="offer-eweka,offer-express-block,offer-farm-block">≈ 267 ر.س</div><small>اشتراك واحد + بلوكان من باكبونين مستقلين تمامًا · عرض Farm ينتهي 3 يناير</small></div>
+<div class="bundle" id="bundle-eco"><b class="t">💸 اقتصادية للتجربة</b><a href="#offer-newshosting">Newshosting</a> 15 شهرًا بدون بلوك<div class="tot" data-cards="offer-newshosting">≈ 94 ر.س</div><small>أرخص بداية للتجربة، وتضيف بلوك احتياطي لاحقًا</small></div>
+<div class="bundle" id="bundle-balanced" style="border:2px solid var(--brandStrong);position:relative"><span style="position:absolute;top:-11px;inset-inline-start:12px;background:var(--brandStrong);color:#fff;font-size:11px;font-weight:800;padding:2px 10px;border-radius:999px">⭐ الأنسب لأغلب المبتدئين</span><b class="t">⚖️ متوازنة</b><a href="#offer-eweka">Eweka</a> 15 شهرًا (باكبون Eweka · سياسة NTD) + بلوك <a href="#offer-express-block">UsenetExpress</a> 500GB<div class="tot" data-cards="offer-eweka,offer-express-block">≈ 227 ر.س</div><small>حفظ أوروبي طويل + احتياطي أمريكي، أوفر على المدى الطويل</small></div>
+<div class="bundle" id="bundle-max"><b class="t">🏆 أقصى حفظ</b><a href="#offer-eweka">Eweka</a> 15 شهرًا (باكبون Eweka · سياسة NTD) + بلوك <a href="#offer-express-block">UsenetExpress</a> 500GB + بلوك <a href="#offer-viper-block">ViperNews</a> 500GB (Its Hosted)<div class="tot" data-cards="offer-eweka,offer-express-block,offer-viper-block">≈ 267 ر.س</div><small>اشتراك واحد + بلوكان من باكبونين مستقلين تمامًا · عرض Farm ينتهي 3 يناير</small></div>
 </div></div>
 <div class="expBox" id="backup"><h3>🛟 عندي اشتراك، وش آخذ احتياطي؟</h3>
 <p style="margin:0;color:var(--muted);font-size:13.5px">اختر مزوّدك الحالي ونقترح أرخص بلوك من باكبون مختلف عن باكبونه.</p>
@@ -1723,7 +1716,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
 
 <div class="expBox"><h3>🗂️ أرشيف التحديثات</h3>
 <ul style="margin:0;padding-inline-start:18px;display:grid;gap:5px;font-size:13.5px;color:var(--muted)">
-<li><b>25 ديسمبر 2026:</b> تحديث الجمعة: 48 عرضًا، خصومات نهاية العام عند Usenet.Farm وNewshosting وGiganews وViperNews.</li><li><b>23 ديسمبر 2026:</b> عرض NewsgroupDirect Grand Slam ومفهرس NewzVault المجاني وتحديث سعر NewsDemon.</li>
+<li><b>25 ديسمبر 2026:</b> تحديث الجمعة: 48 عرضًا، خصومات نهاية العام عند ViperNews وNewshosting وGiganews وViperNews.</li><li><b>23 ديسمبر 2026:</b> عرض NewsgroupDirect Grand Slam ومفهرس NewzVault المجاني وتحديث سعر NewsDemon.</li>
 <li><b>19 ديسمبر 2026:</b> إضافة عرض NZBGeek لعيد ميلاده وعروض شتاء 15 شهرًا عند Newshosting وEweka وUsenetServer وTweaknews.</li>
 
 </ul></div>
@@ -1747,6 +1740,19 @@ html[data-theme="dark"] .cd{color:#fbbf24}
   var emptyEl = document.getElementById('empty');
   var cat = 'all';
   var TOTAL = cards.length;
+  /* unified filter state: backbone / favorites / hide-expired set this and call apply(),
+     so every filter shows/hides through the .hide class only */
+  var F = window.__usenetFilter = {bb:'', favOnly:false, favs:[], hideExpired:false};
+  /* page rates: 1$ = 3.75 SAR, 1€ = 4.06 SAR */
+  function sarMonthly(c){
+    if(isNaN(c._m)) return 1e9;
+    return c._m * (c._eur ? 4.06 : 3.75);
+  }
+  function isExpired(c){
+    var cd = c.querySelector('.cd[data-until]');
+    return !!(cd && new Date(cd.getAttribute('data-until')).getTime() <= Date.now());
+  }
+  window.__usenetExpired = isExpired;
 
   function norm(s){
     return (s||'').toString().toLowerCase()
@@ -1760,10 +1766,28 @@ html[data-theme="dark"] .cd{color:#fbbf24}
     c._m = parseFloat(c.dataset.monthly || '') ;
     c._disc = parseFloat(c.dataset.disc || '0');
     c._new = c.dataset.new === '1';
+    var bbEl = c.querySelector('.bbRow b');
+    c._bb = bbEl ? bbEl.textContent.trim() : '';
+    var priceEl = c.querySelector('.price');
+    c._eur = !!(priceEl && priceEl.textContent.indexOf('€') > -1);
+  });
+
+  /* header/hero counters computed from the actual cards */
+  var stats = {total: TOTAL,
+    'new': cards.filter(function(c){ return c._new; }).length,
+    ver: cards.filter(function(c){ return c._tags.indexOf('ver') > -1; }).length,
+    disc: cards.reduce(function(m,c){ return Math.max(m, c._disc || 0); }, 0)};
+  document.querySelectorAll('[data-stat]').forEach(function(el){
+    var v = stats[el.getAttribute('data-stat')];
+    if(v !== undefined) el.textContent = (el.getAttribute('data-prefix')||'') + v + (el.getAttribute('data-suffix')||'');
   });
 
   function match(c){
     if(cat !== 'all' && c._tags.indexOf(cat) === -1) return false;
+    if(cat === 'soon' && isExpired(c)) return false;
+    if(F.bb && c._bb.indexOf(F.bb) === -1) return false;
+    if(F.favOnly && F.favs.indexOf(c.id) === -1) return false;
+    if(F.hideExpired && isExpired(c)) return false;
     var term = norm(q.value.trim());
     if(term && c._search.indexOf(term) === -1) return false;
     return true;
@@ -1773,10 +1797,9 @@ html[data-theme="dark"] .cd{color:#fbbf24}
     return function(a,b){
       if(mode === 'disc') return b._disc - a._disc || a.dataset.order - b.dataset.order;
       if(mode === 'price'){
-        var am = isNaN(a._m) ? 1e9 : a._m, bm = isNaN(b._m) ? 1e9 : b._m;
-        return am - bm || a.dataset.order - b.dataset.order;
+        return sarMonthly(a) - sarMonthly(b) || a.dataset.order - b.dataset.order;
       }
-      if(mode === 'new' || mode === 'newprice'){ var am2 = isNaN(a._m) ? 1e9 : a._m, bm2 = isNaN(b._m) ? 1e9 : b._m; return (b._new - a._new) || (am2 - bm2) || a.dataset.order - b.dataset.order; }
+      if(mode === 'new' || mode === 'newprice'){ return (b._new - a._new) || (sarMonthly(a) - sarMonthly(b)) || a.dataset.order - b.dataset.order; }
       return a.dataset.order - b.dataset.order;
     };
   }
@@ -1793,8 +1816,10 @@ html[data-theme="dark"] .cd{color:#fbbf24}
       kids.sort(sorter(mode)).forEach(function(el){ g.appendChild(el); });
     });
     document.querySelectorAll('.sec').forEach(function(s){
-      var any = [].slice.call(s.querySelectorAll('.offer')).some(function(c){ return !c.classList.contains('hide'); });
-      s.classList.toggle('hide', !any);
+      var vis = [].slice.call(s.querySelectorAll('.offer')).filter(function(c){ return !c.classList.contains('hide'); }).length;
+      s.classList.toggle('hide', vis === 0);
+      var sc = s.querySelector('.secCount');
+      if(sc) sc.textContent = vis;
     });
     emptyEl.classList.toggle('hide', shown > 0);
     countEl.innerHTML = 'يظهر <b>' + shown + '</b> من ' + TOTAL;
@@ -1825,6 +1850,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
     paint();
   });
   paint();
+  window.__applyUsenetFilters = apply;
   apply();
 })();
 </script>
@@ -1841,7 +1867,8 @@ html[data-theme="dark"] .cd{color:#fbbf24}
       var d = end - now;
       if(isNaN(end)) return;
       if(d <= 0 || (location.search.indexOf('demo=expired')>-1 && el.getAttribute('data-until').indexOf('2026-12-20')===0)){
-        el.classList.add('over'); b.textContent = 'انتهى';
+        el.classList.add('over');
+        if(!el.dataset.done){ el.dataset.done = '1'; el.innerHTML = '⏳ انتهى العرض'; }
         var card = el.closest('.offer');
         if(card && !card.classList.contains('is-expired')){
           card.classList.add('is-expired');
@@ -1876,11 +1903,8 @@ html[data-theme="dark"] .cd{color:#fbbf24}
      +Object.keys(bbs).sort().map(function(b){return '<option value="'+b+'">'+b+' ('+bbs[b]+')</option>';}).join('')+'</select>';
    sortSel.closest('.fRow').insertBefore(lab, sortSel.closest('.selWrap').nextSibling);
    lab.querySelector('select').addEventListener('change',function(){
-     var want=this.value;
-     cards.forEach(function(c){ c.style.display=(!want||bb(c).indexOf(want)>-1)?'':'none'; });
-     document.querySelectorAll('.sec').forEach(function(sec){
-       var any=[].slice.call(sec.querySelectorAll('.offer')).some(function(c){return c.style.display!=='none'&&!c.classList.contains('hide');});
-       sec.style.display=any?'':'none'; });
+     window.__usenetFilter.bb = this.value;
+     window.__applyUsenetFilters();
    }); }
  // cheapest block per backbone badge
  var best={};
@@ -1893,7 +1917,8 @@ html[data-theme="dark"] .cd{color:#fbbf24}
  function badge(c,text,bg){ if(!c)return; var s=document.createElement('span');
    s.className='extraBadge'; s.style.background=bg; s.textContent=text; c.classList.add('has-extra'); c.appendChild(s); }
  var subs=cards.filter(function(c){return (c.dataset.tags||'').indexOf('sub')>-1 && c.dataset.monthly;})
-   .sort(function(a,b){return parseFloat(a.dataset.monthly)-parseFloat(b.dataset.monthly);});
+   .sort(function(a,b){ var ra=price(a).indexOf('€')>-1?4.06:3.75, rb=price(b).indexOf('€')>-1?4.06:3.75;
+     return parseFloat(a.dataset.monthly)*ra-parseFloat(b.dataset.monthly)*rb; });
  badge(subs[0],'💸 أرخص اشتراك شهري','linear-gradient(135deg,#15803d,#22c55e)');
  var disc=cards.slice().sort(function(a,b){return (b.dataset.disc||0)-(a.dataset.disc||0);});
  badge(disc[0],'🔥 أعلى خصم هذا الأسبوع','linear-gradient(135deg,#b91c1c,#ef4444)');
@@ -1901,7 +1926,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
    .sort(function(a,b){return new Date(a.querySelector('.cd').getAttribute('data-until'))-new Date(b.querySelector('.cd').getAttribute('data-until'));});
  badge(soon[0],'⏰ ينتهي أولاً','linear-gradient(135deg,#7c3aed,#a855f7)');
  // lifetime badge
- cards.forEach(function(c){ if(/Lifetime|مدى الحياة/.test(c.textContent)) badge(c,'♾️ مدى الحياة','linear-gradient(135deg,#6d28d9,#a855f7)'); });
+ cards.forEach(function(c){ if(c.id!=='offer-easyusenet' && /Lifetime|مدى الحياة/.test(c.textContent)) badge(c,'♾️ مدى الحياة','linear-gradient(135deg,#6d28d9,#a855f7)'); });
 
  // backup recommender v2: deduped, full backbone overlap, price-per-GB, two options, links
  var sel=document.getElementById('curProv'), out=document.getElementById('backupOut');
@@ -1935,7 +1960,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
     var best=cands.slice().sort(function(a,b){return a.perGb-b.perGb;})[0];
     function line(label,x){ return label+': '+x.c.dataset.name.split(' — ')[0]+' — '+price(x.c)+' '+sar(x.c)
       +' · الباكبون '+bb(x.c)
-      +' <a href="#'+x.c.id+'" style="color:#0f766e;font-weight:800">اذهب للعرض ↑</a>'; }
+      +' <a href="#'+x.c.id+'" style="color:var(--brand);font-weight:800">اذهب للعرض ↑</a>'; }
     out.innerHTML = best.c===cheapest.c
       ? line('🏆 الأرخص والأفضل قيمة',cheapest)
       : line('💸 أرخص تجربة',cheapest)+'<br>'+line('🏆 أفضل قيمة مقابل الحجم',best);
@@ -1943,7 +1968,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
 
  // bundles live totals + indexer + copy + renewal trap
  function toast2(t){ var d=document.createElement('div'); d.textContent=t;
-   d.style.cssText='position:fixed;bottom:22px;inset-inline:0;margin:auto;width:max-content;max-width:90vw;background:#0f766e;color:#fff;font-weight:800;padding:11px 20px;border-radius:999px;z-index:999;box-shadow:0 8px 26px rgba(0,0,0,.3)';
+   d.style.cssText='position:fixed;bottom:22px;inset-inline:0;margin:auto;width:max-content;max-width:90vw;background:var(--brandStrong);color:#fff;font-weight:800;padding:11px 20px;border-radius:999px;z-index:999;box-shadow:0 8px 26px rgba(0,0,0,.3)';
    document.body.appendChild(d); setTimeout(function(){d.remove();},2200); }
  function cardSar(id){ var c=document.getElementById(id); if(!c) return 0;
    var m=sar(c).match(/[\d,.]+/); return m?parseFloat(m[0].replace(',','')):0; }
@@ -2016,12 +2041,21 @@ html[data-theme="dark"] .cd{color:#fbbf24}
  // favorites + compare copied from VPS deals project, adapted rows only
  (function(){
  var favs=[]; try{ favs=JSON.parse(localStorage.getItem('usenetFavs')||'[]'); }catch(e){}
- var favChip=document.createElement('button'); favChip.className='chip'; favChip.textContent='⭐ مفضلة';
+ var F=window.__usenetFilter; F.favs=favs;
+ var favChip=document.createElement('button'); favChip.className='chip';
+ favChip.innerHTML='⭐ مفضلة <span class="c"></span>';
  document.getElementById('chips').after(favChip); favChip.style.marginTop='8px';
- var favOnly=false;
- favChip.addEventListener('click',function(e){ e.stopPropagation(); favOnly=!favOnly; favChip.classList.toggle('on',favOnly);
- var allChip=document.querySelector('#chips .chip[data-cat="all"]'); if(allChip) allChip.addEventListener('click',function(){ if(favOnly){ favOnly=false; favChip.classList.remove('on'); cards.forEach(function(c){ c.style.display=''; }); } });
-   cards.forEach(function(c){ c.style.display=(!favOnly||favs.indexOf(c.id)>-1)?'':'none'; }); });
+ function favCount(){ favChip.querySelector('.c').textContent=
+   cards.filter(function(c){return favs.indexOf(c.id)>-1;}).length; }
+ favCount();
+ favChip.addEventListener('click',function(e){ e.stopPropagation();
+   F.favOnly=!F.favOnly; favChip.classList.toggle('on',F.favOnly);
+   favChip.setAttribute('aria-pressed',F.favOnly?'true':'false');
+   window.__applyUsenetFilters(); });
+ var allChip=document.querySelector('#chips .chip[data-cat="all"]');
+ if(allChip) allChip.addEventListener('click',function(){
+   if(F.favOnly){ F.favOnly=false; favChip.classList.remove('on');
+     favChip.setAttribute('aria-pressed','false'); window.__applyUsenetFilters(); } });
  cards.forEach(function(c){
    var foot=c.querySelector('.oFoot'); if(!foot) return;
    var star=document.createElement('button'); star.type='button'; star.title='مفضلة';
@@ -2030,7 +2064,9 @@ html[data-theme="dark"] .cd{color:#fbbf24}
    star.addEventListener('click',function(){ var i=favs.indexOf(c.id);
      if(i>-1) favs.splice(i,1); else favs.push(c.id);
      try{ localStorage.setItem('usenetFavs',JSON.stringify(favs)); }catch(e){}
-     document.querySelectorAll('article.offer').forEach(function(x){ if(x.id===c.id){ var b=x.querySelector('[title="مفضلة"]'); if(b) b.textContent=favs.indexOf(c.id)>-1?'⭐':'☆'; } }); });
+     document.querySelectorAll('article.offer').forEach(function(x){ if(x.id===c.id){ var b=x.querySelector('[title="مفضلة"]'); if(b) b.textContent=favs.indexOf(c.id)>-1?'⭐':'☆'; } });
+     favCount();
+     if(F.favOnly) window.__applyUsenetFilters(); });
    foot.insertBefore(star,foot.firstChild);
    var cmp=document.createElement('button'); cmp.type='button'; cmp.title='قارن'; cmp.textContent='⚖️';
    cmp.style.cssText='border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 10px;cursor:pointer;font-size:15px';
@@ -2040,12 +2076,12 @@ html[data-theme="dark"] .cd{color:#fbbf24}
  var cmpSel=[];
  var cmpBar=document.createElement('div');
  cmpBar.style.cssText='position:fixed;bottom:16px;inset-inline-start:12px;z-index:901;display:none;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 10px;box-shadow:0 3px 12px rgba(0,0,0,.14);font-weight:800;font-size:13px';
- cmpBar.innerHTML='<span id="cmpN"></span><button type="button" id="cmpClear" title="إلغاء المقارنة" style="border:none;background:transparent;color:var(--muted);font-size:15px;font-weight:900;cursor:pointer;padding:4px 6px">✕</button><button type="button" id="cmpGo" style="border:none;background:#0f766e;color:#fff;border-radius:999px;padding:7px 14px;font-weight:800;cursor:pointer;font-family:inherit">قارن</button>';
+ cmpBar.innerHTML='<span id="cmpN"></span><button type="button" id="cmpClear" title="إلغاء المقارنة" style="border:none;background:transparent;color:var(--muted);font-size:15px;font-weight:900;cursor:pointer;padding:4px 6px">✕</button><button type="button" id="cmpGo" style="border:none;background:var(--brandStrong);color:#fff;border-radius:999px;padding:7px 14px;font-weight:800;cursor:pointer;font-family:inherit">قارن</button>';
  document.body.appendChild(cmpBar);
  function toggleCompare(c,btn){ var i=cmpSel.indexOf(c.id);
    if(i>-1){ cmpSel.splice(i,1); }
    else{ if(cmpSel.length>=3){ toast2('الحد الأقصى 3 عروض للمقارنة'); return; } cmpSel.push(c.id); }
-   document.querySelectorAll('article.offer').forEach(function(x){ if(x.id===c.id){ var b=x.querySelector('[title="قارن"]'); if(b) b.style.background=cmpSel.indexOf(c.id)>-1?'#ccfbf1':'var(--card)'; } });
+   document.querySelectorAll('article.offer').forEach(function(x){ if(x.id===c.id){ var b=x.querySelector('[title="قارن"]'); if(b) b.style.background=cmpSel.indexOf(c.id)>-1?'var(--selBg)':'var(--card)'; } });
    cmpBar.style.display=cmpSel.length?'flex':'none';
    document.getElementById('cmpN').textContent='⚖️ '+cmpSel.length+' للمقارنة'; }
  document.getElementById('cmpClear').addEventListener('click',function(){
@@ -2065,7 +2101,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
    html+='</table></div>';
    var ov=document.createElement('div');
    ov.style.cssText='position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px';
-   ov.innerHTML='<div style="background:var(--card);color:var(--text);border-radius:18px;padding:18px;max-width:640px;width:100%"><h3 style="margin:0 0 10px">⚖️ مقارنة العروض</h3>'+html+'<button type="button" style="margin-top:14px;border:none;background:#0f766e;color:#fff;border-radius:12px;padding:10px 22px;font-weight:800;cursor:pointer;font-family:inherit">إغلاق</button></div>';
+   ov.innerHTML='<div style="background:var(--card);color:var(--text);border-radius:18px;padding:18px;max-width:640px;width:100%"><h3 style="margin:0 0 10px">⚖️ مقارنة العروض</h3>'+html+'<button type="button" style="margin-top:14px;border:none;background:var(--brandStrong);color:#fff;border-radius:12px;padding:10px 22px;font-weight:800;cursor:pointer;font-family:inherit">إغلاق</button></div>';
    ov.addEventListener('click',function(e){ if(e.target===ov||e.target.tagName==='BUTTON') ov.remove(); });
    document.body.appendChild(ov); });
  })();
@@ -2099,42 +2135,23 @@ html[data-theme="dark"] .cd{color:#fbbf24}
        toast2('⚠️ فخ التجديد: '+full+' — ألغِ التجديد التلقائي بعد الاشتراك'); });
      r.parentNode.insertBefore(icon,r); } });
 
- // Gemini notes fixes: live counter, chip counts, expired text, hits onerror
+ // chip counts from actual cards (soon excludes expired); hits onerror
  (function(){
-  function recount(){ var el=document.getElementById('count'); if(!el) return;
-    var vis=cards.filter(function(c){return c.style.display!=='none'&&!c.classList.contains('hide');}).length;
-    var b=el.querySelector('b'); if(b) b.textContent=vis;
-    el.innerHTML='يظهر <b>'+vis+'</b> من '+cards.length; }
-  setInterval(recount,150); recount();
   document.querySelectorAll('.chip[data-cat]').forEach(function(chip){
     var cat=chip.dataset.cat, n=cat==='all'?cards.length
-      :cards.filter(function(c){return (c.dataset.tags||'').split(' ').indexOf(cat)>-1;}).length;
+      :cards.filter(function(c){return (c.dataset.tags||'').split(' ').indexOf(cat)>-1
+        && !(cat==='soon' && window.__usenetExpired(c));}).length;
     var sp=chip.querySelector('.c'); if(sp) sp.textContent=n; });
-  function fixExpired(){ document.querySelectorAll('.cd.over').forEach(function(cd){
-      cd.innerHTML='⏳ انتهى العرض'; });
-    document.querySelectorAll('.offer.is-expired .calBtn').forEach(function(b){b.style.display='none';});
-    var banner=document.querySelector('.alertBar, .topAlert, #alertBar');
-    if(banner&&/انتهى/.test(banner.textContent)){
-      var next=cards.filter(function(c){var cd=c.querySelector('.cd[data-until]:not(.over)');
-        return cd&&new Date(cd.getAttribute('data-until'))>new Date();})
-        .sort(function(a,b){return new Date(a.querySelector('.cd').getAttribute('data-until'))-new Date(b.querySelector('.cd').getAttribute('data-until'));})[0];
-      if(next) banner.innerHTML='⏰ أقرب عرض ينتهي: <b>'+next.dataset.name.split(' — ')[0]+'</b> — <a href="#'+next.id+'" style="color:inherit;font-weight:800">شوف العرض</a>';
-    } }
-  setInterval(fixExpired,1000); fixExpired();
   document.querySelectorAll('img[src*="hits.sh"]').forEach(function(img){
     img.onerror=function(){img.style.display='none';};
     if(img.complete&&img.naturalWidth===0) img.style.display='none'; });
  })();
 
- // header click refreshes page
- (function(){ var h=document.querySelector('header'); if(!h) return;
-   h.style.cursor='pointer'; h.title='اضغط لتحديث الصفحة';
-   h.addEventListener('click',function(e){ if(e.target.closest('button,a')) return; location.reload(); }); })();
 
  // calendar reminder + price history
  cards.forEach(function(c){
    var cd=c.querySelector('.cd[data-until]');
-   if(cd){ var b=document.createElement('button'); b.className='calBtn'; b.title='ذكّرني قبل الانتهاء'; b.textContent='📅';
+   if(cd && !cd.classList.contains('over')){ var b=document.createElement('button'); b.className='calBtn'; b.title='ذكّرني قبل الانتهاء'; b.textContent='📅';
      b.addEventListener('click',function(){
        var end=new Date(cd.getAttribute('data-until'));
        var ics='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:'+Date.now()+'@usenet-deals\r\nDTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z\r\nDTSTART:'+end.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z\r\nSUMMARY:ينتهي عرض '+c.dataset.name+'\r\nEND:VEVENT\r\nEND:VCALENDAR';
@@ -2151,7 +2168,7 @@ html[data-theme="dark"] .cd{color:#fbbf24}
 (function(){
  var cards=[].slice.call(document.querySelectorAll('.offer'));
  function toast(t){ var d=document.createElement('div'); d.textContent=t;
-   d.style.cssText='position:fixed;bottom:22px;inset-inline:0;margin:auto;width:max-content;max-width:90vw;background:#0f766e;color:#fff;font-weight:800;padding:11px 20px;border-radius:999px;z-index:99;box-shadow:0 8px 26px rgba(0,0,0,.3)';
+   d.style.cssText='position:fixed;bottom:22px;inset-inline:0;margin:auto;width:max-content;max-width:90vw;background:var(--brandStrong);color:#fff;font-weight:800;padding:11px 20px;border-radius:999px;z-index:99;box-shadow:0 8px 26px rgba(0,0,0,.3)';
    document.body.appendChild(d); setTimeout(function(){d.remove();},2200); }
  function copy(txt,msg){ if(navigator.clipboard) navigator.clipboard.writeText(txt).then(function(){toast(msg);});
    else { var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast(msg);} }
@@ -2183,7 +2200,8 @@ html[data-theme="dark"] .cd{color:#fbbf24}
      code.addEventListener('click',function(){ copy(code.textContent.trim(),'تم نسخ الكود ✅'); }); }
  });
  // deep link highlight on open
- if(location.hash){ var t=document.querySelector(location.hash);
+ if(location.hash){ var t=null;
+   try{ t=document.getElementById(decodeURIComponent(location.hash.slice(1))); }catch(e){}
    if(t){ setTimeout(function(){ t.scrollIntoView({behavior:'smooth',block:'center'}); t.classList.add('hl');
      setTimeout(function(){t.classList.remove('hl');},7000); },350); } }
  // hide expired toggle, injected beside sort/backbone
@@ -2195,16 +2213,8 @@ html[data-theme="dark"] .cd{color:#fbbf24}
    sortSel2.closest('.fRow').appendChild(lab2); }
  var he=document.getElementById('hideExpired');
  if(he) he.addEventListener('change',function(){
-   cards.forEach(function(c){ if(c.classList.contains('is-expired')) c.style.display=he.checked?'none':''; }); });
- // share summary from live data
- var news=cards.filter(function(c){return c.dataset.new==='1';}).slice(0,3)
-   .map(function(c){return '• '+c.dataset.name;}).join('\n');
- var summary='📡 الدليل الشامل لعروض اليوزنت — تحديث أسبوعي\nأبرز الجديد:\n'+news+'\nhttps://hfip.github.io/usenet-deals-2026/';
- var tg=document.getElementById('shareTg'), wa=document.getElementById('shareWa');
- if(tg) tg.href='https://t.me/share/url?url='+encodeURIComponent('https://hfip.github.io/usenet-deals-2026/')+'&text='+encodeURIComponent(summary);
- if(wa) wa.href='https://wa.me/?text='+encodeURIComponent(summary);
- var cs=document.getElementById('copySummary');
- if(cs) cs.addEventListener('click',function(){ copy(summary,'تم نسخ ملخص التحديث ✅'); });
+   window.__usenetFilter.hideExpired=he.checked;
+   window.__applyUsenetFilters(); });
 })();
 </script></body>
 </html>
